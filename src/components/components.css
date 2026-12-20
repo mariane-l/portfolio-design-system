@@ -234,49 +234,44 @@
 .caption { margin: 6px 0 0; font: 400 12px/1.4 var(--font-ui); color: var(--ink2); }
 
 /* ============================================================
-   Matière Chrome
+   Matière Chrome (couches : éclat qui suit le pointeur, brossé, reflet)
    ============================================================ */
-[data-material="chrome"] .btn-primary,
-[data-material="chrome"] .seg-skin,
-[data-material="chrome"] .iconbtn[aria-expanded="true"],
-[data-material="chrome"] .step-halo {
-  background: var(--chrome-grain), var(--chrome-fill); background-size: auto, 100% 180%; background-position: 0 0, 50% var(--py, 50%);
-  box-shadow: var(--chrome-bevel); color: var(--chrome-ink);
-  transition: background-position var(--d-mid) var(--ease), box-shadow var(--d-fast) var(--ease);
+[data-material="chrome"] :is(.btn-primary, .seg-skin, .iconbtn[aria-expanded="true"], .step-halo, .compare-handle, .chap-tab[data-on="true"] .chap-num) {
+  background: var(--chrome-glint), var(--chrome-grain), var(--chrome-fill);
+  box-shadow: var(--chrome-bevel); color: var(--chrome-ink); text-shadow: var(--chrome-emboss);
+  transition: box-shadow var(--d-fast) var(--ease);
 }
-[data-material="chrome"] .btn-primary { text-shadow: var(--chrome-emboss); --glow: transparent; }
-[data-material="chrome"] .btn-primary .btn-icon, [data-material="chrome"] .seg-item[data-on="true"] svg { filter: var(--chrome-engrave); }
+[data-material="chrome"] .btn-primary { --glow: transparent; }
+[data-material="chrome"] :is(.btn-primary .btn-icon, .seg-item[data-on="true"] svg) { filter: var(--chrome-engrave); }
 /* un reflet balaie le métal au survol */
-[data-material="chrome"] .btn-primary::before {
+[data-material="chrome"] :is(.btn-primary, .btn-secondary)::before {
   content: ""; position: absolute; inset: 0; border-radius: inherit; pointer-events: none; opacity: 1;
   background: var(--chrome-sheen); background-size: 250% 100%; background-position: 120% 0; background-repeat: no-repeat;
   transition: background-position 700ms var(--ease);
 }
-[data-material="chrome"] .btn-primary:hover::before { background-position: -20% 0; }
-[data-material="chrome"] .btn-primary:active:not(:disabled) { box-shadow: var(--chrome-pressed); }
-[data-material="chrome"] .seg-item[data-on="true"] { color: var(--chrome-ink); text-shadow: var(--chrome-emboss); }
-/* bouton secondaire : métal clair, sans bandes */
+[data-material="chrome"] :is(.btn-primary, .btn-secondary):hover::before { background-position: -20% 0; }
+[data-material="chrome"] :is(.btn-primary, .btn-secondary):active:not(:disabled) { box-shadow: var(--chrome-pressed); }
+/* bouton secondaire : métal clair, reflet adouci */
 [data-material="chrome"] .btn-secondary {
-  background: var(--chrome-grain), var(--chrome-soft); box-shadow: var(--chrome-bevel-soft); color: var(--chrome-ink); text-shadow: var(--chrome-emboss);
+  background: var(--chrome-glint), var(--chrome-grain), var(--chrome-soft);
+  box-shadow: var(--chrome-bevel-soft); color: var(--chrome-ink); text-shadow: var(--chrome-emboss);
 }
-[data-material="chrome"] .btn-secondary:active:not(:disabled) { box-shadow: var(--chrome-pressed); }
 [data-material="chrome"] .btn-secondary::after { display: none; }
-/* interrupteur : un creux dans le métal, la bille s'y déplace */
-[data-material="chrome"] .sw { box-shadow: inset 0 1px 3px rgba(0,0,0,.35), inset 0 0 0 1px rgba(0,0,0,.18), 0 1px 0 rgba(255,255,255,.7); }
-[data-theme="dark"][data-material="chrome"] .sw { box-shadow: inset 0 1px 3px rgba(0,0,0,.7), inset 0 0 0 1px rgba(0,0,0,.5), 0 1px 0 rgba(255,255,255,.08); }
-[data-material="chrome"] .sw-thumb { background: var(--chrome-ball); box-shadow: inset 0 0 0 1px rgba(0,0,0,.25), 0 1px 2px rgba(0,0,0,.35); }
+[data-material="chrome"] .seg-item[data-on="true"] { color: var(--chrome-ink); text-shadow: var(--chrome-emboss); }
 [data-material="chrome"] .step-halo { box-shadow: var(--chrome-bevel), 0 0 0 4px color-mix(in srgb, var(--ink) 10%, transparent); }
 [data-material="chrome"] .step[data-state="current"] .step-n { color: var(--chrome-ink); text-shadow: var(--chrome-emboss); }
-[data-material="chrome"] .chap-tab[data-on="true"] .chap-num { background: var(--chrome-fill); background-size: 100% 180%; color: var(--chrome-ink); box-shadow: var(--chrome-bevel); }
+/* interrupteur : un creux dans le métal, une bille chromée y roule */
+[data-material="chrome"] .sw { box-shadow: inset 0 1px 3px rgba(0,0,0,.4), inset 0 0 0 1px rgba(0,0,0,.2), 0 1px 0 rgba(255,255,255,.75); }
+[data-theme="dark"][data-material="chrome"] .sw { box-shadow: inset 0 1px 3px rgba(0,0,0,.8), inset 0 0 0 1px rgba(0,0,0,.6), 0 1px 0 rgba(255,255,255,.1); }
+[data-material="chrome"] .sw-thumb { background: var(--chrome-ball); box-shadow: 0 0 0 .5px rgba(0,0,0,.45), 0 2px 3px rgba(0,0,0,.4); }
 
-/* Barre d'icônes en chrome (bascule d'icônes seules) : la piste devient le métal,
-   les icônes sont gravées, l'icône choisie est enfoncée dans le métal. */
-[data-material="chrome"] .seg-icons {
-  background: var(--chrome-grain), var(--chrome-fill); background-size: auto, 100% 180%; box-shadow: var(--chrome-bevel);
-}
+/* Barre d'icônes en chrome : la piste est le métal, les icônes sont gravées,
+   l'icône choisie est enfoncée dans le métal. */
+[data-material="chrome"] .seg-icons { background: var(--chrome-glint), var(--chrome-grain), var(--chrome-fill); box-shadow: var(--chrome-bevel); }
 [data-material="chrome"] .seg-icons .seg-item { color: var(--chrome-ink); }
 [data-material="chrome"] .seg-icons .seg-item svg { filter: var(--chrome-engrave); }
-[data-material="chrome"] .seg-icons .seg-skin { background: color-mix(in srgb, var(--chrome-ink) 6%, transparent); box-shadow: var(--chrome-pressed); }
+[data-material="chrome"] .seg-icons .seg-skin { background: rgba(0,0,0,.08); box-shadow: var(--chrome-pressed); }
+[data-theme="dark"][data-material="chrome"] .seg-icons .seg-skin { background: rgba(0,0,0,.25); }
 [data-material="chrome"] .seg-icons .seg-skin::after { display: none; }
 
 /* curseur en chrome (flèche classique, 32 px) */
@@ -305,12 +300,9 @@
 [data-material="glass"] .sw-thumb { --glass-tint: #FFFFFF; }
 [data-material="glass"] .sw { box-shadow: inset 0 1px 3px rgba(40,25,10,.22), inset 0 0 0 1px rgba(255,255,255,.4); }
 
-/* Verre « expressif » : halo coloré sous les contrôles (inspi bouton pêche) */
-[data-glass-ready][data-glass-level="expressif"].btn,
-[data-glass-ready][data-glass-level="expressif"].iconbtn {
-  filter: drop-shadow(0 12px 16px color-mix(in srgb, var(--aur-c) 90%, transparent)) drop-shadow(0 6px 12px color-mix(in srgb, var(--acc) 30%, transparent));
-}
-[data-theme="dark"] [data-glass-ready][data-glass-level="expressif"].btn { filter: drop-shadow(0 10px 18px color-mix(in srgb, var(--acc) 35%, transparent)); }
+/* Verre sombre (expressif) : halo coloré sous les contrôles */
+[data-glass-ready][data-glass-theme="dark"].btn,
+[data-glass-ready][data-glass-theme="dark"].iconbtn { filter: drop-shadow(0 10px 18px color-mix(in srgb, var(--acc) 35%, transparent)); }
 @media (prefers-contrast: more) {
   [data-material="glass"] { --surf-sheet: var(--sheet); --surf-band: var(--sheet); --surf-pop: var(--sheet); }
   [data-glass-ready] { filter: none !important; }

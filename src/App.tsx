@@ -1,6 +1,6 @@
 import { useEffect, useState, type ReactNode } from "react";
 import {
-  MotionScope, MOTION, MaterialProvider, useGlass, GlassLevelProvider, type GlassLevel, type TechniqueVariant,
+  MotionScope, MOTION, MaterialProvider, useGlass, type TechniqueVariant,
   Button, IconButton, Segmented, Switch, FolderTabs, Card, Panel, PanelSection, Drawer, Tag, Stepper, Stat,
   HeroObject, Hero, SectionHeader, ProjectGrid, CaseHeader, FigureRow, CompareSlider, MediaFrame, Quote, Insight,
   Toast, useToast, ContactBlock,
@@ -13,8 +13,8 @@ type Material = "standard" | "glass" | "chrome" | "technique";
 type Backdrop = "riche" | "aplat";
 type TabId = "composants" | "pages" | "mouvement" | "fondations";
 
-export type Settings = { tab: TabId; material: Material; theme: Theme; reduce: boolean; glass: GlassLevel; technique: TechniqueVariant; backdrop: Backdrop };
-export const DEFAULTS: Settings = { tab: "composants", material: "standard", theme: "light", reduce: false, glass: "equilibre", technique: "relief", backdrop: "riche" };
+export type Settings = { tab: TabId; material: Material; theme: Theme; reduce: boolean; technique: TechniqueVariant; backdrop: Backdrop };
+export const DEFAULTS: Settings = { tab: "composants", material: "standard", theme: "light", reduce: false, technique: "relief", backdrop: "riche" };
 
 const MATERIAL_ITEMS: { value: Material; label: string }[] = [
   { value: "standard", label: "Standard" },
@@ -29,12 +29,6 @@ const TECH_ITEMS: { value: TechniqueVariant; label: string }[] = [
 const BACKDROP_ITEMS: { value: Backdrop; label: string }[] = [
   { value: "riche", label: "Riche" },
   { value: "aplat", label: "Aplat" },
-];
-const LEVEL_ITEMS: { value: GlassLevel; label: string }[] = [
-  { value: "subtil", label: "Subtil" },
-  { value: "equilibre", label: "Équilibré" },
-  { value: "affirme", label: "Affirmé" },
-  { value: "expressif", label: "Expressif" },
 ];
 
 
@@ -67,12 +61,6 @@ export default function App({ initial }: { initial: Settings }) {
           <span className="label-ui">Matière</span>
           <Segmented fill label="Matière" items={MATERIAL_ITEMS} value={s.material} onChange={(v) => set("material", v)} />
         </div>
-        {s.material === "glass" && (
-          <div className="field">
-            <span className="label-ui">Intensité du verre</span>
-            <Segmented fill label="Intensité du verre" items={LEVEL_ITEMS} value={s.glass} onChange={(v) => set("glass", v)} />
-          </div>
-        )}
         <div className="field">
           <span className="label-ui">Fond de test</span>
           <Segmented fill label="Fond de test" items={BACKDROP_ITEMS} value={s.backdrop} onChange={(v) => set("backdrop", v)} />
@@ -94,7 +82,6 @@ export default function App({ initial }: { initial: Settings }) {
   return (
     <MaterialProvider value={s.material}>
     <MotionScope reduce={s.reduce}>
-      <GlassLevelProvider value={s.glass}>
       <FolderTabs<TabId>
         label="Chapitres du design system"
         value={s.tab}
@@ -109,7 +96,6 @@ export default function App({ initial }: { initial: Settings }) {
           { value: "fondations", label: "Fondations", content: <Foundations theme={s.theme} material={s.material} /> },
         ]}
       />
-      </GlassLevelProvider>
     </MotionScope>
     </MaterialProvider>
   );
@@ -133,21 +119,15 @@ function SheetHead({ s, set }: { s: Settings; set: <K extends keyof Settings>(k:
       {g.layer}
       <div className="head-row">
         <div>
-          <p className="label">Portfolio · base de composants v0.8</p>
+          <p className="label">Portfolio · base de composants v0.9</p>
           <h1 className="h-display">Design system</h1>
-          <p className="lead">Une géométrie, quatre matières, un mouvement liquide. Choisis une matière, puis règle son intensité ou sa variante.</p>
+          <p className="lead">Une géométrie, quatre matières, un mouvement liquide. Choisis une matière ; le verre s'adapte au thème.</p>
         </div>
         <div className="toolbar">
           <div className="tool">
             <span className="label">Matière</span>
             <Segmented label="Matière" items={MATERIAL_ITEMS} value={material} onChange={(v) => set("material", v)} />
           </div>
-          {material === "glass" && (
-            <div className="tool">
-              <span className="label">Intensité</span>
-              <Segmented label="Intensité du verre" items={LEVEL_ITEMS} value={s.glass} onChange={(v) => set("glass", v)} />
-            </div>
-          )}
           {material === "glass" && (
             <div className="tool">
               <span className="label">Fond</span>
@@ -379,14 +359,9 @@ function DemoControls({ icons = false }: { icons?: boolean }) {
 function GlassCompare() {
   return (
     <section className="spec spec-full">
-      <h2 className="spec-title">Verre · comparer les intensités</h2>
-      <div className="cmp cmp-4">
-        <GlassLevelProvider value="subtil"><CompareColumn title="Subtil" note="Bord fin, verre clair, peu de couleur."><DemoControls /></CompareColumn></GlassLevelProvider>
-        <GlassLevelProvider value="equilibre"><CompareColumn title="Équilibré" note="Contour et ombre de Subtil, fond givré d'Affirmé, interrupteur d'Expressif. Par défaut."><DemoControls /></CompareColumn></GlassLevelProvider>
-        <GlassLevelProvider value="affirme"><CompareColumn title="Affirmé" note="Biseau épais, liseré lumineux, ombre douce."><DemoControls /></CompareColumn></GlassLevelProvider>
-        <GlassLevelProvider value="expressif"><CompareColumn title="Expressif" note="Lentille épaisse, bords irisés, halo. Moments héros."><DemoControls /></CompareColumn></GlassLevelProvider>
-      </div>
-      <p className="spec-note">Lisibilité tenue à tous les niveaux : voile minimal sous le texte, cartes et panneaux plafonnés à « Affirmé ». Passe le fond en « Aplat » pour tester sur une couleur unie, retour à « Subtil » si le système demande plus de contraste, et pas de verre WebGL si le système demande moins de transparence.</p>
+      <h2 className="spec-title">Verre · un réglage par thème</h2>
+      <div className="cmp cmp-1"><CompareColumn title="Verre" note="Clair : équilibré (contour et ombre fins, fond givré), interrupteurs en expressif. Sombre : expressif partout. Change de thème dans les réglages pour comparer."><DemoControls /></CompareColumn></div>
+      <p className="spec-note">Lisibilité tenue dans les deux thèmes : voile et givre minimaux sous le texte, verre sombre plus dense, verre sobre si le système demande plus de contraste, pas de verre WebGL s'il demande moins de transparence. Passe le fond en « Aplat » pour tester sur une couleur unie.</p>
     </section>
   );
 }
@@ -509,7 +484,7 @@ function Foundations({ theme, material }: { theme: Theme; material: Material }) 
             <thead><tr><th>Matière</th><th>Ce qui change</th><th>Où</th></tr></thead>
             <tbody>
               <tr><td>Standard</td><td>Aplats, liseré 1 px, reflet interne</td><td>Partout, par défaut</td></tr>
-              <tr><td>Verre</td><td>Réfraction WebGL en trois intensités (subtil, affirmé, expressif), givre au centre, bord net, voile minimal sous le texte, fond aurore</td><td>Contrôles, cartes, panneaux, bandeau figé. Texte long plafonné à « affirmé »</td></tr>
+              <tr><td>Verre</td><td>Réfraction WebGL, un réglage par thème : équilibré en clair (interrupteurs expressifs), expressif en sombre. Givre au centre, voile minimal sous le texte, fond aurore</td><td>Contrôles, cartes, panneaux, bandeau figé. Texte long plafonné à « affirmé »</td></tr>
               <tr><td>Technique</td><td>Fond minéral, mono en capitales pour libellés et chiffres, orange de signal en aplat. Relief : surfaces en relief doux, creux pour pistes et appui. Trait : traits fins à l'encre, repères de coupe, états inversés, ombre portée dure</td><td>Toute l'interface ; même géométrie que les autres matières</td></tr>
               <tr><td>Chrome</td><td>Finition satinée : métal brossé, bandes qui glissent avec le pointeur, double biseau, reflet qui balaie, texte et icônes gravés, curseur chrome</td><td>Ce qu'on touche (bouton principal, pouces, halo) et l'objet héros. Feuilles et cartes restent en Standard</td></tr>
             </tbody>

@@ -150,8 +150,8 @@ h1, h2, h3, h4, p { margin: 0; }
 
 /* Fond de test « Aplat » : une couleur unie partout, pour juger la lisibilité
    du verre sans matière derrière. */
-:root { --flat: #E6B89A; --flat-page: #EFE6DA; }
-[data-theme="dark"] { --flat: #4A3428; --flat-page: #1B1714; }
+:root { --flat: #F4F0E8; --flat-page: #FBF9F5; }
+[data-theme="dark"] { --flat: #24211D; --flat-page: #171512; }
 [data-backdrop="aplat"] :is(.spec-stage, .cmp-stage, .persona-demo) { background: var(--flat) !important; }
 [data-backdrop="aplat"][data-material="glass"] body { background: var(--flat-page); }
 .cmp-1 { grid-template-columns: minmax(0, 1fr); max-width: 520px; }
