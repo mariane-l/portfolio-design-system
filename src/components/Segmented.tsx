@@ -36,7 +36,7 @@ export function Segmented<V extends string>({
         onChange(v as V);
       }}
       aria-label={label}
-      className={`seg ${fill ? "seg-fill" : ""}`}
+      className={`seg ${fill ? "seg-fill" : ""} ${items.every((i) => i.icon && !i.label) ? "seg-icons" : ""}`}
     >
       {items.map((it) => {
         const on = it.value === value;
