@@ -160,8 +160,8 @@
     {
       "name": "folder-tabs",
       "type": "registry:ui",
-      "title": "Onglets en dossier",
-      "description": "Onglet actif en forme de dossier, raccordé à la feuille ; contenu en fondu.",
+      "title": "Structure de page en onglets",
+      "description": "Onglets de chapitre en dossier (FolderTabs) et bandeau de feuille qui colle et se compacte au scroll (SheetHead).",
       "dependencies": [
         "@radix-ui/react-tabs"
       ],

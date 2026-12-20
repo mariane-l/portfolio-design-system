@@ -57,7 +57,9 @@ export function ProjectCard({ p, onOpen }: { p: Project; onOpen?: (p: Project) =
   const rotateX = useTransform(useSpring(py, { stiffness: 200, damping: 20 }), (v) => v * -m.tilt);
   const rotateY = useTransform(useSpring(px, { stiffness: 200, damping: 20 }), (v) => v * m.tilt);
   const [hover, setHover] = useState(false);
-  const g = useGlass("card", { tint: 0.7 });
+  // Pas de verre sur la carte : il irait encadrer l'image. Il se pose sur la
+  // pastille « ouvrir », au-dessus de l'image, où il a quelque chose à réfracter.
+  const g = useGlass("control", { swell: false });
   const onMove = (e: PointerEvent<HTMLElement>) => {
     trackPointer(e);
     if (m.reduce) return;
@@ -69,9 +71,8 @@ export function ProjectCard({ p, onOpen }: { p: Project; onOpen?: (p: Project) =
     <motion.button
       type="button"
       layout
-      {...g.host}
       className="pcard card card-int edge"
-      style={m.reduce || g.active ? undefined : { rotateX, rotateY, transformPerspective: 900 }}
+      style={m.reduce ? undefined : { rotateX, rotateY, transformPerspective: 900 }}
       initial={m.reduce ? false : { opacity: 0, scale: 0.96 }}
       animate={{ opacity: 1, scale: 1 }}
       exit={{ opacity: 0, scale: 0.96 }}
@@ -83,14 +84,17 @@ export function ProjectCard({ p, onOpen }: { p: Project; onOpen?: (p: Project) =
       onPointerLeave={() => { setHover(false); px.set(0); py.set(0); }}
       onClick={() => onOpen?.(p)}
     >
-      {g.layer}
       <span className="pcard-cover">
         <motion.span className="pcard-cover-in" animate={{ scale: hover && !m.reduce ? 1.04 : 1 }} transition={m.panel}>{p.cover}</motion.span>
+        <motion.span className="pcard-open" aria-hidden="true" {...g.host}
+          animate={{ x: hover ? 0 : -2, y: hover ? 0 : 2, opacity: hover ? 1 : 0.88 }} transition={m.spring}>
+          {g.layer}
+          <span className="pcard-open-ic">→</span>
+        </motion.span>
       </span>
       <span className="pcard-body">
         <span className="pcard-top">
           <span className="pcard-title">{p.title}</span>
-          <motion.span className="pcard-arrow" aria-hidden="true" animate={{ x: hover ? 3 : 0, opacity: hover ? 1 : 0.4 }} transition={m.spring}>→</motion.span>
         </span>
         <span className="pcard-meta">{p.client} · {p.year}</span>
         <span className="pcard-tags">{p.tags.map((t) => <Tag key={t}>{t}</Tag>)}</span>

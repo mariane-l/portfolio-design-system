@@ -1,4 +1,4 @@
-import { useId, type ReactNode } from "react";
+import { useEffect, useId, useState, type ReactNode } from "react";
 import * as Tabs from "@radix-ui/react-tabs";
 import { AnimatePresence, motion } from "motion/react";
 import { useMotion } from "../system/MotionScope";
@@ -68,5 +68,45 @@ export function FolderTabs<V extends string>({
         </div>
       </div>
     </Tabs.Root>
+  );
+}
+
+/**
+ * Bandeau de feuille (structure de page en onglets) : surtitre, titre, chapô
+ * et réglages. Il colle en haut au scroll et devient compact : le chapô se
+ * replie, le titre réduit, un trait fin le sépare du contenu. Pas de verre
+ * WebGL ici : une barre d'interface doit s'effacer, pas flotter.
+ */
+export function SheetHead({
+  kicker,
+  title,
+  lead,
+  actions,
+  threshold = 64,
+}: {
+  kicker?: ReactNode;
+  title: ReactNode;
+  lead?: ReactNode;
+  actions?: ReactNode;
+  threshold?: number;
+}) {
+  const [stuck, setStuck] = useState(false);
+  useEffect(() => {
+    const on = () => setStuck(window.scrollY > threshold);
+    on();
+    window.addEventListener("scroll", on, { passive: true });
+    return () => window.removeEventListener("scroll", on);
+  }, [threshold]);
+  return (
+    <div className="sheet-head" data-stuck={stuck}>
+      <div className="head-row">
+        <div className="head-text">
+          {kicker && <p className="label head-kicker">{kicker}</p>}
+          <h1 className="h-display head-title">{title}</h1>
+          {lead && <div className="head-lead"><p className="lead">{lead}</p></div>}
+        </div>
+        {actions && <div className="toolbar">{actions}</div>}
+      </div>
+    </div>
   );
 }

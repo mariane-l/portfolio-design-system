@@ -13,13 +13,10 @@ h1, h2, h3, h4, p { margin: 0; }
 .logo { align-self: center; font: 500 21px/1 var(--font-ui); letter-spacing: .34em; text-transform: uppercase; white-space: nowrap; }
 
 /* En-tête de feuille */
-.head-row { display: flex; justify-content: space-between; align-items: flex-end; gap: 16px 32px; flex-wrap: wrap; padding: 28px max(3vw, 16px) 20px; }
 .h-display { font: 400 clamp(36px, 4.6vw, 56px)/1.02 var(--font-display); letter-spacing: -.02em; margin: 6px 0 8px; }
 .lead { color: var(--ink2); max-width: 62ch; }
 .label { font: 600 13px/1.3 var(--font-ui); color: var(--ink2); }
 .label-ui { font: 500 13px/1.3 var(--font-ui); color: var(--ink2); }
-.toolbar { display: flex; gap: 12px 18px; flex-wrap: wrap; align-items: flex-end; }
-.tool { display: grid; gap: 6px; }
 .field { display: grid; gap: 6px; }
 
 /* Typo de référence */
