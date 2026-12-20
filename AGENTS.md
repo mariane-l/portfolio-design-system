@@ -2,7 +2,7 @@
 
 - Les règles d'usage du design system sont dans `src/AGENTS.md` : lis-les d'abord.
 - `src/vendor/liquid-glass/` est un moteur tiers (MIT) : ne pas le modifier.
-  Pour le mettre à jour, recopier ses trois fichiers depuis bilalgursen/liquid-glass
+  Pour le mettre à jour, recopier ses huit fichiers (liste dans son README) depuis bilalgursen/liquid-glass
   et noter le commit dans `VERSION.txt`.
 - Tout nouveau composant ou fichier doit être déclaré dans `registry.json`
   (avec ses dépendances npm et ses `registryDependencies`), sinon il ne

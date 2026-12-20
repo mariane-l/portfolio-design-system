@@ -52,7 +52,7 @@
 
   /* — Aurore (fond du verre) — */
   --aur-bg: #EEE8DE;
-  --aur-a: #F1D3A8; --aur-b: #C7D2DD; --aur-c: #E9B999; --aur-d: #E4D6C0;
+  --aur-a: #F5C690; --aur-b: #AFC3EA; --aur-c: #F0A487; --aur-d: #C9DDC8;
 
   /* — Surfaces résolues (Standard par défaut) — */
   --surf-sheet: var(--sheet);
@@ -98,7 +98,7 @@
   --opp-tint: rgba(166, 207, 126, .20);
 
   --aur-bg: #0B0A09;
-  --aur-a: #6A4826; --aur-b: #253546; --aur-c: #7A3E26; --aur-d: #1E2B38;
+  --aur-a: #8A5326; --aur-b: #2A4570; --aur-c: #97432A; --aur-d: #21434A;
 
   --card-shadow: inset 0 1px 0 rgba(255, 255, 255, .06), 0 0 0 1px var(--edge);
   --thumb-shadow: 0 0 0 1px rgba(255, 255, 255, .14), inset 0 1px 0 rgba(255, 255, 255, .12), 0 1px 3px rgba(0, 0, 0, .4);
@@ -110,10 +110,10 @@
    Les liserés et ombres teintés violet des specs sont réchauffés
    pour la palette Sable : à valider. */
 [data-material="glass"] {
-  --surf-sheet: rgba(255, 255, 255, .56);
-  --surf-band: rgba(255, 255, 255, .74);
+  --surf-sheet: rgba(255, 255, 255, .16);
+  --surf-band: rgba(255, 255, 255, .58);
   --surf-pop: rgba(255, 255, 255, .84);
-  --surf-card: linear-gradient(160deg, rgba(255,255,255,.94), rgba(255,255,255,.66) 48%, rgba(255,255,255,.80));
+  --surf-card: linear-gradient(160deg, rgba(255,255,255,.86), rgba(255,255,255,.52) 48%, rgba(255,255,255,.70));
   --surf-rim: rgba(120, 96, 60, .24);
   --surf-hair: rgba(70, 50, 30, .16);
   --card-shadow: inset 0 1px 0 rgba(255,255,255,.9), inset 0 -6px 10px -8px rgba(150,110,60,.16),
@@ -135,8 +135,8 @@
 [data-theme="dark"][data-material="glass"] { --glass-tint: #1C1916; }
 
 [data-theme="dark"][data-material="glass"] {
-  --surf-sheet: rgba(22, 19, 16, .66);
-  --surf-band: rgba(26, 22, 18, .80);
+  --surf-sheet: rgba(20, 17, 14, .30);
+  --surf-band: rgba(24, 20, 17, .66);
   --surf-pop: rgba(30, 26, 22, .86);
   --surf-card: linear-gradient(160deg, rgba(255,255,255,.16), rgba(255,255,255,.05) 48%, rgba(255,255,255,.09));
   --surf-rim: rgba(255, 255, 255, .14);
@@ -201,7 +201,72 @@
   --chrome-rim: linear-gradient(150deg, #DCDFE5, #30323A 35%, #A0A4AC 55%, #15161A 80%, #6C7078);
   --chrome-sheen: linear-gradient(105deg, transparent 38%, rgba(255,255,255,.3) 50%, transparent 62%);
 }
-[data-material="chrome"] { --edge-grad: var(--chrome-rim); }
+/* — Matière Chrome : métal + film « rayon X » —
+   Le métal (ci-dessus) habille ce qu'on touche. Tout le reste est un film
+   translucide de radiographie : bleuté, plus dense au centre, éclairé par
+   ses bords (liseré néon et halo intérieur), grain fin. Les deux thèmes :
+   clair = film bleu acier sur négatif pâle ; sombre = film cyan lumineux
+   sur noir. Contraste du texte sur film mesuré (voir AGENTS.md). */
+[data-material="chrome"] {
+  --bg: #D9E2EA;
+  --sheet: #EEF3F7;
+  --sheet2: #D2DCE6;
+  --rim: rgba(40, 90, 140, .30);
+  --edge: rgba(30, 70, 110, .20);
+  --ink: #0D2133;
+  --ink2: #34506A;
+  --line: rgba(13, 33, 51, .45);
+  --rw0: rgba(120, 160, 200, .14);
+  --rw1: rgba(120, 160, 200, .24);
+  --acc: #1859C9;
+  --acc-tint: rgba(40, 120, 230, .16);
+  --xr-grain: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 1 0 0 0 0 1 0 0 0 0 1 0 0 0 .09 0'/%3E%3C/filter%3E%3Crect width='160' height='160' filter='url(%23n)'/%3E%3C/svg%3E");
+  --xr-glow: 90, 160, 230;
+  --surf-sheet: radial-gradient(130% 90% at 50% 45%, rgba(214, 226, 238, .62), rgba(232, 240, 247, .74) 60%, rgba(248, 251, 253, .9));
+  --surf-band: linear-gradient(180deg, rgba(250, 252, 254, .9), rgba(222, 233, 243, .78));
+  --surf-pop: radial-gradient(140% 120% at 50% 50%, rgba(196, 214, 232, .92), rgba(236, 243, 249, .95) 70%, #FFFFFF);
+  --surf-card: radial-gradient(130% 115% at 50% 55%, rgba(96, 134, 174, .40), rgba(156, 186, 216, .42) 55%, rgba(236, 244, 251, .88) 94%);
+  --surf-rim: rgba(40, 90, 140, .28);
+  --surf-hair: rgba(40, 90, 140, .20);
+  --card-shadow: inset 0 0 0 1px rgba(255, 255, 255, .95), inset 0 0 16px rgba(255, 255, 255, .72), inset 0 0 0 2px rgba(120, 170, 220, .16),
+                 0 0 0 1px rgba(40, 90, 140, .24), 0 0 20px -6px rgba(var(--xr-glow), .40), 0 14px 30px -20px rgba(20, 60, 110, .5);
+  --pop-shadow: inset 0 0 0 1px rgba(255,255,255,.95), inset 0 0 14px rgba(255,255,255,.7), 0 0 0 1px rgba(40, 90, 140, .26), 0 0 26px -6px rgba(var(--xr-glow), .45), 0 18px 40px -20px rgba(20, 60, 110, .45);
+  --drawer-shadow: var(--pop-shadow);
+  --edge-grad: linear-gradient(160deg, #FFFFFF, rgba(150, 205, 255, .55) 38%, rgba(255, 255, 255, .95) 64%, rgba(110, 180, 250, .65));
+  --track: rgba(120, 160, 200, .20);
+  --track-shadow: inset 0 0 0 1px rgba(255,255,255,.8), inset 0 0 10px rgba(255,255,255,.6), 0 0 0 1px rgba(40,90,140,.18);
+  --thumb: radial-gradient(120% 120% at 50% 40%, #FFFFFF, #E4EEF7);
+  --thumb-shadow: inset 0 0 0 1px #FFFFFF, 0 0 0 1px rgba(40,90,140,.22), 0 0 12px -2px rgba(var(--xr-glow), .5);
+}
+[data-theme="dark"][data-material="chrome"] {
+  --bg: #030609;
+  --sheet: #0A1418;
+  --sheet2: #08151A;
+  --rim: rgba(140, 220, 255, .22);
+  --edge: rgba(140, 220, 255, .16);
+  --ink: #E8F7FF;
+  --ink2: #93B8C9;
+  --line: rgba(200, 240, 255, .42);
+  --rw0: rgba(80, 180, 210, .08);
+  --rw1: rgba(80, 180, 210, .16);
+  --acc: #62D4FF;
+  --acc-tint: rgba(80, 200, 255, .18);
+  --xr-glow: 70, 200, 245;
+  --surf-sheet: radial-gradient(120% 90% at 50% 40%, rgba(14, 50, 62, .62), rgba(8, 28, 36, .72) 60%, rgba(26, 76, 92, .62));
+  --surf-band: linear-gradient(180deg, rgba(30, 86, 104, .7), rgba(10, 34, 42, .8));
+  --surf-pop: radial-gradient(140% 120% at 50% 50%, rgba(12, 44, 56, .96), rgba(22, 70, 86, .96) 70%, rgba(48, 120, 140, .96));
+  --surf-card: radial-gradient(140% 120% at 50% 55%, rgba(10, 40, 52, .55), rgba(24, 78, 96, .48) 68%, rgba(70, 160, 190, .38));
+  --surf-rim: rgba(150, 230, 255, .30);
+  --surf-hair: rgba(150, 230, 255, .18);
+  --card-shadow: inset 0 0 0 1px rgba(190, 240, 255, .55), inset 0 0 18px rgba(110, 210, 240, .24),
+                 0 0 0 1px rgba(0, 0, 0, .6), 0 0 26px -6px rgba(var(--xr-glow), .38), 0 18px 34px -22px rgba(0, 0, 0, .9);
+  --pop-shadow: inset 0 0 0 1px rgba(190,240,255,.55), inset 0 0 18px rgba(110,210,240,.24), 0 0 0 1px rgba(0,0,0,.6), 0 0 30px -6px rgba(var(--xr-glow), .45), 0 22px 44px -20px rgba(0,0,0,.9);
+  --edge-grad: linear-gradient(160deg, rgba(220, 248, 255, .95), rgba(90, 200, 240, .35) 38%, rgba(200, 245, 255, .8) 64%, rgba(60, 180, 230, .55));
+  --track: rgba(80, 180, 210, .14);
+  --track-shadow: inset 0 0 0 1px rgba(170,235,255,.3), inset 0 0 10px rgba(110,210,240,.18), 0 0 0 1px rgba(0,0,0,.5);
+  --thumb: radial-gradient(120% 120% at 50% 40%, #2C6E82, #123A47);
+  --thumb-shadow: inset 0 0 0 1px rgba(190,240,255,.6), 0 0 14px -2px rgba(var(--xr-glow), .55);
+}
 
 /* — Mouvement « Liquide » : durées et courbe CSS (les ressorts sont dans motion.ts) — */
 :root { --d-fast: 220ms; --d-mid: 380ms; --d-slow: 520ms; --ease: cubic-bezier(.2, .9, .25, 1.2); }
