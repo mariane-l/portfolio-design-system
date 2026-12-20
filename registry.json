@@ -1,0 +1,280 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry.json",
+  "name": "portfolio-design-system",
+  "homepage": "https://github.com/mariane-l/portfolio-design-system",
+  "items": [
+    {
+      "name": "liquid-glass-engine",
+      "type": "registry:lib",
+      "title": "Moteur Liquid Glass (WebGL2)",
+      "description": "Moteur tiers MIT (bilalgursen/liquid-glass) : réfraction, biseau, reflets, ressorts. Copié tel quel.",
+      "dependencies": [
+        "react@^19"
+      ],
+      "files": [
+        {
+          "path": "src/vendor/liquid-glass/engine.ts",
+          "type": "registry:lib",
+          "target": "~/src/ds/vendor/liquid-glass/engine.ts"
+        },
+        {
+          "path": "src/vendor/liquid-glass/dom-snapshot.ts",
+          "type": "registry:lib",
+          "target": "~/src/ds/vendor/liquid-glass/dom-snapshot.ts"
+        },
+        {
+          "path": "src/vendor/liquid-glass/glass-layer.tsx",
+          "type": "registry:lib",
+          "target": "~/src/ds/vendor/liquid-glass/glass-layer.tsx"
+        },
+        {
+          "path": "src/vendor/liquid-glass/LICENSE",
+          "type": "registry:file",
+          "target": "~/src/ds/vendor/liquid-glass/LICENSE"
+        },
+        {
+          "path": "src/vendor/liquid-glass/README.md",
+          "type": "registry:file",
+          "target": "~/src/ds/vendor/liquid-glass/README.md"
+        },
+        {
+          "path": "src/vendor/liquid-glass/VERSION.txt",
+          "type": "registry:file",
+          "target": "~/src/ds/vendor/liquid-glass/VERSION.txt"
+        }
+      ]
+    },
+    {
+      "name": "core",
+      "type": "registry:lib",
+      "title": "Fondations",
+      "description": "Jetons (couleurs, dimensions, trois matières), mouvement Liquide, branchement du verre, styles des composants.",
+      "dependencies": [
+        "motion",
+        "react@^19"
+      ],
+      "registryDependencies": [
+        "mariane-l/portfolio-design-system/liquid-glass-engine"
+      ],
+      "files": [
+        {
+          "path": "src/tokens/tokens.css",
+          "type": "registry:file",
+          "target": "~/src/ds/tokens/tokens.css"
+        },
+        {
+          "path": "src/tokens/motion.ts",
+          "type": "registry:lib",
+          "target": "~/src/ds/tokens/motion.ts"
+        },
+        {
+          "path": "src/system/MotionScope.tsx",
+          "type": "registry:lib",
+          "target": "~/src/ds/system/MotionScope.tsx"
+        },
+        {
+          "path": "src/system/Glass.tsx",
+          "type": "registry:lib",
+          "target": "~/src/ds/system/Glass.tsx"
+        },
+        {
+          "path": "src/components/components.css",
+          "type": "registry:file",
+          "target": "~/src/ds/components/components.css"
+        }
+      ],
+      "docs": "Importe src/ds/tokens/tokens.css et src/ds/components/components.css une fois, et entoure l'app de <MaterialProvider> et <MotionScope>. Règles d'usage : src/ds/AGENTS.md."
+    },
+    {
+      "name": "agent-rules",
+      "type": "registry:file",
+      "title": "Règles pour les agents",
+      "description": "Comment utiliser et assembler le système : géométrie, matières, mouvement, accessibilité.",
+      "files": [
+        {
+          "path": "src/AGENTS.md",
+          "type": "registry:file",
+          "target": "~/src/ds/AGENTS.md"
+        }
+      ]
+    },
+    {
+      "name": "button",
+      "type": "registry:ui",
+      "title": "Bouton et bouton icône",
+      "description": "Principal, secondaire, fantôme, petit ; bouton icône fantôme. Reflet qui suit le pointeur ; verre qui gonfle.",
+      "registryDependencies": [
+        "mariane-l/portfolio-design-system/core"
+      ],
+      "files": [
+        {
+          "path": "src/components/Button.tsx",
+          "type": "registry:ui",
+          "target": "~/src/ds/components/Button.tsx"
+        }
+      ]
+    },
+    {
+      "name": "segmented",
+      "type": "registry:ui",
+      "title": "Bascule segmentée",
+      "description": "Composant unique pour tous les choix exclusifs. Indicateur qui voyage et s'étire.",
+      "dependencies": [
+        "@radix-ui/react-toggle-group"
+      ],
+      "registryDependencies": [
+        "mariane-l/portfolio-design-system/core"
+      ],
+      "files": [
+        {
+          "path": "src/components/Segmented.tsx",
+          "type": "registry:ui",
+          "target": "~/src/ds/components/Segmented.tsx"
+        }
+      ]
+    },
+    {
+      "name": "switch",
+      "type": "registry:ui",
+      "title": "Interrupteur",
+      "description": "Pouce qui s'étire comme une goutte ; lentille de verre en matière Verre.",
+      "dependencies": [
+        "@radix-ui/react-switch"
+      ],
+      "registryDependencies": [
+        "mariane-l/portfolio-design-system/core"
+      ],
+      "files": [
+        {
+          "path": "src/components/Switch.tsx",
+          "type": "registry:ui",
+          "target": "~/src/ds/components/Switch.tsx"
+        }
+      ]
+    },
+    {
+      "name": "folder-tabs",
+      "type": "registry:ui",
+      "title": "Onglets en dossier",
+      "description": "Onglet actif en forme de dossier, raccordé à la feuille ; contenu en fondu.",
+      "dependencies": [
+        "@radix-ui/react-tabs"
+      ],
+      "registryDependencies": [
+        "mariane-l/portfolio-design-system/core"
+      ],
+      "files": [
+        {
+          "path": "src/components/FolderTabs.tsx",
+          "type": "registry:ui",
+          "target": "~/src/ds/components/FolderTabs.tsx"
+        }
+      ]
+    },
+    {
+      "name": "card",
+      "type": "registry:ui",
+      "title": "Carte",
+      "description": "Statique ou interactive ; inclinaison et reflet ; verre givré qui tord ses bords.",
+      "registryDependencies": [
+        "mariane-l/portfolio-design-system/button"
+      ],
+      "files": [
+        {
+          "path": "src/components/Card.tsx",
+          "type": "registry:ui",
+          "target": "~/src/ds/components/Card.tsx"
+        }
+      ]
+    },
+    {
+      "name": "overlays",
+      "type": "registry:ui",
+      "title": "Panneau et fiche latérale",
+      "description": "Panneau flottant (menu, réglages) et fiche latérale, avec entrée en ressort.",
+      "dependencies": [
+        "@radix-ui/react-popover",
+        "@radix-ui/react-dialog"
+      ],
+      "registryDependencies": [
+        "mariane-l/portfolio-design-system/button"
+      ],
+      "files": [
+        {
+          "path": "src/components/Overlays.tsx",
+          "type": "registry:ui",
+          "target": "~/src/ds/components/Overlays.tsx"
+        }
+      ]
+    },
+    {
+      "name": "small",
+      "type": "registry:ui",
+      "title": "Étiquette, stepper, chiffre clé",
+      "description": "Étiquette ronde ; stepper avec halo qui voyage ; chiffre qui compte jusqu'à sa valeur.",
+      "registryDependencies": [
+        "mariane-l/portfolio-design-system/core"
+      ],
+      "files": [
+        {
+          "path": "src/components/Small.tsx",
+          "type": "registry:ui",
+          "target": "~/src/ds/components/Small.tsx"
+        }
+      ]
+    },
+    {
+      "name": "portfolio",
+      "type": "registry:block",
+      "title": "Blocs portfolio",
+      "description": "Objet héros (curseur en trois matières), hero, titre de section, carte et grille de projets, en-tête d'étude de cas, chiffres, avant / après, média, verbatim, encart, notification, contact.",
+      "registryDependencies": [
+        "mariane-l/portfolio-design-system/button",
+        "mariane-l/portfolio-design-system/segmented",
+        "mariane-l/portfolio-design-system/small"
+      ],
+      "files": [
+        {
+          "path": "src/components/portfolio/HeroObject.tsx",
+          "type": "registry:component",
+          "target": "~/src/ds/components/portfolio/HeroObject.tsx"
+        },
+        {
+          "path": "src/components/portfolio/Portfolio.tsx",
+          "type": "registry:component",
+          "target": "~/src/ds/components/portfolio/Portfolio.tsx"
+        },
+        {
+          "path": "src/components/portfolio/portfolio.css",
+          "type": "registry:file",
+          "target": "~/src/ds/components/portfolio/portfolio.css"
+        }
+      ]
+    },
+    {
+      "name": "design-system",
+      "type": "registry:item",
+      "title": "Tout le système",
+      "description": "Installe tout, avec le point d'entrée index.ts.",
+      "registryDependencies": [
+        "mariane-l/portfolio-design-system/core",
+        "mariane-l/portfolio-design-system/agent-rules",
+        "mariane-l/portfolio-design-system/button",
+        "mariane-l/portfolio-design-system/segmented",
+        "mariane-l/portfolio-design-system/switch",
+        "mariane-l/portfolio-design-system/folder-tabs",
+        "mariane-l/portfolio-design-system/card",
+        "mariane-l/portfolio-design-system/overlays",
+        "mariane-l/portfolio-design-system/small",
+        "mariane-l/portfolio-design-system/portfolio"
+      ],
+      "files": [
+        {
+          "path": "src/components/index.ts",
+          "type": "registry:lib",
+          "target": "~/src/ds/components/index.ts"
+        }
+      ]
+    }
+  ]
+}
