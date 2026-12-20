@@ -1,0 +1,188 @@
+/* ============================================================
+   Jetons du design system portfolio
+   Source : mes fiches de style (outils d'analyse, Liquid glass).
+   Palette : « Sable ».
+   Deux axes indépendants, posés en attributs :
+     data-theme    = light | dark
+     data-material = standard | glass | chrome
+   Mouvement : « Liquide » (voir motion.ts).
+   ============================================================ */
+
+:root {
+  /* — Dimensions (Dimensions) — */
+  --r-in: 9px;        /* bouton dans une piste, petit bouton, fermer */
+  --r-ct: 12px;       /* contrôle, carte */
+  --r-pn: 16px;       /* panneau, onglet actif (haut) */
+  --r-sh: 24px;       /* feuille */
+  --r-full: 999px;
+  --h-ct: 38px;       /* contrôle = piste 3 + bouton 32 + 3 */
+  --h-in: 32px;
+  --h-sm: 28px;
+  --h-tab: 50px;
+  --s-1: 2px; --s-2: 4px; --s-3: 6px; --s-4: 8px; --s-5: 10px; --s-6: 12px;
+  --s-7: 16px; --s-8: 20px; --s-9: 24px; --s-10: 28px; --s-11: 40px;
+
+  /* — Typographie — */
+  --font-ui: "Inter", system-ui, sans-serif;
+  --font-display: "Newsreader", "Iowan Old Style", Georgia, serif; /* à valider */
+
+  /* — Thème clair (Thème) — */
+  --bg: #F4F4F2;
+  --sheet: #FFFFFF;
+  --sheet2: #EAE9E5;
+  --rim: #DCDBD7;
+  --edge: rgba(21, 20, 26, .14);
+  --ink: #15141A;
+  --ink2: #55545C;
+  --line: rgba(21, 20, 26, .42);
+  --rw0: color-mix(in srgb, var(--ink) 2.5%, transparent);
+  --rw1: color-mix(in srgb, var(--ink) 7%, transparent);
+  --sh: rgba(20, 18, 30, .06);
+
+  /* — Palette Sable — */
+  --acc: #26347A;
+  --acc-tint: rgba(38, 52, 120, .14);
+  --pri: #1F2A63;
+  --onpri: #FFFFFF;
+  --risk: #B23A23;
+  --risk-tint: rgba(178, 58, 35, .12);
+  --opp: #4A7A2E;
+  --opp-tint: rgba(74, 122, 46, .14);
+  --brand: #B38A55;
+
+  /* — Aurore (fond du verre) — */
+  --aur-bg: #EEE8DE;
+  --aur-a: #F1D3A8; --aur-b: #C7D2DD; --aur-c: #E9B999; --aur-d: #E4D6C0;
+
+  /* — Surfaces résolues (Standard par défaut) — */
+  --surf-sheet: var(--sheet);
+  --surf-band: var(--sheet);
+  --surf-pop: var(--sheet);
+  --surf-card: var(--sheet);
+  --surf-rim: var(--rim);
+  --surf-hair: var(--edge);
+  --card-shadow: inset 0 1px 0 rgba(255, 255, 255, .95), 0 0 0 1px var(--edge);
+  --pop-shadow: 0 0 0 1px var(--rim), 0 14px 34px var(--sh);
+  --drawer-shadow: 0 0 0 1px var(--rim), 0 24px 60px -16px rgba(20, 18, 30, .22);
+  --edge-grad: none;
+  --blur-pop: none;
+  --blur-band: none;
+  --track: color-mix(in srgb, var(--ink) 6%, transparent);
+  --track-shadow: inset 0 0 0 1px var(--edge);
+  --thumb: var(--sheet);
+  --thumb-shadow: 0 1px 3px rgba(0, 0, 0, .14), 0 0 0 1px var(--edge);
+
+  color-scheme: light;
+}
+
+[data-theme="dark"] {
+  --bg: #121116;
+  --sheet: #1D1C23;
+  --sheet2: #17161C;
+  --rim: #2E2D35;
+  --edge: rgba(255, 255, 255, .09);
+  --ink: #F2F1F5;
+  --ink2: #B6B4BF;
+  --line: rgba(242, 241, 245, .42);
+  --rw0: rgba(255, 255, 255, .035);
+  --rw1: rgba(255, 255, 255, .085);
+  --sh: rgba(0, 0, 0, .40);
+
+  --acc: #9DB0FF;
+  --acc-tint: rgba(110, 130, 230, .30);
+  --pri: #AFC0FF;
+  --onpri: #15141A;
+  --risk: #F08566;
+  --risk-tint: rgba(240, 133, 102, .26);
+  --opp: #A6CF7E;
+  --opp-tint: rgba(166, 207, 126, .20);
+
+  --aur-bg: #0B0A09;
+  --aur-a: #6A4826; --aur-b: #253546; --aur-c: #7A3E26; --aur-d: #1E2B38;
+
+  --card-shadow: inset 0 1px 0 rgba(255, 255, 255, .06), 0 0 0 1px var(--edge);
+  --thumb-shadow: 0 0 0 1px rgba(255, 255, 255, .14), inset 0 1px 0 rgba(255, 255, 255, .12), 0 1px 3px rgba(0, 0, 0, .4);
+  --drawer-shadow: 0 0 0 1px var(--rim), 0 24px 60px -16px rgba(0, 0, 0, .7);
+  color-scheme: dark;
+}
+
+/* — Matière Liquid glass (Matière) —
+   Les liserés et ombres teintés violet des specs sont réchauffés
+   pour la palette Sable : à valider. */
+[data-material="glass"] {
+  --surf-sheet: rgba(255, 255, 255, .56);
+  --surf-band: rgba(255, 255, 255, .74);
+  --surf-pop: rgba(255, 255, 255, .84);
+  --surf-card: linear-gradient(160deg, rgba(255,255,255,.94), rgba(255,255,255,.66) 48%, rgba(255,255,255,.80));
+  --surf-rim: rgba(120, 96, 60, .24);
+  --surf-hair: rgba(70, 50, 30, .16);
+  --card-shadow: inset 0 1px 0 rgba(255,255,255,.9), inset 0 -6px 10px -8px rgba(150,110,60,.16),
+                 0 1px 2px rgba(60,40,20,.06), 0 6px 16px -10px rgba(110,80,40,.22);
+  --pop-shadow: 0 0 0 1px var(--surf-rim), 0 14px 34px rgba(60, 40, 20, .12);
+  --drawer-shadow: 0 0 0 1px var(--surf-rim), 0 24px 60px -16px rgba(60, 40, 20, .28);
+  --edge-grad: linear-gradient(150deg, rgba(255,255,255,.95), rgba(255,255,255,.3) 40%, rgba(170,140,100,.18));
+  --blur-pop: blur(34px) saturate(200%);
+  --blur-band: blur(14px) saturate(180%);
+  --track: rgba(110, 80, 40, .06);
+  --track-shadow: inset 0 1px 2px rgba(60, 40, 20, .08), inset 0 0 0 1px var(--surf-hair);
+  --thumb: linear-gradient(160deg, rgba(255,255,255,.98), rgba(255,255,255,.78));
+  --thumb-shadow: inset 0 1px 0 #fff, 0 1px 2px rgba(60,40,20,.10), 0 4px 10px -6px rgba(110,80,40,.35);
+}
+
+/* Teinte du verre WebGL : le moteur la lit sur l'hôte (sinon il la devine
+   d'après le fond des parents, et nos voiles d'encre le trompent). */
+[data-material="glass"] { --glass-tint: #FFFFFF; }
+[data-theme="dark"][data-material="glass"] { --glass-tint: #1C1916; }
+
+[data-theme="dark"][data-material="glass"] {
+  --surf-sheet: rgba(22, 19, 16, .66);
+  --surf-band: rgba(26, 22, 18, .80);
+  --surf-pop: rgba(30, 26, 22, .86);
+  --surf-card: linear-gradient(160deg, rgba(255,255,255,.16), rgba(255,255,255,.05) 48%, rgba(255,255,255,.09));
+  --surf-rim: rgba(255, 255, 255, .14);
+  --surf-hair: rgba(255, 255, 255, .16);
+  --card-shadow: inset 0 1px 0 rgba(255,255,255,.18), inset 0 -6px 10px -8px rgba(255,200,140,.12),
+                 0 1px 2px rgba(0,0,0,.25), 0 8px 20px -10px rgba(0,0,0,.55);
+  --pop-shadow: 0 0 0 1px var(--surf-rim), 0 14px 34px rgba(0, 0, 0, .5);
+  --edge-grad: linear-gradient(150deg, rgba(255,255,255,.30), rgba(255,255,255,.06) 40%, rgba(255,200,140,.14));
+  --track: rgba(255, 255, 255, .06);
+  --track-shadow: inset 0 1px 2px rgba(0, 0, 0, .3), inset 0 0 0 1px var(--surf-hair);
+  --thumb: linear-gradient(160deg, rgba(255,255,255,.22), rgba(255,255,255,.08));
+  --thumb-shadow: inset 0 1px 0 rgba(255,255,255,.2), 0 1px 3px rgba(0,0,0,.4);
+}
+
+/* — Matière Chrome —
+   Règle (comme le verre) : une matière, pas une forme. Le chrome est réservé
+   à ce qu'on touche (bouton principal, pouces, bouton ouvert, halo d'étape)
+   et à un objet héros. Feuilles et cartes restent en Standard.
+   Texte : encre sombre en clair, blanc en sombre, avec un léger relief. */
+:root {
+  --chrome-fill: linear-gradient(180deg, #FBFBFC 0%, #E3E4E8 22%, #A9AAB0 48%, #EDEEF1 54%, #C7C8CD 76%, #F2F2F4 100%);
+  --chrome-ball: radial-gradient(circle at 35% 28%, #FFFFFF 0 12%, #D4D5DA 34%, #8E8F96 62%, #E9EAED 82%, #A4A5AB 100%);
+  --chrome-bevel: inset 0 1px 0 rgba(255,255,255,.95), inset 0 -1px 0 rgba(0,0,0,.28), inset 0 0 0 1px rgba(20,20,30,.22),
+                  0 1px 1px rgba(0,0,0,.16), 0 6px 14px -8px rgba(0,0,0,.45);
+  --chrome-ink: #15141A;
+  --chrome-emboss: 0 1px 0 rgba(255,255,255,.6);
+  --chrome-rim: linear-gradient(150deg, #FFFFFF, #9C9DA3 35%, #F4F4F6 55%, #85868C 80%, #E6E6E9);
+}
+[data-theme="dark"] {
+  --chrome-fill: linear-gradient(180deg, #8C8D94 0%, #4A4B52 24%, #222328 48%, #6A6B72 54%, #3A3B41 78%, #5C5D64 100%);
+  --chrome-ball: radial-gradient(circle at 35% 28%, #F2F2F4 0 10%, #9C9DA4 32%, #3C3D43 62%, #8A8B92 82%, #4E4F55 100%);
+  --chrome-bevel: inset 0 1px 0 rgba(255,255,255,.45), inset 0 -1px 0 rgba(0,0,0,.6), inset 0 0 0 1px rgba(0,0,0,.5),
+                  0 1px 1px rgba(0,0,0,.4), 0 6px 14px -8px rgba(0,0,0,.8);
+  --chrome-ink: #FFFFFF;
+  --chrome-emboss: 0 -1px 0 rgba(0,0,0,.6);
+  --chrome-rim: linear-gradient(150deg, #C9CACF, #3A3B41 35%, #9FA0A6 55%, #2C2D32 80%, #7E7F85);
+}
+[data-material="chrome"] { --edge-grad: var(--chrome-rim); }
+
+/* — Mouvement « Liquide » : durées et courbe CSS (les ressorts sont dans motion.ts) — */
+:root { --d-fast: 220ms; --d-mid: 380ms; --d-slow: 520ms; --ease: cubic-bezier(.2, .9, .25, 1.2); }
+
+[data-reduce="true"] *, [data-reduce="true"] *::before, [data-reduce="true"] *::after { transition: none !important; animation: none !important; }
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { transition: none !important; animation: none !important; }
+}
+@media (prefers-reduced-transparency: reduce) {
+  [data-material="glass"] { --surf-sheet: var(--sheet); --surf-band: var(--sheet); --surf-pop: var(--sheet); --blur-pop: none; --blur-band: none; }
+}

@@ -1,0 +1,13 @@
+# Travailler dans ce dépôt
+
+- Les règles d'usage du design system sont dans `src/AGENTS.md` : lis-les d'abord.
+- `src/vendor/liquid-glass/` est un moteur tiers (MIT) : ne pas le modifier.
+  Pour le mettre à jour, recopier ses trois fichiers depuis bilalgursen/liquid-glass
+  et noter le commit dans `VERSION.txt`.
+- Tout nouveau composant ou fichier doit être déclaré dans `registry.json`
+  (avec ses dépendances npm et ses `registryDependencies`), sinon il ne
+  s'installera pas via shadcn / MCP.
+- Avant de pousser : `npm run build` doit passer, et `npx shadcn@latest build`
+  doit valider le registry.
+- Le terrain de jeu (`src/App.tsx`, `src/samples.tsx`, `src/playground.css`)
+  ne fait pas partie du système : il n'est pas dans le registry.

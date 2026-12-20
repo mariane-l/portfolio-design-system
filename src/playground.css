@@ -1,0 +1,131 @@
+/* Page terrain de jeu (pas partie du design system) */
+* { box-sizing: border-box; min-width: 0; }
+html { background: var(--bg); }
+body {
+  margin: 0; min-height: 100vh; background: var(--bg); color: var(--ink);
+  font: 400 15px/1.45 var(--font-ui); font-feature-settings: "tnum" 1; -webkit-font-smoothing: antialiased; overflow-x: clip;
+}
+[data-material="glass"], [data-material="glass"] body { background: var(--aur-bg); }
+.aurora { display: none; }
+/* L'aurore est un vrai élément (pas un pseudo-élément) : le moteur de verre la voit et la réfracte. */
+[data-material="glass"] .aurora {
+  display: block; position: fixed; inset: 0; z-index: -1; pointer-events: none;
+  background:
+    url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='180' height='180'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 .07 0'/%3E%3C/filter%3E%3Crect width='180' height='180' filter='url(%23n)'/%3E%3C/svg%3E"),
+    radial-gradient(42% 38% at 12% 8%, var(--aur-a), transparent 70%),
+    radial-gradient(40% 40% at 88% 12%, var(--aur-b), transparent 70%),
+    radial-gradient(46% 42% at 78% 92%, var(--aur-c), transparent 70%),
+    radial-gradient(40% 46% at 14% 86%, var(--aur-d), transparent 70%),
+    var(--aur-bg);
+}
+#root { position: relative; z-index: 0; }
+h1, h2, h3, h4, p { margin: 0; }
+
+@media (max-width: 760px) { .logo { display: none; } }
+.logo { align-self: center; font: 500 21px/1 var(--font-ui); letter-spacing: .34em; text-transform: uppercase; white-space: nowrap; }
+
+/* En-tête de feuille */
+.head-row { display: flex; justify-content: space-between; align-items: flex-end; gap: 16px 32px; flex-wrap: wrap; padding: 28px max(3vw, 16px) 20px; }
+.h-display { font: 400 clamp(36px, 4.6vw, 56px)/1.02 var(--font-display); letter-spacing: -.02em; margin: 6px 0 8px; }
+.lead { color: var(--ink2); max-width: 62ch; }
+.label { font: 600 13px/1.3 var(--font-ui); color: var(--ink2); }
+.label-ui { font: 500 13px/1.3 var(--font-ui); color: var(--ink2); }
+.toolbar { display: flex; gap: 12px 18px; flex-wrap: wrap; align-items: flex-end; }
+.tool { display: grid; gap: 6px; }
+.field { display: grid; gap: 6px; }
+
+/* Typo de référence */
+.t-page { font: 600 30px/1.05 var(--font-ui); letter-spacing: -.02em; }
+.h-section { font: 600 22px/1.3 var(--font-ui); letter-spacing: -.02em; margin: 36px 0 12px; }
+.t-statement { font: 600 18px/1.3 var(--font-ui); letter-spacing: -.01em; }
+.t-body { font: 400 15px/1.45 var(--font-ui); }
+.t-ui { font: 500 13px/1.3 var(--font-ui); }
+
+/* Corps */
+.sheet-body { padding: 4px max(3vw, 16px) 0; }
+.grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 16px; }
+@media (max-width: 1100px) { .grid { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+@media (max-width: 700px) { .grid { grid-template-columns: minmax(0, 1fr); } .spec-wide { grid-column: auto !important; } }
+.spec {
+  display: grid; grid-template-rows: auto 1fr auto; gap: 14px; min-height: 230px; padding: 16px;
+  border-radius: var(--r-pn); background: color-mix(in srgb, var(--ink) 3.5%, transparent); box-shadow: inset 0 0 0 1px var(--surf-hair);
+}
+.spec-wide { grid-column: span 2; }
+.spec-title { font: 600 13px/1.3 var(--font-ui); color: var(--ink2); }
+.spec-stage { display: flex; flex-wrap: wrap; gap: 10px; align-items: center; justify-content: center; padding: 8px 0; }
+.spec-note { font: 400 12px/1.4 var(--font-ui); color: var(--ink2); }
+.stack { display: grid; gap: 12px; justify-items: center; }
+.stack-w { width: min(100%, 320px); justify-items: stretch; }
+.row { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; justify-content: center; }
+.inert { font: 500 13px/1 var(--font-ui); color: var(--ink2); padding: 0 6px; font-variant-numeric: tabular-nums; }
+.cards { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 12px; width: 100%; align-items: stretch; }
+@media (max-width: 900px) { .cards { grid-template-columns: minmax(0, 1fr); } }
+.card-top { display: flex; justify-content: space-between; align-items: center; gap: 8px; margin-bottom: 12px; }
+.card-title { font: 600 15px/1.4 var(--font-ui); }
+.card-text { font: 400 14px/1.45 var(--font-ui); color: var(--ink2); margin-top: 4px; }
+.sample { width: 100%; text-align: right; font-size: 12px; color: var(--ink2); }
+.menu-item { width: 100%; justify-content: flex-start; }
+.pointer { font: 500 13px/1.3 var(--font-ui); color: var(--ink2); }
+
+/* Mouvement */
+.intro { margin-bottom: 16px; }
+.persona-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 16px; }
+@media (max-width: 900px) { .persona-grid { grid-template-columns: minmax(0, 1fr); } }
+.persona { display: grid; gap: 6px; align-content: start; padding: 20px; border-radius: var(--r-pn); background: color-mix(in srgb, var(--ink) 3.5%, transparent); box-shadow: inset 0 0 0 1px var(--surf-hair); }
+.persona-name { font: 400 34px/1.05 var(--font-display); letter-spacing: -.01em; }
+.persona-pitch { font: 600 15px/1.4 var(--font-ui); margin-top: 4px; }
+.persona-demo { display: grid; gap: 16px; margin-top: 18px; justify-items: start; }
+.persona-demo .sw-row, .persona-demo .card { width: 100%; }
+.scroll { overflow-x: auto; }
+.tokens { width: 100%; border-collapse: separate; border-spacing: 0; font: 400 14px/1.4 var(--font-ui); }
+.tokens th { text-align: left; font: 600 13px/1.3 var(--font-ui); padding: 10px 12px; background: color-mix(in srgb, var(--ink) 7%, transparent); }
+.tokens th:first-child { border-radius: var(--r-ct) 0 0 var(--r-ct); }
+.tokens th:last-child { border-radius: 0 var(--r-ct) var(--r-ct) 0; }
+.tokens td { padding: 10px 12px; white-space: nowrap; }
+.tokens tbody tr:nth-child(odd) td { background: var(--rw0); }
+.tokens tbody tr:nth-child(even) td { background: var(--rw1); }
+.tokens td:first-child { color: var(--ink2); border-radius: var(--r-ct) 0 0 var(--r-ct); }
+.tokens td:last-child { border-radius: 0 var(--r-ct) var(--r-ct) 0; }
+
+/* Fondations */
+.found .h-section:first-child { margin-top: 12px; }
+.swatches { display: grid; grid-template-columns: repeat(auto-fill, minmax(180px, 1fr)); gap: 12px; margin-top: 16px; }
+.swatch { display: grid; gap: 4px; }
+.chip { height: 64px; border-radius: var(--r-ct); box-shadow: inset 0 0 0 1px var(--edge); }
+.sw-name { font: 600 13px/1.3 var(--font-ui); margin-top: 4px; }
+.swatch code { font: 400 12px/1.3 var(--font-ui); color: var(--ink2); }
+.type-list { display: grid; gap: 4px; }
+.type-row { display: flex; justify-content: space-between; align-items: baseline; gap: 16px; flex-wrap: wrap; padding: 12px 14px; border-radius: var(--r-ct); }
+.type-row:nth-child(odd) { background: var(--rw0); }
+.type-row:nth-child(even) { background: var(--rw1); }
+.type-row .h-display { margin: 0; }
+.type-row .h-section { margin: 0; }
+.radii { display: flex; flex-wrap: wrap; gap: 24px; align-items: flex-end; }
+.radius { display: grid; gap: 4px; justify-items: start; font: 600 13px/1.3 var(--font-ui); }
+.radius-box { width: 96px; height: 72px; background: var(--surf-card); box-shadow: var(--card-shadow); }
+.height-bar { width: 72px; border-radius: var(--r-in); background: var(--acc-tint); box-shadow: inset 0 0 0 1px var(--acc); }
+
+/* Mouvement (doc Liquide) */
+.motion-intro { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 24px; align-items: start; margin-top: 8px; }
+@media (max-width: 900px) { .motion-intro { grid-template-columns: minmax(0, 1fr); } }
+.rules { margin: 18px 0 0; padding-left: 18px; display: grid; gap: 6px; color: var(--ink2); }
+.motion-intro .persona-demo { margin-top: 0; }
+
+/* Pages */
+.sample-top { text-align: left; margin-top: 4px; }
+.case { margin-top: 24px; }
+.case-grid { display: grid; gap: 28px; margin-top: 28px; }
+.case-two { display: grid; grid-template-columns: minmax(0, 1.2fr) minmax(0, 1fr); gap: 24px; align-items: center; }
+@media (max-width: 860px) { .case-two { grid-template-columns: minmax(0, 1fr); } }
+
+/* En Verre, jamais de verre sur fond uni (règle de « 08 Liquid glass ») :
+   les démos reçoivent un fond avec matière, que le verre tord sur ses bords. */
+[data-material="glass"] .spec-stage, [data-material="glass"] .persona-demo {
+  border-radius: var(--r-ct); padding: 18px 12px;
+  background:
+    linear-gradient(90deg, color-mix(in srgb, var(--ink) 7%, transparent) 1px, transparent 1px) 0 0 / 22px 22px,
+    linear-gradient(color-mix(in srgb, var(--ink) 7%, transparent) 1px, transparent 1px) 0 0 / 22px 22px,
+    radial-gradient(40% 70% at 18% 30%, var(--aur-c), transparent 70%),
+    radial-gradient(40% 70% at 82% 70%, var(--aur-b), transparent 70%),
+    radial-gradient(30% 60% at 55% 20%, color-mix(in srgb, var(--acc) 22%, transparent), transparent 70%);
+}
