@@ -155,30 +155,30 @@
    Règle (comme le verre) : une matière, pas une forme. Le chrome est réservé
    à ce qu'on touche (boutons, pouces, bouton ouvert, halo d'étape, barre
    d'icônes, poignée) et à un objet héros. Feuilles et cartes restent en Standard.
-   Ce qui fait lire du chrome : un reflet d'environnement très contrasté
+   Ce qui fait lire du chrome : un reflet d'environnement doux et réaliste
    (ciel clair, ligne d'horizon sombre sous le texte, sol), un éclat spéculaire
    qui suit le pointeur, un bord net. Finition satinée : brossé discret.
    Contraste : la zone du texte (30 à 70 % de la hauteur) reste claire en
    clair et sombre en sombre ; l'horizon et l'éclat restent hors de cette zone. */
 :root {
   --chrome-fill: linear-gradient(180deg,
-    #FFFFFF 0%, #F1F2F5 10%, #DDE0E5 30%, #CACDD3 50%, #B3B7BE 68%, #6C7079 72.5%,
-    #8C9098 80%, #CFD2D7 92%, #E9EBEE 100%);
-  --chrome-soft: linear-gradient(180deg, #FFFFFF 0%, #F5F6F8 40%, #ECEEF1 68%, #D3D6DB 72.5%, #EEF0F2 86%, #FAFBFC 100%);
-  --chrome-glint: radial-gradient(70% 45% at var(--gx, 28%) 0%, rgba(255,255,255,.95), rgba(255,255,255,0) 70%);
-  --chrome-grain: repeating-linear-gradient(90deg, rgba(255,255,255,.07) 0 1px, rgba(0,0,0,.025) 1px 2px, transparent 2px 3px);
-  --chrome-ball: radial-gradient(circle at 32% 26%, #FFFFFF 0 8%, #EEF0F3 16%, #B7BBC3 38%, #6E727B 54%, #2E3036 60%, #8E929A 72%, #D8DBE0 88%, #A4A8AF 100%);
+    #FCFCFD 0%, #EFF1F3 16%, #E3E5E9 42%, #D6D9DD 64%, #B4B8BE 71%, #C6C9CE 79%,
+    #DDDFE3 91%, #ECEEF0 100%);
+  --chrome-soft: linear-gradient(180deg, #FFFFFF 0%, #F7F8F9 42%, #F0F1F3 66%, #E1E3E6 72%, #F1F2F4 86%, #FAFAFB 100%);
+  --chrome-glint: radial-gradient(60% 40% at var(--gx, 30%) 0%, rgba(255,255,255,.7), rgba(255,255,255,0) 72%);
+  --chrome-grain: linear-gradient(transparent, transparent);
+  --chrome-ball: radial-gradient(circle at 34% 28%, #FFFFFF 0 10%, #F0F1F3 20%, #D2D5DA 42%, #A7ABB2 62%, #C3C6CB 78%, #E4E6E9 92%, #C9CCD1 100%);
   --chrome-bevel:
-    inset 0 1px 0 rgba(255,255,255,.95), inset 0 -1px 0 rgba(0,0,0,.28), inset 0 0 0 1px rgba(255,255,255,.3),
-    0 0 0 1px rgba(40,42,50,.5), 0 1px 0 rgba(255,255,255,.9), 0 6px 14px -6px rgba(0,0,0,.45);
+    inset 0 1px 0 rgba(255,255,255,.9), inset 0 -1px 0 rgba(0,0,0,.12),
+    0 0 0 1px rgba(60,64,72,.28), 0 1px 2px rgba(0,0,0,.08), 0 6px 14px -8px rgba(0,0,0,.25);
   --chrome-bevel-soft:
-    inset 0 1px 0 #FFFFFF, inset 0 -1px 0 rgba(0,0,0,.12), 0 0 0 1px rgba(40,42,50,.32), 0 1px 0 rgba(255,255,255,.9), 0 4px 10px -6px rgba(0,0,0,.35);
-  --chrome-pressed: inset 0 2px 4px rgba(0,0,0,.35), inset 0 -1px 0 rgba(255,255,255,.7), 0 0 0 1px rgba(40,42,50,.5), 0 1px 0 rgba(255,255,255,.9);
+    inset 0 1px 0 #FFFFFF, inset 0 -1px 0 rgba(0,0,0,.06), 0 0 0 1px rgba(60,64,72,.2), 0 1px 2px rgba(0,0,0,.06), 0 4px 10px -8px rgba(0,0,0,.2);
+  --chrome-pressed: inset 0 1px 3px rgba(0,0,0,.2), inset 0 -1px 0 rgba(255,255,255,.7), 0 0 0 1px rgba(60,64,72,.3), 0 1px 0 rgba(255,255,255,.9);
   --chrome-ink: #111216;
-  --chrome-emboss: 0 1px 0 rgba(255,255,255,.75);
-  --chrome-engrave: drop-shadow(0 1px 0 rgba(255,255,255,.8)) drop-shadow(0 -.5px 0 rgba(0,0,0,.35));
-  --chrome-rim: linear-gradient(150deg, #FFFFFF, #8A8E96 35%, #F4F5F7 55%, #6E727B 80%, #E2E4E8);
-  --chrome-sheen: linear-gradient(105deg, transparent 38%, rgba(255,255,255,.8) 50%, transparent 62%);
+  --chrome-emboss: 0 1px 0 rgba(255,255,255,.6);
+  --chrome-engrave: drop-shadow(0 1px 0 rgba(255,255,255,.6));
+  --chrome-rim: linear-gradient(160deg, #FFFFFF, #B9BDC3 40%, #F2F3F5 58%, #A3A7AE 82%, #E6E8EB);
+  --chrome-sheen: linear-gradient(105deg, transparent 40%, rgba(255,255,255,.45) 50%, transparent 60%);
 }
 [data-theme="dark"] {
   --chrome-fill: linear-gradient(180deg,
@@ -186,7 +186,8 @@
     #8E929A 86%, #C4C7CD 100%);
   --chrome-soft: linear-gradient(180deg, #6E727A 0%, #44474D 26%, #36383E 55%, #3E4046 72%, #5A5D64 100%);
   --chrome-glint: radial-gradient(70% 40% at var(--gx, 28%) 0%, rgba(255,255,255,.4), rgba(255,255,255,0) 70%);
-  --chrome-grain: repeating-linear-gradient(90deg, rgba(255,255,255,.035) 0 1px, rgba(0,0,0,.06) 1px 2px, transparent 2px 3px);
+  /* pas de grain : il dessinait des hachures verticales */
+  --chrome-grain: linear-gradient(transparent, transparent);
   --chrome-ball: radial-gradient(circle at 32% 26%, #FFFFFF 0 7%, #D9DCE1 15%, #8E929A 36%, #3E4148 54%, #111216 60%, #6A6E76 72%, #B4B8BF 88%, #7C8088 100%);
   --chrome-bevel:
     inset 0 1px 0 rgba(255,255,255,.6), inset 0 -1px 0 rgba(0,0,0,.6), inset 0 0 0 1px rgba(255,255,255,.06),

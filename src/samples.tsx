@@ -113,3 +113,24 @@ export function WireFlow() {
     </svg>
   );
 }
+
+/** Écran de téléphone d'exemple (format portrait). */
+export function PhoneScreen() {
+  return (
+    <svg viewBox="0 0 180 390" preserveAspectRatio="xMidYMid slice">
+      <rect width="180" height="390" fill="var(--sheet)" />
+      <rect x="16" y="58" width="90" height="10" rx="5" fill="var(--ink)" opacity=".75" />
+      <rect x="16" y="76" width="130" height="6" rx="3" fill="var(--ink)" opacity=".14" />
+      <rect x="16" y="100" width="148" height="92" rx="14" fill="var(--acc)" opacity=".85" />
+      <rect x="28" y="160" width="70" height="8" rx="4" fill="#fff" opacity=".9" />
+      {[0, 1, 2].map((i) => (
+        <g key={i}>
+          <rect x="16" y={208 + i * 50} width="148" height="40" rx="10" fill="var(--sheet2)" />
+          <rect x="28" y={220 + i * 50} width="70" height="6" rx="3" fill="var(--ink)" opacity=".3" />
+          <rect x="28" y={232 + i * 50} width="46" height="5" rx="2.5" fill="var(--ink)" opacity=".14" />
+        </g>
+      ))}
+      <rect x="16" y="350" width="148" height="28" rx="9" fill="var(--ink)" opacity=".88" />
+    </svg>
+  );
+}

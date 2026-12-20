@@ -1,17 +1,20 @@
-import { useEffect, useState, type ReactNode } from "react";
+import { useEffect, useRef, useState, type ReactNode } from "react";
 import {
   MotionScope, MOTION, MaterialProvider, type TechniqueVariant,
   Button, IconButton, Segmented, Switch, FolderTabs, SheetHead, Card, Panel, PanelSection, Drawer, Tag, Stepper, Stat,
-  HeroObject, Hero, SectionHeader, ProjectGrid, CaseHeader, FigureRow, CompareSlider, MediaFrame, Quote, Insight,
+  HeroObject, Hero, SectionHeader, ProjectGrid, CaseHeader, FigureRow, CompareSlider, Quote, Insight,
   Toast, useToast, ContactBlock,
+  SiteHeader, CommandPalette, CommandTrigger, useCommandK, type Command, ReadingProgress, Toc, Accordion, Breadcrumb, NextProject,
+  Gallery, ImpactStat, DeviceMockup, Testimonial,
+  Tooltip, LinkPreview, MagneticButton, CustomCursor, ThemeToggle, BackToTop, PageTransition,
 } from "./components";
-import { PROJECTS, WireBefore, WireAfter, WireFlow } from "./samples";
+import { PROJECTS, WireBefore, WireAfter, WireFlow, PhoneScreen } from "./samples";
 import "./playground.css";
 
 type Theme = "light" | "dark";
 type Material = "standard" | "glass" | "chrome" | "technique";
 type Backdrop = "riche" | "aplat";
-type TabId = "composants" | "pages" | "mouvement" | "fondations";
+type TabId = "composants" | "navigation" | "pages" | "mouvement" | "fondations";
 
 export type Settings = { tab: TabId; material: Material; theme: Theme; reduce: boolean; technique: TechniqueVariant; backdrop: Backdrop };
 export const DEFAULTS: Settings = { tab: "composants", material: "standard", theme: "light", reduce: false, technique: "relief", backdrop: "riche" };
@@ -46,6 +49,23 @@ export default function App({ initial }: { initial: Settings }) {
   }, [s]);
 
   const [settingsOpen, setSettingsOpen] = useState(false);
+  const [cmdk, setCmdk] = useState(false);
+  useCommandK(setCmdk);
+  const go = (tab: TabId, id?: string) => {
+    set("tab", tab);
+    window.setTimeout(() => (id ? document.getElementById(id)?.scrollIntoView({ behavior: "smooth", block: "start" }) : window.scrollTo({ top: 0, behavior: "smooth" })), 380);
+  };
+  const commands: Command[] = [
+    { id: "c1", group: "Pages", label: "Composants", onSelect: () => go("composants") },
+    { id: "c2", group: "Pages", label: "Navigation et structure", onSelect: () => go("navigation") },
+    { id: "c3", group: "Pages", label: "Pages du portfolio", onSelect: () => go("pages") },
+    { id: "c4", group: "Pages", label: "Mouvement", onSelect: () => go("mouvement") },
+    { id: "c5", group: "Pages", label: "Fondations", onSelect: () => go("fondations") },
+    { id: "p1", group: "Projets d'exemple", label: "Simplifier un parcours de réservation", hint: "Étude de cas", keywords: "mobilité réservation", onSelect: () => go("pages", "case") },
+    { id: "p2", group: "Projets d'exemple", label: "Projets choisis", hint: "Grille", onSelect: () => go("pages", "work") },
+    { id: "a1", group: "Actions", label: s.theme === "dark" ? "Passer en thème clair" : "Passer en thème sombre", keywords: "theme mode nuit", onSelect: () => set("theme", s.theme === "dark" ? "light" : "dark") },
+    ...MATERIAL_ITEMS.map((mi) => ({ id: `m-${mi.value}`, group: "Actions", label: `Matière : ${mi.label}`, keywords: "matiere material", onSelect: () => set("material", mi.value) })),
+  ];
 
   const head = <PlaygroundHead s={s} set={set} />;
 
@@ -90,12 +110,15 @@ export default function App({ initial }: { initial: Settings }) {
         after={settings}
         sheetHead={head}
         tabs={[
-          { value: "composants", label: "Composants", content: <Components material={s.material} /> },
+          { value: "composants", label: "Composants", content: <Components material={s.material} theme={s.theme} onTheme={(t) => set("theme", t)} /> },
+          { value: "navigation", label: "Navigation", content: <NavigationDoc onPalette={() => setCmdk(true)} theme={s.theme} onTheme={(t) => set("theme", t)} /> },
           { value: "pages", label: "Pages", content: <Pages material={s.material} /> },
           { value: "mouvement", label: "Mouvement", content: <MotionDoc /> },
           { value: "fondations", label: "Fondations", content: <Foundations theme={s.theme} material={s.material} /> },
         ]}
       />
+      <CommandPalette open={cmdk} onOpenChange={setCmdk} commands={commands} />
+      <BackToTop />
     </MotionScope>
     </MaterialProvider>
   );
@@ -106,7 +129,7 @@ function PlaygroundHead({ s, set }: { s: Settings; set: <K extends keyof Setting
   const material = s.material;
   return (
     <SheetHead
-      kicker="Portfolio · base de composants v0.10"
+      kicker="Portfolio · base de composants v0.11"
       title="Design system"
       lead="Une géométrie, quatre matières, un mouvement liquide. Choisis une matière ; le verre s'adapte au thème."
       actions={<>
@@ -153,7 +176,7 @@ const NOTES = {
   stat: "Compte jusqu'à sa valeur en 900 ms.",
 };
 
-function Components({ material }: { material: Material }) {
+function Components({ material, theme, onTheme }: { material: Material; theme: Theme; onTheme: (t: Theme) => void }) {
   const n = NOTES;
   const [view, setView] = useState<"liste" | "grille" | "carte">("grille");
   const [zoom, setZoom] = useState<"moins" | "plus">("moins");
@@ -251,6 +274,8 @@ function Components({ material }: { material: Material }) {
         <p className="pointer">↑ Chapitres de cette page</p>
       </Spec>
 
+      <MicroSpecs theme={theme} onTheme={onTheme} />
+
       <Drawer open={drawer} onOpenChange={setDrawer} title="Refonte d'un parcours" subtitle="Étude de cas · contenu d'exemple">
         <div className="row"><Tag tone="accent">Recherche</Tag><Tag>Cartographie</Tag><Tag>Prototype</Tag></div>
         <Stat value={5} label="parcours redessinés" />
@@ -280,26 +305,7 @@ function Pages({ material }: { material: Material }) {
         <ProjectGrid projects={PROJECTS} filters={["Produit", "Recherche", "Design system"]} onOpen={goCase} />
       </div>
 
-      <div id="case" className="case">
-        <SectionHeader title="Gabarit d'étude de cas" intro="Tous les blocs d'une étude de cas, dans l'ordre du récit." />
-        <CaseHeader
-          kicker={<><Tag>Produit</Tag><Tag>Recherche</Tag></>}
-          title="Simplifier un parcours de réservation"
-          summary="Le problème en une phrase, ce que j'ai fait, et ce qui a changé. Le reste de la page déroule le récit."
-          meta={[{ label: "Rôle", value: "Lead product designer" }, { label: "Durée", value: "8 semaines" }, { label: "Équipe", value: "3 personnes" }, { label: "Livrables", value: "Cartographie, prototype" }]}
-        />
-        <div className="case-grid">
-          <FigureRow note="Chiffres d'exemple." items={[{ value: 12, label: "entretiens menés" }, { value: 5, label: "écrans redessinés" }, { value: 3, label: "pistes retenues" }]} />
-          <CompareSlider before={<WireBefore />} after={<WireAfter />} caption="Glisse la poignée, ou utilise les flèches du clavier. Écrans d'exemple." />
-          <div className="case-two">
-            <Quote source="Verbatim d'exemple · entretien n° 4">Je ne sais jamais par où commencer, tout est au même niveau.</Quote>
-            <Insight title="Ce que j'en ai retenu">Une seule phrase qui dit l'apprentissage, et ce qu'il a changé dans la conception.</Insight>
-          </div>
-          <MediaFrame caption="Le parcours cible en quatre écrans. Visuel d'exemple.">
-            <WireFlow />
-          </MediaFrame>
-        </div>
-      </div>
+      <CaseStudy />
 
       <div id="contact">
         <ContactBlock
@@ -310,6 +316,163 @@ function Pages({ material }: { material: Material }) {
         />
       </div>
       <Toast msg={toast.msg} />
+    </div>
+  );
+}
+
+const CASE_TOC = [
+  { id: "cs-contexte", label: "Contexte" },
+  { id: "cs-recherche", label: "Recherche" },
+  { id: "cs-conception", label: "Conception" },
+  { id: "cs-resultats", label: "Résultats" },
+];
+
+function CaseStudy() {
+  const ref = useRef<HTMLDivElement>(null);
+  const [inCase, setInCase] = useState(false);
+  useEffect(() => {
+    const io = new IntersectionObserver(([e]) => setInCase(e.isIntersecting), { threshold: 0 });
+    if (ref.current) io.observe(ref.current);
+    return () => io.disconnect();
+  }, []);
+  return (
+    <div id="case" className="case" ref={ref}>
+      {inCase && <ReadingProgress target={ref} label="Progression dans l'étude de cas" />}
+      <SectionHeader title="Gabarit d'étude de cas" intro="Tous les blocs d'une étude de cas, dans l'ordre du récit. Le trait en haut de l'écran suit la lecture." />
+      <Breadcrumb items={[{ label: "Accueil", href: "#top" }, { label: "Projets", href: "#work" }, { label: "Parcours de réservation" }]} />
+      <div className="case-layout">
+        <Toc items={CASE_TOC} />
+        <div className="case-grid">
+          <section id="cs-contexte" className="case-sec">
+            <CaseHeader
+              kicker={<><Tag>Produit</Tag><Tag>Recherche</Tag></>}
+              title="Simplifier un parcours de réservation"
+              summary="Le problème en une phrase, ce que j'ai fait, et ce qui a changé. Le reste de la page déroule le récit."
+              meta={[{ label: "Rôle", value: "Lead product designer" }, { label: "Durée", value: "8 semaines" }, { label: "Équipe", value: "3 personnes" }, { label: "Livrables", value: "Cartographie, prototype" }]}
+            />
+          </section>
+          <section id="cs-recherche" className="case-sec">
+            <h3 className="case-h">Recherche</h3>
+            <FigureRow note="Chiffres d'exemple." items={[{ value: 12, label: "entretiens menés" }, { value: 5, label: "écrans redessinés" }, { value: 3, label: "pistes retenues" }]} />
+            <div className="case-two">
+              <Quote source="Verbatim d'exemple · entretien n° 4">Je ne sais jamais par où commencer, tout est au même niveau.</Quote>
+              <Insight title="Ce que j'en ai retenu">Une seule phrase qui dit l'apprentissage, et ce qu'il a changé dans la conception.</Insight>
+            </div>
+          </section>
+          <section id="cs-conception" className="case-sec">
+            <h3 className="case-h">Conception</h3>
+            <CompareSlider before={<WireBefore />} after={<WireAfter />} caption="Glisse la poignée, ou utilise les flèches du clavier. Écrans d'exemple." />
+            <div className="devices">
+              <DeviceMockup device="phone" label="Écran mobile d'exemple"><PhoneScreen /></DeviceMockup>
+              <DeviceMockup device="browser" url="exemple.fr/reserver" label="Écran web d'exemple"><WireAfter /></DeviceMockup>
+            </div>
+            <Gallery columns={3} items={[
+              { id: "g1", content: PROJECTS[0].cover, alt: "Écrans mobiles", caption: "Exploration mobile. Visuel d'exemple." },
+              { id: "g2", content: PROJECTS[1].cover, alt: "Cartographie", caption: "Cartographie du service. Visuel d'exemple." },
+              { id: "g3", content: <WireFlow />, alt: "Parcours cible", caption: "Parcours cible. Visuel d'exemple." },
+            ]} />
+          </section>
+          <section id="cs-resultats" className="case-sec">
+            <h3 className="case-h">Résultats</h3>
+            <div className="impacts">
+              <ImpactStat prefix="+" value={32} unit="%" label="de réservations terminées" from="de 41 % à 54 % des parcours" source="Chiffre d'exemple, à remplacer par la source réelle." />
+              <ImpactStat prefix="−" value={1.8} decimals={1} unit="min" label="pour réserver" from="de 4,2 à 2,4 minutes" source="Chiffre d'exemple." />
+            </div>
+            <Testimonial sample quote="On a enfin un parcours qu'on peut expliquer en une phrase, et les équipes l'ont adopté sans formation." name="Prénom Nom" role="Responsable produit, client d'exemple" />
+            <NextProject href="#work" title="Cartographie de services" meta="Secteur public · 2026 · exemple" cover={PROJECTS[1].cover} />
+          </section>
+        </div>
+      </div>
+    </div>
+  );
+}
+
+/* Micro-détails (onglet Composants) */
+function MicroSpecs({ theme, onTheme }: { theme: Theme; onTheme: (t: Theme) => void }) {
+  const zone = useRef<HTMLDivElement>(null);
+  const [page, setPage] = useState<"a" | "b" | "c">("a");
+  const PAGES = { a: "Accueil", b: "Projets", c: "À propos" } as const;
+  return (
+    <>
+      <h2 className="grid-h">Micro-détails</h2>
+      <Spec title="Infobulle" note="Après 400 ms au survol, tout de suite au clavier. Un mot, jamais une phrase cachée.">
+        <Tooltip content="Copier le lien"><IconButton label="Copier le lien" icon={<LinkIcon />} /></Tooltip>
+        <Tooltip content="Temps de lecture estimé"><span className="tip-term" tabIndex={0}>6 min</span></Tooltip>
+      </Spec>
+      <Spec title="Lien avec aperçu" note="Le lien reste un lien ; la carte montre où il mène.">
+        <p className="lp-demo">Voir aussi le <LinkPreview href="https://exemple.fr/cartographie" title="Cartographie de services" description="Étude de cas d'exemple." image={PROJECTS[1].cover}>projet de cartographie</LinkPreview>.</p>
+      </Spec>
+      <Spec title="Bouton magnétique" note="Attiré par le pointeur dans un rayon, revient en ressort. Inactif au doigt.">
+        <MagneticButton icon={<MailIcon />}>Me contacter</MagneticButton>
+      </Spec>
+      <Spec title="Curseur personnalisé" note="Survole la zone : un point, un anneau qui suit et grandit sur ce qui se clique.">
+        <div className="cursor-zone" ref={zone}>
+          <CustomCursor scope={zone} />
+          <Button variant="secondary">Un bouton</Button>
+          <span className="cursor-card" data-cursor="Voir">Une image</span>
+        </div>
+      </Spec>
+      <Spec title="Bascule de thème" note="Le soleil devient une lune. Elle change vraiment le thème de la page.">
+        <ThemeToggle theme={theme} onChange={onTheme} />
+      </Spec>
+      <Spec title="Retour en haut" note="Apparaît en bas à droite après 600 px de défilement ; l'anneau dit où l'on en est.">
+        <p className="pointer">↘ Fais défiler la page</p>
+      </Spec>
+      <Spec wide title="Transition entre pages" note="La page qui part s'estompe, un voile balaie, la nouvelle arrive.">
+        <div className="pt-demo">
+          <Segmented label="Page" value={page} onChange={setPage} items={(Object.keys(PAGES) as (keyof typeof PAGES)[]).map((k) => ({ value: k, label: PAGES[k] }))} />
+          <div className="pt-frame">
+            <PageTransition id={page}>
+              <div className="pt-page"><p className="overline">Page d'exemple</p><p className="pt-title">{PAGES[page]}</p></div>
+            </PageTransition>
+          </div>
+        </div>
+      </Spec>
+    </>
+  );
+}
+
+/* Onglet Navigation */
+function NavigationDoc({ onPalette, theme, onTheme }: { onPalette: () => void; theme: Theme; onTheme: (t: Theme) => void }) {
+  const scroller = useRef<HTMLDivElement>(null);
+  const links = [
+    { label: "Projets", href: "#nav-demo", active: true },
+    { label: "À propos", href: "#nav-demo" },
+    { label: "Notes", href: "#nav-demo" },
+    { label: "Contact", href: "#nav-demo" },
+  ];
+  return (
+    <div className="grid">
+      <Spec wide title="En-tête de site" note="Une pastille flottante. Fais défiler le cadre : elle se cache en descendant, revient en remontant. Sur petit écran, un menu plein écran.">
+        <div className="nav-frame" ref={scroller} id="nav-demo">
+          <SiteHeader fixed={false} scrollRef={scroller} brand="Mariane" links={links}
+            actions={<><CommandTrigger onClick={onPalette} /><ThemeToggle theme={theme} onChange={onTheme} /></>} />
+          <div className="nav-filler">
+            {Array.from({ length: 8 }).map((_, i) => <div key={i} className="nav-block">{i === 0 ? "Contenu d'exemple : fais défiler" : ""}</div>)}
+          </div>
+        </div>
+      </Spec>
+      <Spec title="Palette de commandes" note="⌘ K ou Ctrl K, partout dans cette page : projets, chapitres, actions. Flèches et Entrée.">
+        <CommandTrigger onClick={onPalette} label="Rechercher" />
+      </Spec>
+      <Spec title="Fil d'Ariane" note="Où je suis, d'où je viens. Le dernier élément n'est pas un lien.">
+        <Breadcrumb items={[{ label: "Accueil", href: "#nav-demo" }, { label: "Projets", href: "#nav-demo" }, { label: "Parcours de réservation" }]} />
+      </Spec>
+      <Spec wide title="Accordéon" note="FAQ, méthode, détails : une question par ligne, le + pivote en ×.">
+        <div className="acc-demo">
+          <Accordion items={[
+            { value: "q1", title: "Sur quels types de projets interviens-tu ?", content: "Texte d'exemple : produits numériques, de la recherche au design system." },
+            { value: "q2", title: "Comment se passe une mission ?", content: "Texte d'exemple : cadrage, recherche, conception, tests, passation." },
+            { value: "q3", title: "Peux-tu travailler avec une équipe existante ?", content: "Texte d'exemple : oui, en binôme avec le produit et le développement." },
+          ]} />
+        </div>
+      </Spec>
+      <Spec title="Progression et sommaire" note="Dans l'onglet Pages, étude de cas : un trait suit la lecture en haut de l'écran, le sommaire suit la section lue.">
+        <p className="pointer">→ Onglet Pages</p>
+      </Spec>
+      <Spec title="Projet suivant" note="En fin d'étude de cas. En verre, le texte est une plaque posée sur la couverture.">
+        <p className="pointer">→ Onglet Pages, fin de l'étude</p>
+      </Spec>
     </div>
   );
 }
@@ -503,6 +666,8 @@ const I = (d: string) => (
   <svg width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" strokeWidth="1.6" strokeLinecap="round" strokeLinejoin="round"><path d={d} /></svg>
 );
 function PlayIcon() { return I("M5 3.5v9l7-4.5z"); }
+function LinkIcon() { return I("M6.5 9.5l3-3M7 4.5l1-1a2.5 2.5 0 0 1 3.5 3.5l-1 1M9 11.5l-1 1A2.5 2.5 0 0 1 4.5 9l1-1"); }
+function MailIcon() { return I("M2.5 4.5h11v7h-11zM2.5 4.5l5.5 4 5.5-4"); }
 function MinusIcon() { return I("M3.5 8h9"); }
 function PlusIcon() { return I("M8 3.5v9M3.5 8h9"); }
 function BackIcon() { return I("M10 3.5L5.5 8l4.5 4.5"); }

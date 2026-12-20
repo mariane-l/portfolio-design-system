@@ -57,9 +57,11 @@ export function ProjectCard({ p, onOpen }: { p: Project; onOpen?: (p: Project) =
   const rotateX = useTransform(useSpring(py, { stiffness: 200, damping: 20 }), (v) => v * -m.tilt);
   const rotateY = useTransform(useSpring(px, { stiffness: 200, damping: 20 }), (v) => v * m.tilt);
   const [hover, setHover] = useState(false);
-  // Pas de verre sur la carte : il irait encadrer l'image. Il se pose sur la
-  // pastille « ouvrir », au-dessus de l'image, où il a quelque chose à réfracter.
-  const g = useGlass("control", { swell: false });
+  // Verre : pas de dalle autour de l'image. L'image occupe toute la carte et la
+  // légende est une plaque de verre posée dessus : elle réfracte la couverture.
+  // Autres matières : carte classique, pastille « ouvrir » sur l'image.
+  const g = useGlass("card", { tint: 0.66 });
+  const plate = g.active;
   const onMove = (e: PointerEvent<HTMLElement>) => {
     trackPointer(e);
     if (m.reduce) return;
@@ -71,7 +73,7 @@ export function ProjectCard({ p, onOpen }: { p: Project; onOpen?: (p: Project) =
     <motion.button
       type="button"
       layout
-      className="pcard card card-int edge"
+      className={`pcard card card-int edge${plate ? " pcard-plate" : ""}`}
       style={m.reduce ? undefined : { rotateX, rotateY, transformPerspective: 900 }}
       initial={m.reduce ? false : { opacity: 0, scale: 0.96 }}
       animate={{ opacity: 1, scale: 1 }}
@@ -86,19 +88,22 @@ export function ProjectCard({ p, onOpen }: { p: Project; onOpen?: (p: Project) =
     >
       <span className="pcard-cover">
         <motion.span className="pcard-cover-in" animate={{ scale: hover && !m.reduce ? 1.04 : 1 }} transition={m.panel}>{p.cover}</motion.span>
-        <motion.span className="pcard-open" aria-hidden="true" {...g.host}
-          animate={{ x: hover ? 0 : -2, y: hover ? 0 : 2, opacity: hover ? 1 : 0.88 }} transition={m.spring}>
-          {g.layer}
-          <span className="pcard-open-ic">→</span>
-        </motion.span>
+        {!plate && (
+          <motion.span className="pcard-open" aria-hidden="true"
+            animate={{ x: hover ? 0 : -2, y: hover ? 0 : 2, opacity: hover ? 1 : 0.88 }} transition={m.spring}>
+            <span className="pcard-open-ic">→</span>
+          </motion.span>
+        )}
       </span>
-      <span className="pcard-body">
+      <motion.span className="pcard-body" {...g.host} animate={plate && !m.reduce ? { y: hover ? -4 : 0 } : undefined} transition={m.spring}>
+        {g.layer}
         <span className="pcard-top">
           <span className="pcard-title">{p.title}</span>
+          {plate && <motion.span className="pcard-arrow" aria-hidden="true" animate={{ x: hover ? 3 : 0 }} transition={m.spring}>→</motion.span>}
         </span>
         <span className="pcard-meta">{p.client} · {p.year}</span>
         <span className="pcard-tags">{p.tags.map((t) => <Tag key={t}>{t}</Tag>)}</span>
-      </span>
+      </motion.span>
     </motion.button>
   );
 }
@@ -147,11 +152,16 @@ export function FigureRow({ items, note }: { items: { value: number; unit?: stri
   return (
     <div>
       <div className="figures">
-        {items.map((it) => <div key={it.label} className="figure"><Stat {...it} /></div>)}
+        {items.map((it) => <Figure key={it.label} {...it} />)}
       </div>
       {note && <p className="sample">{note}</p>}
     </div>
   );
+}
+
+function Figure(it: { value: number; unit?: string; label: string }) {
+  const g = useGlass("card", { tint: 0.62 });
+  return <div className="figure edge" {...g.host}>{g.layer}<Stat {...it} /></div>;
 }
 
 /* ------------------------------------------------------------
@@ -188,8 +198,8 @@ export function CompareSlider({ before, after, labels = ["Avant", "Après"], cap
       <div ref={ref} className="compare" onPointerDown={(e) => { setGrab(true); move(e.clientX); }}>
         <div className="compare-layer">{after}</div>
         <div className="compare-layer compare-before" style={{ clipPath: `inset(0 ${100 - v}% 0 0)` }}>{before}</div>
-        <span className="compare-label compare-label-l">{labels[0]}</span>
-        <span className="compare-label compare-label-r">{labels[1]}</span>
+        <CompareLabel side="l">{labels[0]}</CompareLabel>
+        <CompareLabel side="r">{labels[1]}</CompareLabel>
         <div className="compare-line" style={{ left: `${v}%` }}>
           <motion.div
             role="slider"
@@ -215,6 +225,11 @@ export function CompareSlider({ before, after, labels = ["Avant", "Après"], cap
   );
 }
 
+function CompareLabel({ side, children }: { side: "l" | "r"; children: ReactNode }) {
+  const g = useGlass("control", { swell: false });
+  return <span className={`compare-label compare-label-${side}`} {...g.host}>{g.layer}<span className="glass-txt">{children}</span></span>;
+}
+
 /** Cadre de média avec légende. */
 export function MediaFrame({ children, caption }: { children: ReactNode; caption?: ReactNode }) {
   return (
@@ -237,8 +252,10 @@ export function Quote({ children, source }: { children: ReactNode; source: React
 
 /** Encart teinté (« À retenir », « Ce que j'ai appris »), barre gauche 3 px. */
 export function Insight({ title, children, tone = "accent" }: { title: string; children: ReactNode; tone?: "accent" | "opp" | "risk" }) {
+  const g = useGlass("card", { tint: 0.7 });
   return (
-    <aside className={`insight insight-${tone}`}>
+    <aside className={`insight insight-${tone}`} {...g.host}>
+      {g.layer}
       <h3 className="insight-title">{title}</h3>
       <div className="insight-body">{children}</div>
     </aside>
@@ -294,8 +311,10 @@ export function ContactBlock({ title, email, links, onCopied }: { title: ReactNo
       onCopied("Copie impossible : sélectionne l'adresse");
     }
   };
+  const g = useGlass("card", { tint: 0.62 });
   return (
-    <section className="contact">
+    <section className="contact edge" {...g.host}>
+      {g.layer}
       <h2 className="contact-title">{title}</h2>
       <div className="contact-row">
         <span className="contact-mail">{email}</span>

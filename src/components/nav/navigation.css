@@ -1,0 +1,134 @@
+/* ============================================================
+   Navigation et structure. Rayons 9 / 12 / 16, hauteurs 38 / 32 / 28.
+   Verre : en-tête, palette, menu mobile (ce qui flotte).
+   Chrome : pastille active, barre de progression, repère du sommaire.
+   ============================================================ */
+
+/* ---------- En-tête de site (pastille flottante) ---------- */
+.site-head { z-index: 40; display: flex; justify-content: center; padding: 12px max(2vw, 12px); pointer-events: none; }
+.site-head-fixed { position: fixed; top: 0; left: 0; right: 0; }
+.site-pill {
+  pointer-events: auto; position: relative; display: flex; align-items: center; gap: 8px; width: min(920px, 100%);
+  height: 52px; padding: 0 7px 0 16px; border-radius: var(--r-pn);
+  background: var(--surf-pop); box-shadow: var(--pop-shadow); -webkit-backdrop-filter: var(--blur-pop); backdrop-filter: var(--blur-pop);
+  transition: box-shadow var(--d-mid) ease;
+}
+.site-brand { font: 400 20px/1 var(--font-display); letter-spacing: -.01em; color: var(--ink); text-decoration: none; margin: 0; white-space: nowrap; }
+.site-links { display: flex; gap: 2px; margin: 0 auto; }
+.site-link { position: relative; display: grid; place-items: center; height: 32px; padding: 0 12px; border-radius: var(--r-in);
+  font: 500 14px/1 var(--font-ui); color: var(--ink2); text-decoration: none; transition: color var(--d-fast) ease; }
+.site-link[aria-current="page"], .site-link:hover { color: var(--ink); }
+.site-link-t { position: relative; z-index: 1; }
+.nav-pill { position: absolute; inset: 0; border-radius: var(--r-in); background: color-mix(in srgb, var(--ink) 7%, transparent); z-index: 0; }
+.site-actions { display: flex; align-items: center; gap: 6px; }
+.site-burger { display: none; }
+@media (max-width: 760px) {
+  .site-links { display: none; }
+  .site-actions { margin-left: auto; }
+  .site-actions > :not(.theme-toggle) { display: none; }
+  .site-burger { display: inline-grid; }
+}
+
+/* Menu plein écran (mobile) */
+.mmenu { position: fixed; inset: 8px; z-index: 90; border-radius: var(--r-sh); padding: 16px 20px 28px; display: grid; grid-template-rows: auto 1fr; overflow: auto;
+  background: var(--sheet); box-shadow: var(--drawer-shadow); }
+[data-material="glass"] .mmenu:not([data-glass-ready]) { background: var(--surf-pop); -webkit-backdrop-filter: var(--blur-pop); backdrop-filter: var(--blur-pop); }
+.mmenu-top { display: flex; justify-content: space-between; align-items: center; height: 40px; }
+.mmenu-links { display: grid; align-content: center; gap: 4px; }
+.mmenu-link { display: flex; align-items: baseline; gap: 14px; padding: 10px 4px; font: 400 clamp(36px, 9vw, 56px)/1.05 var(--font-display); letter-spacing: -.02em; color: var(--ink); text-decoration: none; border-bottom: 1px solid var(--surf-hair); }
+.mmenu-link[aria-current="page"] { color: var(--acc); }
+.mmenu-n { font: 500 13px/1 var(--font-ui); color: var(--ink2); font-variant-numeric: tabular-nums; }
+
+/* ---------- Palette de commandes ---------- */
+.cmdk { position: fixed; left: 50%; top: min(18vh, 140px); z-index: 90; width: min(560px, calc(100vw - 24px)); translate: -50% 0;
+  border-radius: var(--r-pn); background: var(--surf-pop); box-shadow: var(--drawer-shadow), var(--pop-shadow);
+  -webkit-backdrop-filter: var(--blur-pop); backdrop-filter: var(--blur-pop); overflow: hidden; }
+[data-glass-ready].cmdk { overflow: visible; }
+.cmdk > :not(canvas) { position: relative; z-index: 1; }
+.cmdk-in { display: flex; align-items: center; gap: 10px; height: 52px; padding: 0 14px; border-bottom: 1px solid var(--surf-hair); color: var(--ink2); }
+.cmdk-in input { flex: 1; min-width: 0; height: 100%; border: 0; background: transparent; font: 400 16px/1 var(--font-ui); color: var(--ink); outline: none; }
+.cmdk-in input::placeholder { color: var(--ink2); }
+.cmdk-list { max-height: min(50vh, 360px); overflow: auto; padding: 6px; }
+.cmdk-group { margin: 8px 8px 4px; font: 600 12px/1.3 var(--font-ui); color: var(--ink2); }
+.cmdk-item { position: relative; display: flex; align-items: center; justify-content: space-between; gap: 12px; height: 38px; padding: 0 10px; border-radius: var(--r-in); cursor: pointer; font: 500 14px/1 var(--font-ui); color: var(--ink); }
+.cmdk-item > span:not(.cmdk-hl) { position: relative; z-index: 1; }
+.cmdk-hint { font-weight: 400; font-size: 13px; color: var(--ink2); }
+.cmdk-empty { padding: 18px 10px; color: var(--ink2); font: 400 14px/1.4 var(--font-ui); }
+.cmdk-foot { display: flex; gap: 16px; padding: 8px 14px; border-top: 1px solid var(--surf-hair); font: 400 12px/1 var(--font-ui); color: var(--ink2); }
+.cmdk-foot span { display: inline-flex; gap: 4px; align-items: center; }
+.kbd { display: inline-grid; place-items: center; min-width: 22px; height: 22px; padding: 0 5px; border-radius: 6px; font: 500 11px/1 var(--font-ui); color: var(--ink2); background: color-mix(in srgb, var(--ink) 6%, transparent); box-shadow: inset 0 -1px 0 color-mix(in srgb, var(--ink) 12%, transparent); }
+.cmdk-trigger { display: inline-flex; align-items: center; gap: 8px; height: 32px; padding: 0 6px 0 10px; border: 0; border-radius: var(--r-in); cursor: pointer;
+  font: 500 13px/1 var(--font-ui); color: var(--ink2); background: color-mix(in srgb, var(--ink) 5%, transparent); box-shadow: inset 0 0 0 1px var(--surf-hair); }
+.cmdk-trigger:hover { color: var(--ink); }
+
+/* ---------- Progression de lecture ---------- */
+.readbar { position: fixed; top: 0; left: 0; right: 0; z-index: 60; height: 3px; pointer-events: none; }
+.readbar-fill { height: 100%; background: var(--acc); transform-origin: 0 50%; border-radius: 0 3px 3px 0; }
+
+/* ---------- Sommaire collant ---------- */
+.toc { position: sticky; top: 96px; align-self: start; }
+.toc ol { list-style: none; margin: 10px 0 0; padding: 0 0 0 1px; display: grid; gap: 2px; border-left: 1px solid var(--surf-hair); }
+.toc-link { position: relative; display: block; padding: 6px 0 6px 14px; font: 500 14px/1.35 var(--font-ui); color: var(--ink2); text-decoration: none; transition: color var(--d-fast) ease; }
+.toc-link[aria-current="location"], .toc-link:hover { color: var(--ink); }
+.toc-mark { position: absolute; left: -2px; top: 6px; bottom: 6px; width: 3px; border-radius: 3px; background: var(--acc); }
+
+/* ---------- Accordéon ---------- */
+.acc { border-radius: var(--r-pn); background: var(--surf-card); box-shadow: var(--card-shadow); overflow: hidden; }
+[data-material="glass"] .acc { -webkit-backdrop-filter: blur(12px) saturate(1.3); backdrop-filter: blur(12px) saturate(1.3); }
+.acc-item + .acc-item { border-top: 1px solid var(--surf-hair); }
+.acc-h { margin: 0; }
+.acc-trigger { width: 100%; display: flex; align-items: center; justify-content: space-between; gap: 16px; min-height: 52px; padding: 12px 18px; border: 0; background: transparent; cursor: pointer; text-align: left;
+  font: 600 15px/1.35 var(--font-ui); color: var(--ink); }
+.acc-trigger:hover { background: color-mix(in srgb, var(--ink) 3%, transparent); }
+.acc-sign { display: grid; place-items: center; flex: none; width: 28px; height: 28px; border-radius: var(--r-full); font: 400 20px/1 var(--font-ui); color: var(--ink2);
+  box-shadow: inset 0 0 0 1px var(--surf-hair); }
+.acc-body { overflow: hidden; }
+.acc-in { padding: 0 18px 18px; max-width: 64ch; font: 400 15px/1.55 var(--font-ui); color: var(--ink2); }
+
+/* ---------- Fil d'Ariane ---------- */
+.crumbs ol { list-style: none; display: flex; flex-wrap: wrap; gap: 6px; margin: 0; padding: 0; font: 500 13px/1.3 var(--font-ui); }
+.crumbs li { display: inline-flex; gap: 6px; align-items: center; color: var(--ink2); }
+.crumbs a { color: var(--ink2); text-decoration: none; border-radius: 4px; }
+.crumbs a:hover { color: var(--ink); text-decoration: underline; text-underline-offset: 3px; }
+.crumbs [aria-current="page"] { color: var(--ink); }
+.crumb-sep { color: color-mix(in srgb, var(--ink2) 60%, transparent); }
+
+/* ---------- Projet suivant ---------- */
+.nextp { position: relative; display: grid; grid-template-columns: minmax(0, 1.1fr) minmax(0, 1fr); align-items: stretch; overflow: hidden; text-decoration: none; color: var(--ink);
+  border-radius: var(--r-pn); background: var(--surf-card); box-shadow: var(--card-shadow); }
+.nextp-cover { display: block; overflow: hidden; background: var(--sheet2); min-height: 200px; }
+.nextp-cover-in, .nextp-cover-in svg { display: block; width: 100%; height: 100%; }
+.nextp-body { position: relative; display: grid; align-content: center; gap: 8px; padding: 24px 28px; }
+.nextp-title { font: 400 clamp(26px, 3vw, 38px)/1.08 var(--font-display); letter-spacing: -.015em; }
+.nextp-meta { font: 400 14px/1.3 var(--font-ui); color: var(--ink2); }
+.nextp-arrow { font: 500 22px/1 var(--font-ui); margin-top: 6px; }
+@media (max-width: 700px) { .nextp { grid-template-columns: minmax(0, 1fr); } }
+/* Verre : la couverture fait la carte, le texte est une plaque posée dessus */
+.nextp.nextp-plate { display: block; overflow: visible; background: none; box-shadow: 0 18px 40px -26px rgba(60, 40, 20, .45); }
+.nextp-plate .nextp-cover { border-radius: var(--r-pn); aspect-ratio: 21 / 8; min-height: 220px; }
+.nextp-plate .nextp-body { position: absolute; left: 12px; bottom: 12px; width: min(380px, calc(100% - 24px)); padding: 16px 18px; border-radius: var(--r-ct); --glass-tint: #FFFFFF; }
+[data-theme="dark"] .nextp-plate .nextp-body { --glass-tint: #1C1916; }
+.nextp-plate .nextp-body > :not(canvas) { position: relative; z-index: 1; }
+.nextp-plate .nextp-body:not([data-glass-ready]) { background: rgba(255,255,255,.78); -webkit-backdrop-filter: blur(12px); backdrop-filter: blur(12px); }
+[data-theme="dark"] .nextp-plate .nextp-body:not([data-glass-ready]) { background: rgba(24,21,18,.74); }
+
+/* ============================================================
+   Chrome : ce qui indique est en métal.
+   ============================================================ */
+[data-material="chrome"] .nav-pill { background: var(--chrome-glint), var(--chrome-fill); box-shadow: var(--chrome-bevel); }
+[data-material="chrome"] :is(.site-link[aria-current="page"], .site-link:hover, .cmdk-item[aria-selected="true"]) { color: var(--chrome-ink); text-shadow: var(--chrome-emboss); }
+[data-material="chrome"] .readbar-fill { background: linear-gradient(180deg, #FFFFFF, #C9CCD1 45%, #8E929A 55%, #D6D9DD); box-shadow: 0 0 0 .5px rgba(0,0,0,.25); }
+[data-theme="dark"][data-material="chrome"] .readbar-fill { background: linear-gradient(180deg, #DCDFE5, #6C7078 45%, #2A2C32 55%, #8E929A); }
+[data-material="chrome"] .toc-mark { background: linear-gradient(90deg, #FFFFFF, #9EA2AA 50%, #E4E6E9); box-shadow: 0 0 0 .5px rgba(0,0,0,.3); }
+[data-theme="dark"][data-material="chrome"] .toc-mark { background: linear-gradient(90deg, #DCDFE5, #4E5159 50%, #A0A4AC); }
+[data-material="chrome"] .acc-sign { background: var(--chrome-glint), var(--chrome-soft); box-shadow: var(--chrome-bevel-soft); color: var(--chrome-ink); }
+[data-material="chrome"] .kbd { background: var(--chrome-soft); box-shadow: var(--chrome-bevel-soft); color: var(--chrome-ink); }
+[data-material="chrome"] :is(.acc, .nextp)::after { opacity: .7; }
+
+/* ============================================================
+   Verre : hôtes WebGL (en-tête, palette, menu). Sans WebGL, verre CSS.
+   ============================================================ */
+[data-glass-ready]:is(.site-pill, .mmenu) { background: none; box-shadow: none; -webkit-backdrop-filter: none; backdrop-filter: none; }
+[data-glass-ready].cmdk { background: none; box-shadow: none; -webkit-backdrop-filter: none; backdrop-filter: none; }
+[data-material="glass"] .nav-pill { background: rgba(255, 255, 255, .7); box-shadow: inset 0 0 0 1px rgba(255,255,255,.9), 0 2px 6px -2px rgba(60,40,20,.25); }
+[data-theme="dark"][data-material="glass"] .nav-pill { background: rgba(255, 255, 255, .12); box-shadow: inset 0 0 0 1px rgba(255,255,255,.18); }

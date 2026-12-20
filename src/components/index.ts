@@ -19,3 +19,12 @@ export {
   Hero, SectionHeader, ProjectCard, ProjectGrid, type Project, CaseHeader, FigureRow,
   CompareSlider, MediaFrame, Quote, Insight, Toast, useToast, ContactBlock,
 } from "./portfolio/Portfolio";
+import "./nav/navigation.css";
+export {
+  SiteHeader, type NavLink, CommandPalette, CommandTrigger, useCommandK, type Command,
+  ReadingProgress, Toc, Accordion, Breadcrumb, NextProject,
+} from "./nav/Navigation";
+import "./showcase/showcase.css";
+export { Gallery, Lightbox, type GalleryItem, ImpactStat, DeviceMockup, Testimonial } from "./showcase/Showcase";
+import "./micro/micro.css";
+export { Tooltip, LinkPreview, Magnetic, MagneticButton, CustomCursor, ThemeToggle, BackToTop, PageTransition } from "./micro/Micro";
