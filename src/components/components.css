@@ -240,18 +240,36 @@
 [data-material="chrome"] .seg-skin,
 [data-material="chrome"] .iconbtn[aria-expanded="true"],
 [data-material="chrome"] .step-halo {
-  background: var(--chrome-fill); background-size: 100% 180%; background-position: 50% var(--py, 50%);
+  background: var(--chrome-grain), var(--chrome-fill); background-size: auto, 100% 180%; background-position: 0 0, 50% var(--py, 50%);
   box-shadow: var(--chrome-bevel); color: var(--chrome-ink);
   transition: background-position var(--d-mid) var(--ease), box-shadow var(--d-fast) var(--ease);
 }
-[data-material="chrome"] .btn-primary { text-shadow: var(--chrome-emboss); --glow: rgba(255,255,255,.7); }
-[data-material="chrome"] .btn-primary:hover { --py: 20%; }
-[data-material="chrome"] .seg-item[data-on="true"] { text-shadow: var(--chrome-emboss); }
-[data-material="chrome"] .seg-item[data-on="true"] { color: var(--chrome-ink); }
+[data-material="chrome"] .btn-primary { text-shadow: var(--chrome-emboss); --glow: transparent; }
+[data-material="chrome"] .btn-primary .btn-icon, [data-material="chrome"] .seg-item[data-on="true"] svg { filter: var(--chrome-engrave); }
+/* un reflet balaie le métal au survol */
+[data-material="chrome"] .btn-primary::before {
+  content: ""; position: absolute; inset: 0; border-radius: inherit; pointer-events: none; opacity: 1;
+  background: var(--chrome-sheen); background-size: 250% 100%; background-position: 120% 0; background-repeat: no-repeat;
+  transition: background-position 700ms var(--ease);
+}
+[data-material="chrome"] .btn-primary:hover::before { background-position: -20% 0; }
+[data-material="chrome"] .btn-primary:active:not(:disabled) { box-shadow: var(--chrome-pressed); }
+[data-material="chrome"] .seg-item[data-on="true"] { color: var(--chrome-ink); text-shadow: var(--chrome-emboss); }
 [data-material="chrome"] .sw-thumb { background: var(--chrome-ball); box-shadow: inset 0 0 0 1px rgba(0,0,0,.25), 0 1px 2px rgba(0,0,0,.35); }
 [data-material="chrome"] .step-halo { box-shadow: var(--chrome-bevel), 0 0 0 4px color-mix(in srgb, var(--ink) 10%, transparent); }
 [data-material="chrome"] .step[data-state="current"] .step-n { color: var(--chrome-ink); text-shadow: var(--chrome-emboss); }
 [data-material="chrome"] .chap-tab[data-on="true"] .chap-num { background: var(--chrome-fill); background-size: 100% 180%; color: var(--chrome-ink); box-shadow: var(--chrome-bevel); }
+
+/* Barre d'icônes en chrome (bascule d'icônes seules) : la piste devient le métal,
+   les icônes sont gravées, l'icône choisie est enfoncée dans le métal. */
+[data-material="chrome"] .seg-icons {
+  background: var(--chrome-grain), var(--chrome-fill); background-size: auto, 100% 180%; box-shadow: var(--chrome-bevel);
+}
+[data-material="chrome"] .seg-icons .seg-item { color: var(--chrome-ink); }
+[data-material="chrome"] .seg-icons .seg-item svg { filter: var(--chrome-engrave); }
+[data-material="chrome"] .seg-icons .seg-skin { background: color-mix(in srgb, var(--chrome-ink) 6%, transparent); box-shadow: var(--chrome-pressed); }
+[data-material="chrome"] .seg-icons .seg-skin::after { display: none; }
+
 /* curseur en chrome (flèche classique, 32 px) */
 [data-material="chrome"], [data-material="chrome"] button, [data-material="chrome"] [role="slider"] {
   cursor: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='32' height='32' viewBox='0 0 32 32'%3E%3Cdefs%3E%3ClinearGradient id='g' x1='0' y1='0' x2='1' y2='1'%3E%3Cstop offset='0' stop-color='%23ffffff'/%3E%3Cstop offset='.35' stop-color='%23c9cace'/%3E%3Cstop offset='.5' stop-color='%23808188'/%3E%3Cstop offset='.62' stop-color='%23f1f1f3'/%3E%3Cstop offset='1' stop-color='%23909197'/%3E%3C/linearGradient%3E%3C/defs%3E%3Cpath d='M5 3.5v20.5l5.6-5.2 3.9 8.6 3.6-1.6-3.9-8.4h7.6z' fill='url(%23g)' stroke='%233a3b40' stroke-width='1.2' stroke-linejoin='round'/%3E%3C/svg%3E") 5 3, auto;
@@ -278,3 +296,42 @@
 [data-material="glass"] .step-halo { --glass-tint: var(--ink); }
 [data-material="glass"] .sw-thumb { --glass-tint: #FFFFFF; }
 [data-material="glass"] .sw { box-shadow: inset 0 1px 3px rgba(40,25,10,.22), inset 0 0 0 1px rgba(255,255,255,.4); }
+
+/* Verre « expressif » : halo coloré sous les contrôles (inspi bouton pêche) */
+[data-glass-ready][data-glass-level="expressif"].btn,
+[data-glass-ready][data-glass-level="expressif"].iconbtn {
+  filter: drop-shadow(0 12px 16px color-mix(in srgb, var(--aur-c) 90%, transparent)) drop-shadow(0 6px 12px color-mix(in srgb, var(--acc) 30%, transparent));
+}
+[data-theme="dark"] [data-glass-ready][data-glass-level="expressif"].btn { filter: drop-shadow(0 10px 18px color-mix(in srgb, var(--acc) 35%, transparent)); }
+@media (prefers-contrast: more) {
+  [data-material="glass"] { --surf-sheet: var(--sheet); --surf-band: var(--sheet); --surf-pop: var(--sheet); }
+  [data-glass-ready] { filter: none !important; }
+}
+
+/* Piste de bascule en verre : givrée et dense, pour que les libellés inactifs
+   restent lisibles sur un fond chargé (mesuré : ≥ 4,5:1). */
+[data-material="glass"] .seg:not(.seg-icons) {
+  background: rgba(255, 255, 255, .62); -webkit-backdrop-filter: blur(10px) saturate(160%); backdrop-filter: blur(10px) saturate(160%);
+}
+[data-theme="dark"][data-material="glass"] .seg:not(.seg-icons) { background: rgba(24, 21, 18, .66); }
+
+/* ============================================================
+   Fond aurore (matière Verre). C'est le fond du <body>, attaché à la
+   fenêtre : le moteur de verre le peint en premier. Ne jamais le faire
+   avec un élément position: fixed (il serait peint par-dessus tout le
+   contenu dans l'image que réfracte le verre), ni avec un pseudo-élément
+   (invisible pour le moteur). Couleurs en clair, pas de color-mix().
+   ============================================================ */
+/* L'aurore est le fond du body, attaché à la fenêtre : le moteur de verre le peint
+   en premier (un élément position: fixed serait peint par-dessus tout le contenu). */
+[data-material="glass"] body {
+  background:
+    url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='180' height='180'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 .07 0'/%3E%3C/filter%3E%3Crect width='180' height='180' filter='url(%23n)'/%3E%3C/svg%3E"),
+    radial-gradient(42% 38% at 12% 8%, var(--aur-a), transparent 70%),
+    radial-gradient(40% 40% at 88% 12%, var(--aur-b), transparent 70%),
+    radial-gradient(46% 42% at 78% 92%, var(--aur-c), transparent 70%),
+    radial-gradient(40% 46% at 14% 86%, var(--aur-d), transparent 70%),
+    var(--aur-bg);
+  background-attachment: fixed;
+}
+[data-material="glass"] { background: var(--aur-bg); }

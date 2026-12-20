@@ -1,6 +1,6 @@
 import { useEffect, useState, type ReactNode } from "react";
 import {
-  MotionScope, MOTION, MaterialProvider, useGlass,
+  MotionScope, MOTION, MaterialProvider, useGlass, GlassLevelProvider, type GlassLevel, type ChromeFinish,
   Button, IconButton, Segmented, Switch, FolderTabs, Card, Panel, PanelSection, Drawer, Tag, Stepper, Stat,
   HeroObject, Hero, SectionHeader, ProjectGrid, CaseHeader, FigureRow, CompareSlider, MediaFrame, Quote, Insight,
   Toast, useToast, ContactBlock,
@@ -12,13 +12,22 @@ type Theme = "light" | "dark";
 type Material = "standard" | "glass" | "chrome";
 type TabId = "composants" | "pages" | "mouvement" | "fondations";
 
-export type Settings = { tab: TabId; material: Material; theme: Theme; reduce: boolean };
-export const DEFAULTS: Settings = { tab: "composants", material: "standard", theme: "light", reduce: false };
+export type Settings = { tab: TabId; material: Material; theme: Theme; reduce: boolean; glass: GlassLevel; chrome: ChromeFinish };
+export const DEFAULTS: Settings = { tab: "composants", material: "standard", theme: "light", reduce: false, glass: "affirme", chrome: "satin" };
 
 const MATERIAL_ITEMS: { value: Material; label: string }[] = [
   { value: "standard", label: "Standard" },
   { value: "glass", label: "Verre" },
   { value: "chrome", label: "Chrome" },
+];
+const LEVEL_ITEMS: { value: GlassLevel; label: string }[] = [
+  { value: "subtil", label: "Subtil" },
+  { value: "affirme", label: "Affirmé" },
+  { value: "expressif", label: "Expressif" },
+];
+const FINISH_ITEMS: { value: ChromeFinish; label: string }[] = [
+  { value: "poli", label: "Poli" },
+  { value: "satin", label: "Satiné" },
 ];
 
 export default function App({ initial }: { initial: Settings }) {
@@ -29,12 +38,13 @@ export default function App({ initial }: { initial: Settings }) {
     const r = document.documentElement;
     r.dataset.theme = s.theme;
     r.dataset.material = s.material;
+    r.dataset.chrome = s.chrome;
     (window as any).claude?.hot?.snapshot?.(() => s);
   }, [s]);
 
   const [settingsOpen, setSettingsOpen] = useState(false);
 
-  const head = <SheetHead material={s.material} set={set} />;
+  const head = <SheetHead s={s} set={set} />;
 
   const settings = (
     <Panel
@@ -48,6 +58,18 @@ export default function App({ initial }: { initial: Settings }) {
           <span className="label-ui">Matière</span>
           <Segmented fill label="Matière" items={MATERIAL_ITEMS} value={s.material} onChange={(v) => set("material", v)} />
         </div>
+        {s.material === "glass" && (
+          <div className="field">
+            <span className="label-ui">Intensité du verre</span>
+            <Segmented fill label="Intensité du verre" items={LEVEL_ITEMS} value={s.glass} onChange={(v) => set("glass", v)} />
+          </div>
+        )}
+        {s.material === "chrome" && (
+          <div className="field">
+            <span className="label-ui">Finition du chrome</span>
+            <Segmented fill label="Finition du chrome" items={FINISH_ITEMS} value={s.chrome} onChange={(v) => set("chrome", v)} />
+          </div>
+        )}
       </PanelSection>
       <PanelSection title="Mouvement">
         <Switch label="Réduire les animations" hint="Simule le réglage du système" checked={s.reduce} onChange={(v) => set("reduce", v)} />
@@ -57,8 +79,8 @@ export default function App({ initial }: { initial: Settings }) {
 
   return (
     <MaterialProvider value={s.material}>
-    <div className="aurora" aria-hidden="true" />
     <MotionScope reduce={s.reduce}>
+      <GlassLevelProvider value={s.glass}>
       <FolderTabs<TabId>
         label="Chapitres du design system"
         value={s.tab}
@@ -67,19 +89,21 @@ export default function App({ initial }: { initial: Settings }) {
         after={settings}
         sheetHead={head}
         tabs={[
-          { value: "composants", label: "Composants", content: <Components /> },
+          { value: "composants", label: "Composants", content: <Components material={s.material} /> },
           { value: "pages", label: "Pages", content: <Pages material={s.material} /> },
           { value: "mouvement", label: "Mouvement", content: <MotionDoc /> },
           { value: "fondations", label: "Fondations", content: <Foundations theme={s.theme} material={s.material} /> },
         ]}
       />
+      </GlassLevelProvider>
     </MotionScope>
     </MaterialProvider>
   );
 }
 
 
-function SheetHead({ material, set }: { material: Material; set: <K extends keyof Settings>(k: K, v: Settings[K]) => void }) {
+function SheetHead({ s, set }: { s: Settings; set: <K extends keyof Settings>(k: K, v: Settings[K]) => void }) {
+  const material = s.material;
   // Verre WebGL seulement une fois le bandeau figé : au repos, il garde le verre CSS
   // pour rester raccordé à l'onglet en dossier (règle de « 08 Liquid glass »).
   const [stuck, setStuck] = useState(false);
@@ -95,15 +119,27 @@ function SheetHead({ material, set }: { material: Material; set: <K extends keyo
       {g.layer}
       <div className="head-row">
         <div>
-          <p className="label">Portfolio · base de composants v0.5</p>
+          <p className="label">Portfolio · base de composants v0.6</p>
           <h1 className="h-display">Design system</h1>
-          <p className="lead">Une géométrie, trois matières, un mouvement liquide. Bascule entre Standard, Verre et Chrome pour comparer.</p>
+          <p className="lead">Une géométrie, trois matières, un mouvement liquide. Bascule entre Standard, Verre et Chrome, puis règle l'intensité ou la finition.</p>
         </div>
         <div className="toolbar">
           <div className="tool">
             <span className="label">Matière</span>
             <Segmented label="Matière" items={MATERIAL_ITEMS} value={material} onChange={(v) => set("material", v)} />
           </div>
+          {material === "glass" && (
+            <div className="tool">
+              <span className="label">Intensité</span>
+              <Segmented label="Intensité du verre" items={LEVEL_ITEMS} value={s.glass} onChange={(v) => set("glass", v)} />
+            </div>
+          )}
+          {material === "chrome" && (
+            <div className="tool">
+              <span className="label">Finition</span>
+              <Segmented label="Finition du chrome" items={FINISH_ITEMS} value={s.chrome} onChange={(v) => set("chrome", v)} />
+            </div>
+          )}
         </div>
       </div>
     </div>
@@ -132,7 +168,7 @@ const NOTES = {
   stat: "Compte jusqu'à sa valeur en 900 ms.",
 };
 
-function Components() {
+function Components({ material }: { material: Material }) {
   const n = NOTES;
   const [view, setView] = useState<"liste" | "grille" | "carte">("grille");
   const [zoom, setZoom] = useState<"moins" | "plus">("moins");
@@ -145,6 +181,8 @@ function Components() {
 
   return (
     <div className="grid">
+      {material === "glass" && <GlassCompare />}
+      {material === "chrome" && <ChromeCompare />}
       <Spec title="Boutons" note={n.btn}>
         <Button icon={<PlayIcon />}>Présenter</Button>
         <Button variant="secondary">Secondaire</Button>
@@ -291,6 +329,58 @@ function Pages({ material }: { material: Material }) {
   );
 }
 
+/* Comparateurs : les mêmes contrôles, côte à côte, à chaque niveau. */
+function CompareColumn({ title, note, children }: { title: string; note: string; children: ReactNode }) {
+  return (
+    <div className="cmp-col">
+      <div className="cmp-head"><span className="cmp-title">{title}</span><span className="caption">{note}</span></div>
+      <div className="cmp-stage">{children}</div>
+    </div>
+  );
+}
+function DemoControls({ icons = false }: { icons?: boolean }) {
+  const [v, setV] = useState<"a" | "b" | "c">("b");
+  const [t, setT] = useState<"back" | "add" | "home">("add");
+  const [on, setOn] = useState(true);
+  return (
+    <>
+      <div className="row"><Button icon={<PlayIcon />}>Explorer</Button><Button variant="secondary">Annuler</Button></div>
+      {icons ? (
+        <Segmented label="Barre d'outils" value={t} onChange={setT}
+          items={[{ value: "back", icon: <BackIcon />, ariaLabel: "Retour" }, { value: "add", icon: <PlusIcon />, ariaLabel: "Ajouter" }, { value: "home", icon: <RingIcon />, ariaLabel: "Accueil" }]} />
+      ) : (
+        <Segmented label="Vue" value={v} onChange={setV} items={[{ value: "a", label: "Liste" }, { value: "b", label: "Grille" }, { value: "c", label: "Carte" }]} />
+      )}
+      <div className="cmp-switch"><Switch label="Option" checked={on} onChange={setOn} /></div>
+    </>
+  );
+}
+function GlassCompare() {
+  return (
+    <section className="spec spec-full">
+      <h2 className="spec-title">Verre · comparer les intensités</h2>
+      <div className="cmp">
+        <GlassLevelProvider value="subtil"><CompareColumn title="Subtil" note="Bord fin, peu de couleur. Pour les outils du quotidien."><DemoControls /></CompareColumn></GlassLevelProvider>
+        <GlassLevelProvider value="affirme"><CompareColumn title="Affirmé" note="Biseau épais, liseré lumineux, ombre douce."><DemoControls /></CompareColumn></GlassLevelProvider>
+        <GlassLevelProvider value="expressif"><CompareColumn title="Expressif" note="Lentille épaisse, bords irisés, halo. Moments héros."><DemoControls /></CompareColumn></GlassLevelProvider>
+      </div>
+      <p className="spec-note">Lisibilité tenue à tous les niveaux : voile minimal sous le texte, cartes et panneaux plafonnés à « Affirmé », retour à « Subtil » si le système demande plus de contraste, et pas de verre WebGL si le système demande moins de transparence.</p>
+    </section>
+  );
+}
+function ChromeCompare() {
+  return (
+    <section className="spec spec-full">
+      <h2 className="spec-title">Chrome · comparer les finitions</h2>
+      <div className="cmp cmp-2">
+        <div data-chrome="poli"><CompareColumn title="Poli" note="Miroir, bandes nettes, reflet vif."><DemoControls icons /></CompareColumn></div>
+        <div data-chrome="satin"><CompareColumn title="Satiné" note="Métal brossé, double biseau, icônes gravées."><DemoControls icons /></CompareColumn></div>
+      </div>
+      <p className="spec-note">Survole le bouton : un reflet balaie le métal. Dans la barre d'icônes, l'icône choisie est enfoncée dans le métal. Texte et icônes gravés, contraste vérifié sur la bande la plus sombre.</p>
+    </section>
+  );
+}
+
 function MotionDoc() {
   const [v, setV] = useState<"a" | "b" | "c">("a");
   const [on, setOn] = useState(false);
@@ -400,8 +490,8 @@ function Foundations({ theme, material }: { theme: Theme; material: Material }) 
             <thead><tr><th>Matière</th><th>Ce qui change</th><th>Où</th></tr></thead>
             <tbody>
               <tr><td>Standard</td><td>Aplats, liseré 1 px, reflet interne</td><td>Partout, par défaut</td></tr>
-              <tr><td>Verre</td><td>Voile blanc 56 à 84 %, flou 14 à 34 px, liseré dégradé, fond aurore</td><td>Feuille, bandeau, panneaux, cartes, contrôles</td></tr>
-              <tr><td>Chrome</td><td>Bandes de métal poli qui glissent avec le pointeur, biseau, texte en relief, curseur chrome</td><td>Ce qu'on touche (bouton principal, pouces, halo) et l'objet héros. Feuilles et cartes restent en Standard</td></tr>
+              <tr><td>Verre</td><td>Réfraction WebGL en trois intensités (subtil, affirmé, expressif), givre au centre, bord net, voile minimal sous le texte, fond aurore</td><td>Contrôles, cartes, panneaux, bandeau figé. Texte long plafonné à « affirmé »</td></tr>
+              <tr><td>Chrome</td><td>Deux finitions (poli, satiné) : bandes qui glissent avec le pointeur, double biseau, reflet qui balaie, texte et icônes gravés, curseur chrome</td><td>Ce qu'on touche (bouton principal, pouces, halo) et l'objet héros. Feuilles et cartes restent en Standard</td></tr>
             </tbody>
           </table>
         </div>
@@ -436,6 +526,8 @@ const I = (d: string) => (
 function PlayIcon() { return I("M5 3.5v9l7-4.5z"); }
 function MinusIcon() { return I("M3.5 8h9"); }
 function PlusIcon() { return I("M8 3.5v9M3.5 8h9"); }
+function BackIcon() { return I("M10 3.5L5.5 8l4.5 4.5"); }
+function RingIcon() { return <svg width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" strokeWidth="1.8"><circle cx="8" cy="8" r="4.5" /></svg>; }
 function DotsIcon() {
   return <svg width="20" height="20" viewBox="0 0 20 20" fill="currentColor"><circle cx="4.5" cy="10" r="1.7" /><circle cx="10" cy="10" r="1.7" /><circle cx="15.5" cy="10" r="1.7" /></svg>;
 }

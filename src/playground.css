@@ -5,19 +5,7 @@ body {
   margin: 0; min-height: 100vh; background: var(--bg); color: var(--ink);
   font: 400 15px/1.45 var(--font-ui); font-feature-settings: "tnum" 1; -webkit-font-smoothing: antialiased; overflow-x: clip;
 }
-[data-material="glass"], [data-material="glass"] body { background: var(--aur-bg); }
-.aurora { display: none; }
-/* L'aurore est un vrai élément (pas un pseudo-élément) : le moteur de verre la voit et la réfracte. */
-[data-material="glass"] .aurora {
-  display: block; position: fixed; inset: 0; z-index: -1; pointer-events: none;
-  background:
-    url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='180' height='180'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 .07 0'/%3E%3C/filter%3E%3Crect width='180' height='180' filter='url(%23n)'/%3E%3C/svg%3E"),
-    radial-gradient(42% 38% at 12% 8%, var(--aur-a), transparent 70%),
-    radial-gradient(40% 40% at 88% 12%, var(--aur-b), transparent 70%),
-    radial-gradient(46% 42% at 78% 92%, var(--aur-c), transparent 70%),
-    radial-gradient(40% 46% at 14% 86%, var(--aur-d), transparent 70%),
-    var(--aur-bg);
-}
+
 #root { position: relative; z-index: 0; }
 h1, h2, h3, h4, p { margin: 0; }
 
@@ -123,9 +111,36 @@ h1, h2, h3, h4, p { margin: 0; }
 [data-material="glass"] .spec-stage, [data-material="glass"] .persona-demo {
   border-radius: var(--r-ct); padding: 18px 12px;
   background:
-    linear-gradient(90deg, color-mix(in srgb, var(--ink) 7%, transparent) 1px, transparent 1px) 0 0 / 22px 22px,
-    linear-gradient(color-mix(in srgb, var(--ink) 7%, transparent) 1px, transparent 1px) 0 0 / 22px 22px,
+    linear-gradient(90deg, var(--grid-line) 1px, transparent 1px) 0 0 / 22px 22px,
+    linear-gradient(var(--grid-line) 1px, transparent 1px) 0 0 / 22px 22px,
     radial-gradient(40% 70% at 18% 30%, var(--aur-c), transparent 70%),
     radial-gradient(40% 70% at 82% 70%, var(--aur-b), transparent 70%),
-    radial-gradient(30% 60% at 55% 20%, color-mix(in srgb, var(--acc) 22%, transparent), transparent 70%);
+    radial-gradient(30% 60% at 55% 20%, var(--grid-acc), transparent 70%);
 }
+
+/* Comparateurs */
+.spec-full { grid-column: 1 / -1; min-height: 0; }
+.cmp { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 12px; }
+.cmp-2 { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+@media (max-width: 900px) { .cmp, .cmp-2 { grid-template-columns: minmax(0, 1fr); } }
+.cmp-col { display: grid; gap: 10px; }
+.cmp-head { display: grid; gap: 2px; }
+.cmp-title { font: 400 24px/1.1 var(--font-display); }
+.cmp-stage { display: grid; gap: 14px; justify-items: center; padding: 22px 16px; border-radius: var(--r-ct); }
+.cmp-switch { width: min(100%, 220px); }
+[data-material="glass"] .cmp-stage {
+  background:
+    radial-gradient(circle at 26% 46%, var(--grid-acc) 0 26px, transparent 27px),
+    radial-gradient(circle at 70% 30%, rgba(233, 185, 153, .9) 0 22px, transparent 23px),
+    repeating-linear-gradient(120deg, var(--grid-stripe) 0 2px, transparent 2px 14px),
+    linear-gradient(90deg, var(--grid-line) 1px, transparent 1px) 0 0 / 22px 22px,
+    linear-gradient(var(--grid-line) 1px, transparent 1px) 0 0 / 22px 22px,
+    radial-gradient(45% 70% at 20% 30%, var(--aur-c), transparent 70%),
+    radial-gradient(45% 70% at 80% 75%, var(--aur-b), transparent 70%),
+    radial-gradient(35% 60% at 55% 15%, var(--grid-acc), transparent 70%);
+}
+[data-material="chrome"] .cmp-stage { background: color-mix(in srgb, var(--ink) 4%, transparent); }
+
+/* Couleurs du fond de démo en rgba (le moteur de verre ne lit pas color-mix) */
+:root { --grid-line: rgba(21, 20, 26, .09); --grid-acc: rgba(38, 52, 122, .22); --grid-stripe: rgba(21, 20, 26, .10); }
+[data-theme="dark"] { --grid-line: rgba(255, 255, 255, .08); --grid-acc: rgba(157, 176, 255, .22); --grid-stripe: rgba(255, 255, 255, .09); }

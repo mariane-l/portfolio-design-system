@@ -21,10 +21,13 @@ import { MaterialProvider, MotionScope } from "./ds/components";
 </MaterialProvider>
 ```
 
-Pose aussi `data-theme="light" | "dark"` et `data-material` sur `<html>`
-(même valeur que le provider). En matière Verre, ajoute un élément
-`<div className="aurora" />` fixe derrière la page : le verre a besoin de
-couleur derrière lui.
+Pose aussi `data-theme`, `data-material` et `data-chrome` sur `<html>`
+(voir « Modes » plus bas). En matière Verre, le fond aurore est posé
+automatiquement sur `<body>` par `components.css` : n'ajoute jamais de fond
+en `position: fixed` ni en pseudo-élément, le moteur de verre ne les voit pas
+correctement (un élément fixe est peint par-dessus tout le contenu réfracté).
+Dans les fonds que le verre doit réfracter, écris les couleurs en clair
+(hex, rgba), pas en `color-mix()`.
 
 ## Géométrie : une seule, partout
 
@@ -74,10 +77,41 @@ verbatims. Pas d'italique. Chiffres tabulaires. Guillemets français.
 - **Verre** : moteur WebGL (réfraction). Réservé à ce qui flotte ou se touche.
   Toujours quelque chose de riche derrière. Deux couches de verre au maximum.
   Le texte long reste sur un verre dense (cartes, panneaux).
+  Trois intensités (`GlassLevelProvider`) : **subtil** (bord fin, outils du
+  quotidien), **affirme** (biseau épais, liseré lumineux, ombre douce ; par
+  défaut), **expressif** (lentille épaisse, bords irisés, halo ; moments héros
+  seulement). Cartes, bandeau et panneaux sont plafonnés à « affirme ».
+  Garde-fous automatiques : voile et givre minimaux sous le texte, verre sombre
+  plus dense, retour à « subtil » si `prefers-contrast: more`, pas de verre
+  WebGL si `prefers-reduced-transparency`. Contraste mesuré ≥ 4,5:1 aux trois
+  niveaux, clair et sombre.
   Pour une nouvelle surface : `useGlass("control" | "lens" | "thumb" | "halo" | "card" | "band" | "float")`,
   hôte avec `{...g.host}` et `{g.layer}` en premier enfant.
 - **Chrome** : réservé à ce qu'on touche (bouton principal, pouces, halo,
-  poignée) et à l'objet héros. Feuilles et cartes restent en Standard.
+  poignée, barre d'icônes) et à l'objet héros. Feuilles et cartes restent en
+  Standard. Deux finitions (`data-chrome`) : **poli** (miroir) et **satin**
+  (métal brossé, double biseau, icônes gravées ; par défaut). Une bascule
+  d'icônes seules devient une barre d'icônes en métal, l'icône choisie enfoncée.
+
+## Modes
+
+Cinq réglages indépendants. Trois sont des décisions de design, prises une
+fois pour le site ; deux appartiennent à la personne qui visite.
+
+| Réglage | Où | Qui décide |
+| --- | --- | --- |
+| Matière | `data-material` sur `<html>` + `<MaterialProvider>` | Le design (une matière par défaut pour le site) |
+| Intensité du verre | `<GlassLevelProvider>` (imbricable) | Le design |
+| Finition du chrome | `data-chrome` (imbricable : ce sont des variables) | Le design |
+| Thème | `data-theme` sur `<html>`, d'après `prefers-color-scheme` | La personne (ou son système) |
+| Animations, contraste, transparence | Préférences du système, lues automatiquement | La personne |
+
+Pour un moment particulier (le hero en chrome sur une page standard, un
+bloc en verre expressif), enveloppe la section : `<MaterialProvider>` +
+`data-material` sur l'élément de section, `<GlassLevelProvider>`, ou
+`data-chrome`. Limite actuelle : une section en Standard à l'intérieur d'une
+page en Verre ou en Chrome n'est pas encore prise en charge par le CSS.
+N'expose pas ces réglages de design aux visiteurs : seul le thème leur revient.
 
 ## Mouvement : « Liquide »
 

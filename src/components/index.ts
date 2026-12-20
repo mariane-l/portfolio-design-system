@@ -3,7 +3,7 @@ import "./components.css";
 
 export { MotionScope, useMotion } from "../system/MotionScope";
 export { MOTION, type Motion } from "../tokens/motion";
-export { MaterialProvider, useMaterial, useGlass, GLASS } from "../system/Glass";
+export { MaterialProvider, useMaterial, useGlass, GLASS, GlassLevelProvider, useGlassLevel, type GlassLevel, type ChromeFinish } from "../system/Glass";
 export { Button, IconButton } from "./Button";
 export { Segmented, type SegmentedItem } from "./Segmented";
 export { Switch } from "./Switch";
