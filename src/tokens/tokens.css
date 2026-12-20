@@ -153,44 +153,52 @@
 
 /* — Matière Chrome —
    Règle (comme le verre) : une matière, pas une forme. Le chrome est réservé
-   à ce qu'on touche (bouton principal, pouces, bouton ouvert, halo d'étape,
-   barre d'icônes) et à un objet héros. Feuilles et cartes restent en Standard.
-   Finition unique : satiné (métal brossé, double biseau, gravure nette).
-   Texte et icônes gravés : encre sombre en clair, blanc en sombre.
-   Contrastes vérifiés sur la bande la plus défavorable. */
-
-/* Satiné : métal brossé, bandes douces, double biseau, gravure nette (inspi « < + ○ »). */
-/* (finition unique) */
+   à ce qu'on touche (boutons, pouces, bouton ouvert, halo d'étape, barre
+   d'icônes, poignée) et à un objet héros. Feuilles et cartes restent en Standard.
+   Ce qui fait lire du chrome : un reflet d'environnement très contrasté
+   (ciel clair, ligne d'horizon sombre sous le texte, sol), un éclat spéculaire
+   qui suit le pointeur, un bord net. Finition satinée : brossé discret.
+   Contraste : la zone du texte (30 à 70 % de la hauteur) reste claire en
+   clair et sombre en sombre ; l'horizon et l'éclat restent hors de cette zone. */
 :root {
-  --chrome-soft: linear-gradient(180deg, #FBFBFC, #ECEDEF);
-  --chrome-bevel-soft: inset 0 0 0 1px rgba(255,255,255,.6), inset 0 1px 1px rgba(255,255,255,.9), inset 0 -1px 1px rgba(0,0,0,.12), 0 0 0 1px rgba(60,60,70,.22), 0 4px 10px -8px rgba(0,0,0,.4);
-  --chrome-fill: linear-gradient(180deg, #F3F3F5 0%, #DADBDF 30%, #C4C5CA 52%, #D3D4D8 70%, #E9EAEC 100%);
-  --chrome-grain: repeating-linear-gradient(90deg, rgba(255,255,255,.06) 0 1px, rgba(0,0,0,.018) 1px 2px, transparent 2px 3px);
-  --chrome-ball: radial-gradient(circle at 38% 30%, #FAFAFB 0 14%, #D9DADE 40%, #A9AAB0 72%, #CFD0D4 100%);
+  --chrome-fill: linear-gradient(180deg,
+    #FFFFFF 0%, #F1F2F5 10%, #DDE0E5 30%, #CACDD3 50%, #B3B7BE 68%, #6C7079 72.5%,
+    #8C9098 80%, #CFD2D7 92%, #E9EBEE 100%);
+  --chrome-soft: linear-gradient(180deg, #FFFFFF 0%, #F5F6F8 40%, #ECEEF1 68%, #D3D6DB 72.5%, #EEF0F2 86%, #FAFBFC 100%);
+  --chrome-glint: radial-gradient(70% 45% at var(--gx, 28%) 0%, rgba(255,255,255,.95), rgba(255,255,255,0) 70%);
+  --chrome-grain: repeating-linear-gradient(90deg, rgba(255,255,255,.07) 0 1px, rgba(0,0,0,.025) 1px 2px, transparent 2px 3px);
+  --chrome-ball: radial-gradient(circle at 32% 26%, #FFFFFF 0 8%, #EEF0F3 16%, #B7BBC3 38%, #6E727B 54%, #2E3036 60%, #8E929A 72%, #D8DBE0 88%, #A4A8AF 100%);
   --chrome-bevel:
-    inset 0 0 0 1px rgba(255,255,255,.55), inset 0 2px 1px rgba(255,255,255,.9), inset 0 -2px 2px rgba(0,0,0,.22),
-    0 0 0 1px rgba(60,60,70,.28), 0 1px 0 rgba(255,255,255,.8), 0 8px 18px -10px rgba(0,0,0,.5);
-  --chrome-pressed: inset 0 2px 4px rgba(0,0,0,.25), inset 0 -1px 0 rgba(255,255,255,.75), 0 0 0 1px rgba(60,60,70,.24), 0 1px 0 rgba(255,255,255,.8);
-  --chrome-ink: #17171C;
-  --chrome-emboss: 0 1px 0 rgba(255,255,255,.75), 0 -1px 0 rgba(0,0,0,.18);
-  --chrome-engrave: drop-shadow(0 1px 0 rgba(255,255,255,.8)) drop-shadow(0 -1px 0 rgba(0,0,0,.3));
-  --chrome-rim: linear-gradient(150deg, #FFFFFF, #B9BAC0 40%, #F1F1F3 60%, #9FA0A6 85%, #E2E2E5);
-  --chrome-sheen: linear-gradient(105deg, transparent 38%, rgba(255,255,255,.55) 50%, transparent 62%);
+    inset 0 1px 0 rgba(255,255,255,.95), inset 0 -1px 0 rgba(0,0,0,.28), inset 0 0 0 1px rgba(255,255,255,.3),
+    0 0 0 1px rgba(40,42,50,.5), 0 1px 0 rgba(255,255,255,.9), 0 6px 14px -6px rgba(0,0,0,.45);
+  --chrome-bevel-soft:
+    inset 0 1px 0 #FFFFFF, inset 0 -1px 0 rgba(0,0,0,.12), 0 0 0 1px rgba(40,42,50,.32), 0 1px 0 rgba(255,255,255,.9), 0 4px 10px -6px rgba(0,0,0,.35);
+  --chrome-pressed: inset 0 2px 4px rgba(0,0,0,.35), inset 0 -1px 0 rgba(255,255,255,.7), 0 0 0 1px rgba(40,42,50,.5), 0 1px 0 rgba(255,255,255,.9);
+  --chrome-ink: #111216;
+  --chrome-emboss: 0 1px 0 rgba(255,255,255,.75);
+  --chrome-engrave: drop-shadow(0 1px 0 rgba(255,255,255,.8)) drop-shadow(0 -.5px 0 rgba(0,0,0,.35));
+  --chrome-rim: linear-gradient(150deg, #FFFFFF, #8A8E96 35%, #F4F5F7 55%, #6E727B 80%, #E2E4E8);
+  --chrome-sheen: linear-gradient(105deg, transparent 38%, rgba(255,255,255,.8) 50%, transparent 62%);
 }
 [data-theme="dark"] {
-  --chrome-soft: linear-gradient(180deg, #4A4B51, #3A3B40);
-  --chrome-bevel-soft: inset 0 0 0 1px rgba(255,255,255,.08), inset 0 1px 1px rgba(255,255,255,.18), inset 0 -1px 1px rgba(0,0,0,.4), 0 0 0 1px rgba(0,0,0,.55), 0 4px 10px -8px rgba(0,0,0,.8);
-  --chrome-fill: linear-gradient(180deg, #6B6C73 0%, #4D4E55 30%, #3A3B41 55%, #45464D 75%, #5A5B62 100%);
-  --chrome-grain: repeating-linear-gradient(90deg, rgba(255,255,255,.03) 0 1px, rgba(0,0,0,.05) 1px 2px, transparent 2px 3px);
-  --chrome-ball: radial-gradient(circle at 38% 30%, #D8D9DD 0 12%, #8F9097 40%, #56575E 72%, #6E6F76 100%);
-  --chrome-bevel: inset 0 0 0 1px rgba(255,255,255,.12), inset 0 2px 1px rgba(255,255,255,.3), inset 0 -2px 2px rgba(0,0,0,.45),
-                  0 0 0 1px rgba(0,0,0,.6), 0 1px 0 rgba(255,255,255,.08), 0 8px 18px -10px rgba(0,0,0,.9);
-  --chrome-pressed: inset 0 2px 4px rgba(0,0,0,.55), inset 0 -1px 0 rgba(255,255,255,.12), 0 0 0 1px rgba(0,0,0,.6);
+  --chrome-fill: linear-gradient(180deg,
+    #DCDFE5 0%, #9A9EA7 11%, #4E5159 24%, #2A2C32 38%, #1A1B1F 55%, #24262B 70%, #5D6168 73%,
+    #8E929A 86%, #C4C7CD 100%);
+  --chrome-soft: linear-gradient(180deg, #6E727A 0%, #44474D 26%, #36383E 55%, #3E4046 72%, #5A5D64 100%);
+  --chrome-glint: radial-gradient(70% 40% at var(--gx, 28%) 0%, rgba(255,255,255,.4), rgba(255,255,255,0) 70%);
+  --chrome-grain: repeating-linear-gradient(90deg, rgba(255,255,255,.035) 0 1px, rgba(0,0,0,.06) 1px 2px, transparent 2px 3px);
+  --chrome-ball: radial-gradient(circle at 32% 26%, #FFFFFF 0 7%, #D9DCE1 15%, #8E929A 36%, #3E4148 54%, #111216 60%, #6A6E76 72%, #B4B8BF 88%, #7C8088 100%);
+  --chrome-bevel:
+    inset 0 1px 0 rgba(255,255,255,.6), inset 0 -1px 0 rgba(0,0,0,.6), inset 0 0 0 1px rgba(255,255,255,.06),
+    0 0 0 1px rgba(0,0,0,.75), 0 1px 0 rgba(255,255,255,.12), 0 6px 14px -6px rgba(0,0,0,.9);
+  --chrome-bevel-soft:
+    inset 0 1px 0 rgba(255,255,255,.35), inset 0 -1px 0 rgba(0,0,0,.5), 0 0 0 1px rgba(0,0,0,.7), 0 1px 0 rgba(255,255,255,.08), 0 4px 10px -6px rgba(0,0,0,.8);
+  --chrome-pressed: inset 0 2px 4px rgba(0,0,0,.7), inset 0 -1px 0 rgba(255,255,255,.18), 0 0 0 1px rgba(0,0,0,.75);
   --chrome-ink: #FFFFFF;
-  --chrome-emboss: 0 -1px 0 rgba(0,0,0,.65);
-  --chrome-engrave: drop-shadow(0 -1px 0 rgba(0,0,0,.65)) drop-shadow(0 1px 0 rgba(255,255,255,.12));
-  --chrome-rim: linear-gradient(150deg, #A9AAB0, #3A3B41 40%, #8A8B92 60%, #2A2B30 85%, #6E6F76);
-  --chrome-sheen: linear-gradient(105deg, transparent 38%, rgba(255,255,255,.22) 50%, transparent 62%);
+  --chrome-emboss: 0 -1px 0 rgba(0,0,0,.7);
+  --chrome-engrave: drop-shadow(0 -1px 0 rgba(0,0,0,.7)) drop-shadow(0 1px 0 rgba(255,255,255,.15));
+  --chrome-rim: linear-gradient(150deg, #DCDFE5, #30323A 35%, #A0A4AC 55%, #15161A 80%, #6C7078);
+  --chrome-sheen: linear-gradient(105deg, transparent 38%, rgba(255,255,255,.3) 50%, transparent 62%);
 }
 [data-material="chrome"] { --edge-grad: var(--chrome-rim); }
 

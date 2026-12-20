@@ -4,7 +4,7 @@ Base de composants React pour mon portfolio de product designer : calme,
 précise, beaucoup de vide, et un seul éclat par écran.
 
 - **Une géométrie** : rayons 9 / 12 / 16 / 24, hauteurs 38 / 32 / 28, partout.
-- **Quatre matières** : Standard, Verre (réfraction WebGL, quatre intensités),
+- **Quatre matières** : Standard, Verre (réfraction WebGL, un réglage par thème),
   Chrome (satiné, réservé à ce qu'on touche). Seuls des
   jetons changent, jamais les formes. Technique (neumorphique ou brutaliste,
   variantes relief et trait). Contraste du texte mesuré ≥ 4,5:1.
@@ -82,7 +82,7 @@ src/
 En matière Verre, les surfaces passent par le moteur Liquid Glass : réfraction
 sur les bords, biseau, reflets, ressort au survol et à l'appui. Branchement via
 `useGlass()` avec sept réglages (`control`, `lens`, `thumb`, `halo`, `card`,
-`band`, `float`) et trois intensités (`GlassLevelProvider`). Le moteur lit le rayon CSS de l'hôte : la géométrie est
+`band`, `float`) et un réglage par thème (équilibré en clair, expressif en sombre). Le moteur lit le rayon CSS de l'hôte : la géométrie est
 conservée. Sans WebGL2, un verre CSS prend le relais. Teinte : `--glass-tint`
 sur l'hôte.
 

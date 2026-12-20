@@ -20,6 +20,8 @@ export function trackPointer(e: PointerEvent<HTMLElement>) {
   e.currentTarget.style.setProperty("--my", `${e.clientY - r.top}px`);
   // position verticale en %, pour faire glisser les bandes du chrome
   e.currentTarget.style.setProperty("--py", `${Math.round(((e.clientY - r.top) / r.height) * 100)}%`);
+  // position horizontale en %, pour faire suivre l'éclat du chrome
+  e.currentTarget.style.setProperty("--gx", `${Math.round(((e.clientX - r.left) / r.width) * 100)}%`);
 }
 
 export const Button = forwardRef<HTMLButtonElement, ButtonProps>(function Button(
