@@ -1,0 +1,18 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "button",
+  "title": "Bouton et bouton icône",
+  "description": "Principal, secondaire, fantôme, petit ; bouton icône fantôme. Reflet qui suit le pointeur ; verre qui gonfle.",
+  "registryDependencies": [
+    "mariane-l/portfolio-design-system/core"
+  ],
+  "files": [
+    {
+      "path": "src/components/Button.tsx",
+      "content": "import { forwardRef, type ReactNode, type PointerEvent } from \"react\";\nimport { motion, type HTMLMotionProps } from \"motion/react\";\nimport { useMotion } from \"../system/MotionScope\";\nimport { useGlass } from \"../system/Glass\";\n\ntype Variant = \"primary\" | \"secondary\" | \"ghost\";\ntype Size = \"md\" | \"sm\";\n\nexport type ButtonProps = Omit<HTMLMotionProps<\"button\">, \"children\"> & {\n  variant?: Variant;\n  size?: Size;\n  icon?: ReactNode;\n  children?: ReactNode;\n};\n\n/** Suit le pointeur pour le reflet. */\nexport function trackPointer(e: PointerEvent<HTMLElement>) {\n  const r = e.currentTarget.getBoundingClientRect();\n  e.currentTarget.style.setProperty(\"--mx\", `${e.clientX - r.left}px`);\n  e.currentTarget.style.setProperty(\"--my\", `${e.clientY - r.top}px`);\n  // position verticale en %, pour faire glisser les bandes du chrome\n  e.currentTarget.style.setProperty(\"--py\", `${Math.round(((e.clientY - r.top) / r.height) * 100)}%`);\n}\n\nexport const Button = forwardRef<HTMLButtonElement, ButtonProps>(function Button(\n  { variant = \"primary\", size = \"md\", icon, children, className = \"\", onPointerDown, ...rest },\n  ref,\n) {\n  const m = useMotion();\n  const g = useGlass(\"control\", variant === \"primary\" ? { tint: 0.7 } : undefined);\n  const glass = g.active && variant !== \"ghost\" && !rest.disabled;\n  return (\n    <motion.button\n      ref={ref}\n      type=\"button\"\n      {...(glass ? g.host : {})}\n      className={`btn btn-${variant} btn-${size} ${variant === \"ghost\" ? \"\" : \"edge\"} ${icon && children ? \"has-icon\" : \"\"} ${className}`}\n      whileHover={rest.disabled || glass ? undefined : { y: -m.hoverLift }}\n      whileTap={rest.disabled || glass ? undefined : m.press}\n      transition={m.spring}\n      onPointerMove={trackPointer}\n      onPointerDown={onPointerDown}\n      {...rest}\n    >\n      {glass && g.layer}\n      {icon && <span className=\"btn-icon\" aria-hidden=\"true\">{icon}</span>}\n      {children && <span>{children}</span>}\n    </motion.button>\n  );\n});\n\n/** Bouton icône fantôme (« ⋯ ») : aucun fond au repos. */\nexport const IconButton = forwardRef<HTMLButtonElement, Omit<ButtonProps, \"variant\" | \"children\"> & { label: string; icon: ReactNode }>(\n  function IconButton({ label, icon, size = \"md\", className = \"\", ...rest }, ref) {\n    const m = useMotion();\n    const g = useGlass(\"control\");\n    return (\n      <motion.button\n        ref={ref}\n        type=\"button\"\n        {...g.host}\n        aria-label={label}\n        title={label}\n        className={`iconbtn iconbtn-${size} ${className}`}\n        whileTap={g.active ? undefined : m.press}\n        transition={m.spring}\n        {...rest}\n      >\n        {g.layer}\n        <span aria-hidden=\"true\">{icon}</span>\n      </motion.button>\n    );\n  },\n);\n",
+      "type": "registry:ui",
+      "target": "~/src/ds/components/Button.tsx"
+    }
+  ],
+  "type": "registry:ui"
+}

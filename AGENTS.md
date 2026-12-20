@@ -8,6 +8,7 @@
   (avec ses dépendances npm et ses `registryDependencies`), sinon il ne
   s'installera pas via shadcn / MCP.
 - Avant de pousser : `npm run build` doit passer, et `npx shadcn@latest build`
-  doit valider le registry.
+  doit valider le registry. Cette commande régénère `public/r/` (un JSON par
+  élément, lu par le MCP via le namespace `@mariane`) : commite-le avec le reste.
 - Le terrain de jeu (`src/App.tsx`, `src/samples.tsx`, `src/playground.css`)
   ne fait pas partie du système : il n'est pas dans le registry.

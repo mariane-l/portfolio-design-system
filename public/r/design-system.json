@@ -1,0 +1,27 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "design-system",
+  "title": "Tout le système",
+  "description": "Installe tout, avec le point d'entrée index.ts.",
+  "registryDependencies": [
+    "mariane-l/portfolio-design-system/core",
+    "mariane-l/portfolio-design-system/agent-rules",
+    "mariane-l/portfolio-design-system/button",
+    "mariane-l/portfolio-design-system/segmented",
+    "mariane-l/portfolio-design-system/switch",
+    "mariane-l/portfolio-design-system/folder-tabs",
+    "mariane-l/portfolio-design-system/card",
+    "mariane-l/portfolio-design-system/overlays",
+    "mariane-l/portfolio-design-system/small",
+    "mariane-l/portfolio-design-system/portfolio"
+  ],
+  "files": [
+    {
+      "path": "src/components/index.ts",
+      "content": "import \"../tokens/tokens.css\";\nimport \"./components.css\";\n\nexport { MotionScope, useMotion } from \"../system/MotionScope\";\nexport { MOTION, type Motion } from \"../tokens/motion\";\nexport { MaterialProvider, useMaterial, useGlass, GLASS } from \"../system/Glass\";\nexport { Button, IconButton } from \"./Button\";\nexport { Segmented, type SegmentedItem } from \"./Segmented\";\nexport { Switch } from \"./Switch\";\nexport { FolderTabs, type FolderTab } from \"./FolderTabs\";\nexport { Card } from \"./Card\";\nexport { Panel, PanelSection, Drawer } from \"./Overlays\";\nexport { Tag, Stepper, Stat } from \"./Small\";\nimport \"./portfolio/portfolio.css\";\nexport { HeroObject, type Material } from \"./portfolio/HeroObject\";\nexport {\n  Hero, SectionHeader, ProjectCard, ProjectGrid, type Project, CaseHeader, FigureRow,\n  CompareSlider, MediaFrame, Quote, Insight, Toast, useToast, ContactBlock,\n} from \"./portfolio/Portfolio\";\n",
+      "type": "registry:lib",
+      "target": "~/src/ds/components/index.ts"
+    }
+  ],
+  "type": "registry:item"
+}

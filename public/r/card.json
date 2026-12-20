@@ -1,0 +1,18 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "card",
+  "title": "Carte",
+  "description": "Statique ou interactive ; inclinaison et reflet ; verre givré qui tord ses bords.",
+  "registryDependencies": [
+    "mariane-l/portfolio-design-system/button"
+  ],
+  "files": [
+    {
+      "path": "src/components/Card.tsx",
+      "content": "import type { ReactNode, PointerEvent } from \"react\";\nimport { motion, useMotionValue, useSpring, useTransform } from \"motion/react\";\nimport { useMotion } from \"../system/MotionScope\";\nimport { useGlass } from \"../system/Glass\";\nimport { trackPointer } from \"./Button\";\n\n/**\n * Carte : liseré 1 px et reflet interne en Standard, dégradé de verre\n * et liseré dégradé en masque en Liquid glass. Rayon 12, padding 16 × 18.\n * Interactive : légère inclinaison vers le pointeur + reflet qui suit.\n */\nexport function Card({\n  children,\n  interactive = false,\n  tone,\n  onClick,\n  className = \"\",\n}: {\n  children: ReactNode;\n  interactive?: boolean;\n  tone?: \"accent\" | \"opp\" | \"risk\";\n  onClick?: () => void;\n  className?: string;\n}) {\n  const m = useMotion();\n  const px = useMotionValue(0);\n  const py = useMotionValue(0);\n  const sx = useSpring(px, { stiffness: 200, damping: 20 });\n  const sy = useSpring(py, { stiffness: 200, damping: 20 });\n  const rotateX = useTransform(sy, (v) => v * -m.tilt);\n  const rotateY = useTransform(sx, (v) => v * m.tilt);\n\n  const g = useGlass(\"card\", tone ? { tint: 0.9 } : undefined);\n  const tilt = interactive && !m.reduce && !g.active;\n  const onMove = (e: PointerEvent<HTMLElement>) => {\n    trackPointer(e);\n    if (!tilt) return;\n    const r = e.currentTarget.getBoundingClientRect();\n    px.set((e.clientX - r.left) / r.width - 0.5);\n    py.set((e.clientY - r.top) / r.height - 0.5);\n  };\n  const reset = () => { px.set(0); py.set(0); };\n\n  const Tag = interactive ? motion.button : motion.div;\n  return (\n    <Tag\n      type={interactive ? \"button\" : undefined}\n      {...g.host}\n      className={`card edge ${interactive ? \"card-int\" : \"\"} ${tone ? `card-${tone}` : \"\"} ${className}`}\n      style={tilt ? { rotateX, rotateY, transformPerspective: 800 } : undefined}\n      whileHover={interactive ? { y: -m.hoverLift } : undefined}\n      whileTap={interactive ? { scale: 0.99 } : undefined}\n      transition={m.spring}\n      onPointerMove={interactive ? onMove : undefined}\n      onPointerLeave={interactive ? reset : undefined}\n      onClick={onClick}\n    >\n      {g.layer}\n      {children}\n    </Tag>\n  );\n}\n",
+      "type": "registry:ui",
+      "target": "~/src/ds/components/Card.tsx"
+    }
+  ],
+  "type": "registry:ui"
+}

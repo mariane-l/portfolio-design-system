@@ -1,0 +1,21 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "folder-tabs",
+  "title": "Onglets en dossier",
+  "description": "Onglet actif en forme de dossier, raccordé à la feuille ; contenu en fondu.",
+  "dependencies": [
+    "@radix-ui/react-tabs"
+  ],
+  "registryDependencies": [
+    "mariane-l/portfolio-design-system/core"
+  ],
+  "files": [
+    {
+      "path": "src/components/FolderTabs.tsx",
+      "content": "import { useId, type ReactNode } from \"react\";\nimport * as Tabs from \"@radix-ui/react-tabs\";\nimport { AnimatePresence, motion } from \"motion/react\";\nimport { useMotion } from \"../system/MotionScope\";\n\nexport type FolderTab<V extends string> = { value: V; label: string; content: ReactNode };\n\n/**\n * Onglets de chapitre en dossier (signature du système).\n * L'onglet actif est une forme unique (dossier + congés de 17 px)\n * qui glisse sous les libellés et se raccorde à la feuille.\n * Le contenu de la feuille change en fondu.\n */\nexport function FolderTabs<V extends string>({\n  tabs,\n  value,\n  onChange,\n  label,\n  before,\n  after,\n  sheetHead,\n}: {\n  tabs: FolderTab<V>[];\n  value: V;\n  onChange: (v: V) => void;\n  label: string;\n  before?: ReactNode;\n  after?: ReactNode;\n  sheetHead?: ReactNode;\n}) {\n  const id = useId();\n  const m = useMotion();\n  const current = tabs.find((t) => t.value === value)!;\n  return (\n    <Tabs.Root value={value} onValueChange={(v) => onChange(v as V)} className=\"folder\">\n      <div className=\"topbar\">\n        {before}\n        <Tabs.List aria-label={label} className=\"chap\">\n          {tabs.map((t, i) => {\n            const on = t.value === value;\n            return (\n              <Tabs.Trigger key={t.value} value={t.value} className=\"chap-tab\" data-on={on}>\n                {on && <motion.span layoutId={`${id}-folder`} className=\"chap-folder\" transition={m.spring} />}\n                <span className=\"chap-num\">{i + 1}</span>\n                <span className=\"chap-label\">{t.label}</span>\n              </Tabs.Trigger>\n            );\n          })}\n        </Tabs.List>\n        <div className=\"topbar-end\">{after}</div>\n      </div>\n      <div className=\"sheet\">\n        {sheetHead}\n        <div className=\"sheet-main\">\n        <AnimatePresence mode=\"wait\" initial={false}>\n          <Tabs.Content key={current.value} value={current.value} forceMount asChild>\n            <motion.div\n              className=\"sheet-body\"\n              initial={{ opacity: 0, y: 8 }}\n              animate={{ opacity: 1, y: 0 }}\n              exit={{ opacity: 0, y: -4 }}\n              transition={m.panel}\n            >\n              {current.content}\n            </motion.div>\n          </Tabs.Content>\n        </AnimatePresence>\n        </div>\n      </div>\n    </Tabs.Root>\n  );\n}\n",
+      "type": "registry:ui",
+      "target": "~/src/ds/components/FolderTabs.tsx"
+    }
+  ],
+  "type": "registry:ui"
+}
