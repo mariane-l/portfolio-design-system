@@ -109,3 +109,43 @@
 .contact-links { display: flex; gap: 18px; flex-wrap: wrap; margin-top: 18px; }
 .contact-links a { font: 500 14px/1.3 var(--font-ui); color: var(--ink); text-decoration: none; border-bottom: 1px solid var(--edge); padding-bottom: 2px; transition: border-color var(--d-fast) var(--ease); }
 .contact-links a:hover { border-color: var(--ink); }
+
+/* ============================================================
+   Verre dans les pages : le verre se pose sur ce qui a quelque chose
+   à réfracter (couverture, écrans, aurore). Le texte reste sur un voile
+   dense. Les hôtes WebGL dessinent eux-mêmes fond, bord et lumière.
+   ============================================================ */
+/* Carte projet : l'image fait la carte, la légende est une plaque de verre */
+.pcard.pcard-plate { position: relative; padding: 0; background: none; box-shadow: 0 18px 40px -26px rgba(60, 40, 20, .45); border-radius: var(--r-ct); overflow: visible; }
+.pcard-plate .pcard-cover { border-radius: var(--r-ct); aspect-ratio: 4 / 3; }
+.pcard-plate .pcard-body { position: absolute; left: 10px; right: 10px; bottom: 10px; z-index: 1; border-radius: var(--r-in); padding: 12px 14px 13px; --glass-tint: #FFFFFF; }
+.pcard-plate .pcard-body > :not(.glass-layer):not(canvas) { position: relative; z-index: 1; }
+.pcard-plate .pcard-tags .tag { background: rgba(255, 255, 255, .6); }
+[data-theme="dark"] .pcard-plate .pcard-body { --glass-tint: #1C1916; }
+[data-theme="dark"] .pcard-plate .pcard-tags .tag { background: rgba(255, 255, 255, .1); }
+.pcard-plate .pcard-body:not([data-glass-ready]) { background: rgba(255, 255, 255, .78); -webkit-backdrop-filter: blur(12px) saturate(1.4); backdrop-filter: blur(12px) saturate(1.4); box-shadow: inset 0 0 0 1px rgba(255, 255, 255, .7); }
+[data-theme="dark"] .pcard-plate .pcard-body:not([data-glass-ready]) { background: rgba(24, 21, 18, .72); box-shadow: inset 0 0 0 1px rgba(255, 255, 255, .14); }
+.pcard-plate .pcard-arrow { font: 500 17px/1 var(--font-ui); }
+
+/* Fiche du cas : verre CSS (quatre petits faits, pas de WebGL) */
+[data-material="glass"] .case-meta div { background: var(--surf-card); box-shadow: var(--card-shadow); -webkit-backdrop-filter: blur(10px) saturate(1.3); backdrop-filter: blur(10px) saturate(1.3); }
+/* Chiffres, encart, contact : verre WebGL dense */
+[data-material="glass"] .figure, [data-material="glass"] .contact { position: relative; }
+[data-material="glass"] .contact { background: var(--surf-card); box-shadow: var(--card-shadow); }
+[data-glass-ready]:is(.figure, .contact, .insight) > :not(canvas) { position: relative; z-index: 1; }
+[data-material="glass"] .insight { --glass-tint: #E1E5F4; }
+[data-material="glass"] .insight-opp { --glass-tint: #E2EDDB; }
+[data-material="glass"] .insight-risk { --glass-tint: #F5E0DA; }
+[data-theme="dark"][data-material="glass"] .insight { --glass-tint: #262B44; }
+[data-theme="dark"][data-material="glass"] .insight-opp { --glass-tint: #253021; }
+[data-theme="dark"][data-material="glass"] .insight-risk { --glass-tint: #3A231E; }
+[data-glass-ready].insight { overflow: visible; }
+[data-glass-ready].insight::before { display: block !important; z-index: 2; border-radius: 3px; top: 10px; bottom: 10px; }
+/* Étiquettes de l'avant / après : petites lentilles sur les écrans */
+.compare-label .glass-txt { position: relative; z-index: 1; }
+[data-glass-ready].compare-label { background: none; box-shadow: none; -webkit-backdrop-filter: none; backdrop-filter: none; }
+
+/* Chrome dans les pages : liseré de métal sur les cartes et le contact */
+[data-material="chrome"] :is(.pcard, .figure, .contact) { position: relative; }
+[data-material="chrome"] .contact::after, [data-material="chrome"] .figure::after { opacity: .7; }
+[data-material="chrome"] .compare-label { background: var(--chrome-soft); box-shadow: var(--chrome-bevel-soft); color: var(--chrome-ink); text-shadow: var(--chrome-emboss); -webkit-backdrop-filter: none; backdrop-filter: none; }
