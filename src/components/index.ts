@@ -8,7 +8,7 @@ export { MaterialProvider, useMaterial, useGlass, GLASS, useTheme, type Techniqu
 export { Button, IconButton } from "./Button";
 export { Segmented, type SegmentedItem } from "./Segmented";
 export { Switch } from "./Switch";
-export { FolderTabs, type FolderTab } from "./FolderTabs";
+export { FolderTabs, SheetHead, type FolderTab } from "./FolderTabs";
 export { Card } from "./Card";
 export { Panel, PanelSection, Drawer } from "./Overlays";
 export { Tag, Stepper, Stat } from "./Small";

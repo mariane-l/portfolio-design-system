@@ -1,7 +1,7 @@
 import { useEffect, useState, type ReactNode } from "react";
 import {
-  MotionScope, MOTION, MaterialProvider, useGlass, type TechniqueVariant,
-  Button, IconButton, Segmented, Switch, FolderTabs, Card, Panel, PanelSection, Drawer, Tag, Stepper, Stat,
+  MotionScope, MOTION, MaterialProvider, type TechniqueVariant,
+  Button, IconButton, Segmented, Switch, FolderTabs, SheetHead, Card, Panel, PanelSection, Drawer, Tag, Stepper, Stat,
   HeroObject, Hero, SectionHeader, ProjectGrid, CaseHeader, FigureRow, CompareSlider, MediaFrame, Quote, Insight,
   Toast, useToast, ContactBlock,
 } from "./components";
@@ -47,7 +47,7 @@ export default function App({ initial }: { initial: Settings }) {
 
   const [settingsOpen, setSettingsOpen] = useState(false);
 
-  const head = <SheetHead s={s} set={set} />;
+  const head = <PlaygroundHead s={s} set={set} />;
 
   const settings = (
     <Panel
@@ -102,48 +102,32 @@ export default function App({ initial }: { initial: Settings }) {
 }
 
 
-function SheetHead({ s, set }: { s: Settings; set: <K extends keyof Settings>(k: K, v: Settings[K]) => void }) {
+function PlaygroundHead({ s, set }: { s: Settings; set: <K extends keyof Settings>(k: K, v: Settings[K]) => void }) {
   const material = s.material;
-  // Verre WebGL seulement une fois le bandeau figé : au repos, il garde le verre CSS
-  // pour rester raccordé à l'onglet en dossier (règle de « 08 Liquid glass »).
-  const [stuck, setStuck] = useState(false);
-  useEffect(() => {
-    const on = () => setStuck(window.scrollY > 64);
-    on();
-    window.addEventListener("scroll", on, { passive: true });
-    return () => window.removeEventListener("scroll", on);
-  }, []);
-  const g = useGlass("band", { disabled: !stuck });
   return (
-    <div className="sheet-head" {...g.host}>
-      {g.layer}
-      <div className="head-row">
-        <div>
-          <p className="label">Portfolio · base de composants v0.9</p>
-          <h1 className="h-display">Design system</h1>
-          <p className="lead">Une géométrie, quatre matières, un mouvement liquide. Choisis une matière ; le verre s'adapte au thème.</p>
+    <SheetHead
+      kicker="Portfolio · base de composants v0.10"
+      title="Design system"
+      lead="Une géométrie, quatre matières, un mouvement liquide. Choisis une matière ; le verre s'adapte au thème."
+      actions={<>
+        <div className="tool">
+          <span className="label">Matière</span>
+          <Segmented label="Matière" items={MATERIAL_ITEMS} value={material} onChange={(v) => set("material", v)} />
         </div>
-        <div className="toolbar">
+        {material === "glass" && (
           <div className="tool">
-            <span className="label">Matière</span>
-            <Segmented label="Matière" items={MATERIAL_ITEMS} value={material} onChange={(v) => set("material", v)} />
+            <span className="label">Fond</span>
+            <Segmented label="Fond de test" items={BACKDROP_ITEMS} value={s.backdrop} onChange={(v) => set("backdrop", v)} />
           </div>
-          {material === "glass" && (
-            <div className="tool">
-              <span className="label">Fond</span>
-              <Segmented label="Fond de test" items={BACKDROP_ITEMS} value={s.backdrop} onChange={(v) => set("backdrop", v)} />
-            </div>
-          )}
-          {material === "technique" && (
-            <div className="tool">
-              <span className="label">Variante</span>
-              <Segmented label="Variante technique" items={TECH_ITEMS} value={s.technique} onChange={(v) => set("technique", v)} />
-            </div>
-          )}
-
-        </div>
-      </div>
-    </div>
+        )}
+        {material === "technique" && (
+          <div className="tool">
+            <span className="label">Variante</span>
+            <Segmented label="Variante technique" items={TECH_ITEMS} value={s.technique} onChange={(v) => set("technique", v)} />
+          </div>
+        )}
+      </>}
+    />
   );
 }
 
@@ -484,7 +468,7 @@ function Foundations({ theme, material }: { theme: Theme; material: Material }) 
             <thead><tr><th>Matière</th><th>Ce qui change</th><th>Où</th></tr></thead>
             <tbody>
               <tr><td>Standard</td><td>Aplats, liseré 1 px, reflet interne</td><td>Partout, par défaut</td></tr>
-              <tr><td>Verre</td><td>Réfraction WebGL, un réglage par thème : équilibré en clair (interrupteurs expressifs), expressif en sombre. Givre au centre, voile minimal sous le texte, fond aurore</td><td>Contrôles, cartes, panneaux, bandeau figé. Texte long plafonné à « affirmé »</td></tr>
+              <tr><td>Verre</td><td>Réfraction WebGL, un réglage par thème : équilibré en clair (interrupteurs expressifs), expressif en sombre. Givre au centre, voile minimal sous le texte, fond aurore</td><td>Contrôles, cartes de texte, panneaux, pastilles sur image. Jamais sur le bandeau de page ni autour d'une image</td></tr>
               <tr><td>Technique</td><td>Fond minéral, mono en capitales pour libellés et chiffres, orange de signal en aplat. Relief : surfaces en relief doux, creux pour pistes et appui. Trait : traits fins à l'encre, repères de coupe, états inversés, ombre portée dure</td><td>Toute l'interface ; même géométrie que les autres matières</td></tr>
               <tr><td>Chrome</td><td>Finition satinée : métal brossé, bandes qui glissent avec le pointeur, double biseau, reflet qui balaie, texte et icônes gravés, curseur chrome</td><td>Ce qu'on touche (bouton principal, pouces, halo) et l'objet héros. Feuilles et cartes restent en Standard</td></tr>
             </tbody>

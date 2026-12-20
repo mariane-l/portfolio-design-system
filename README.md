@@ -68,7 +68,7 @@ src/
   system/MotionScope    racine du mouvement (réduction des animations)
   system/Glass.tsx      matière courante + branchement du verre WebGL
   vendor/liquid-glass/  moteur tiers, copié tel quel (voir son README)
-  components/           Button, IconButton, Segmented, Switch, FolderTabs,
+  components/           Button, IconButton, Segmented, Switch, FolderTabs + SheetHead (structure de page),
                         Card, Panel, Drawer, Tag, Stepper, Stat
   components/portfolio/ HeroObject, Hero, SectionHeader, ProjectCard, ProjectGrid,
                         CaseHeader, FigureRow, CompareSlider, MediaFrame, Quote,

@@ -59,6 +59,21 @@ Dans les fonds que le verre doit réfracter, écris les couleurs en clair
 Si un besoin n'est pas couvert, propose un composant qui respecte la
 géométrie ci-dessus, et signale-le au lieu de l'inventer en silence.
 
+## Structure de page en onglets
+
+Une page se compose de `FolderTabs` (onglets de chapitre en dossier, l'onglet
+actif se raccorde à la feuille) et de `SheetHead` passé en `sheetHead` :
+surtitre, titre, chapô et réglages. Au scroll, `SheetHead` colle en haut et
+devient compact (titre réduit, chapô replié, trait fin dessous ; sur mobile,
+réglages sur une ligne qui défile). Le bandeau n'utilise jamais le verre
+WebGL : une barre d'interface s'efface, elle ne flotte pas.
+
+```tsx
+<FolderTabs label="Chapitres" value={tab} onChange={setTab}
+  sheetHead={<SheetHead kicker="Portfolio" title="Projets" lead="…" actions={…} />}
+  tabs={[{ value: "a", label: "Projets", content: <Projets /> }]} />
+```
+
 ## Couleur
 
 - Utilise les jetons (`var(--ink)`, `var(--acc)`…), jamais de valeur en dur.
@@ -91,6 +106,9 @@ pas de capitales en dur dans le texte.
   en clair et en sombre, sur fond riche et sur aplat.
   Pour une nouvelle surface : `useGlass("control" | "lens" | "thumb" | "halo" | "card" | "band" | "float")`,
   hôte avec `{...g.host}` et `{g.layer}` en premier enfant.
+  Pas de verre sur une surface qui encadre une image (carte projet) : le
+  verre va sur la pastille posée dessus, où il a quelque chose à réfracter.
+  Pas de verre WebGL non plus sur le bandeau de page.
 - **Chrome** : réservé à ce qu'on touche (bouton principal, pouces, halo,
   poignée, barre d'icônes) et à l'objet héros. Feuilles et cartes restent en
   Standard. Finition unique : **satiné**, traité comme un reflet

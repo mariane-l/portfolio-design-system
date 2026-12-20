@@ -29,13 +29,21 @@
 .pgrid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 16px; width: 100%; }
 @media (max-width: 760px) { .pgrid { grid-template-columns: minmax(0, 1fr); } }
 .pcard.card { padding: 3px; display: grid; }
-.pcard-cover { display: block; overflow: hidden; border-radius: var(--r-in); aspect-ratio: 16 / 10; background: var(--sheet2); }
+.pcard-cover { position: relative; display: block; overflow: hidden; border-radius: calc(var(--r-ct) - 3px); aspect-ratio: 16 / 10; background: var(--sheet2); isolation: isolate; }
 .pcard-cover-in { display: block; width: 100%; height: 100%; }
 .pcard-cover-in svg { display: block; width: 100%; height: 100%; }
 .pcard-body { display: grid; gap: 6px; padding: 12px 15px 14px; }
 .pcard-top { display: flex; justify-content: space-between; align-items: baseline; gap: 12px; }
 .pcard-title { font: 600 17px/1.3 var(--font-ui); letter-spacing: -.01em; }
-.pcard-arrow { font: 500 17px/1 var(--font-ui); }
+.pcard-open { position: absolute; top: 12px; right: 12px; width: 38px; height: 38px; border-radius: 999px; display: grid; place-items: center;
+  background: var(--sheet); color: var(--ink); box-shadow: 0 0 0 1px var(--edge), 0 6px 16px -8px rgba(30, 20, 10, .35); }
+.pcard-open-ic { position: relative; z-index: 1; font: 500 17px/1 var(--font-ui); }
+/* Verre : carte à plat (surface givrée CSS, trait fin), seule la pastille est en verre. */
+[data-material="glass"] .pcard.card { background: var(--surf-card); box-shadow: 0 0 0 1px var(--surf-rim), 0 18px 40px -30px rgba(60, 40, 20, .35); }
+[data-material="glass"] .pcard-open { background: transparent; box-shadow: none; }
+[data-material="glass"] .pcard-open:not([data-glass-ready]) { background: rgba(255, 255, 255, .55); -webkit-backdrop-filter: blur(8px); backdrop-filter: blur(8px); box-shadow: 0 0 0 1px rgba(255,255,255,.7); }
+[data-theme="dark"][data-material="glass"] .pcard-open:not([data-glass-ready]) { background: rgba(24, 21, 18, .55); box-shadow: 0 0 0 1px rgba(255,255,255,.18); }
+[data-material="chrome"] .pcard-open { background: var(--chrome-glint), var(--chrome-grain), var(--chrome-fill); box-shadow: var(--chrome-bevel); color: var(--chrome-ink); }
 .pcard-meta { font: 400 13px/1.3 var(--font-ui); color: var(--ink2); }
 .pcard-tags { display: flex; gap: 6px; flex-wrap: wrap; margin-top: 4px; }
 
