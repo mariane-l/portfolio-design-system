@@ -17,15 +17,13 @@ export type Material = "standard" | "glass" | "chrome" | "technique";
 /** Variante de la matière Technique. */
 export type TechniqueVariant = "relief" | "trait";
 /** Intensité du verre : un réglage du système, pas d'un composant. */
-export type GlassLevel = "subtil" | "affirme" | "expressif";
-/** Finition du chrome. */
-export type ChromeFinish = "poli" | "satin";
+export type GlassLevel = "subtil" | "equilibre" | "affirme" | "expressif";
 
 const MaterialCtx = createContext<Material>("standard");
 export const MaterialProvider = MaterialCtx.Provider;
 export const useMaterial = () => useContext(MaterialCtx);
 
-const LevelCtx = createContext<GlassLevel>("affirme");
+const LevelCtx = createContext<GlassLevel>("equilibre");
 /** Intensité du verre pour tout ce qui est dedans (imbriquable). */
 export function GlassLevelProvider({ value, children }: { value: GlassLevel; children: ReactNode }) {
   // Pas d'élément enveloppe : la capture de page du moteur ignore les
@@ -44,12 +42,14 @@ export const GLASS = {
   lens: { tint: 0.5, blur: 0, swell: false, slack: { x: 320 }, except: ".seg-label" } satisfies Partial<GlassLayerProps>,
   /** Pouce d'interrupteur : petite lentille qui glisse sur la piste. */
   thumb: { tint: 0.18, blur: 0, swell: false, slack: { x: 40 }, optics: { magnify: 0.12, light: 0.8, rim: 0.9 } } satisfies Partial<GlassLayerProps>,
-  /** Halo de l'étape en cours : lentille d'encre qui voyage d'étape en étape. */
-  halo: { tint: 0.86, blur: 0, swell: false, slack: { x: 520 }, except: ".step-n" } satisfies Partial<GlassLayerProps>,
+  /** Étape en cours : lentille givrée qui voyage d'étape en étape, sous la pastille et le libellé. */
+  halo: { tint: 0.5, blur: 4, swell: false, slack: { x: 560 }, except: ".step-dot, .step-label" } satisfies Partial<GlassLayerProps>,
   /** Cartes : verre givré, texte lisible, bords qui tordent, lumière qui suit le pointeur. */
+  // Redessinée : givre net et régulier, bord fin qui tord à peine, lumière discrète
+  // qui suit le pointeur, ombre douce collée au bord. Plus de courbure radiale.
   card: {
-    tint: 0.58, blur: 2, swell: false,
-    optics: { bendMode: "radial", frostMix: 1, frostEdge: 1, saturation: 1.6, refraction: 1.6, bendDepth: 0.85, bendCurve: 6, dispersion: 0.25, magnify: 0, light: 0.5, rim: 0.7, fresnel: 0.6, cursorLight: true, shadow: 0 } as GlassOptics,
+    tint: 0.72, blur: 6, swell: false,
+    optics: { refraction: 0.6, bendDepth: 0.6, dispersion: 0.04, saturation: 1.3, frostMix: 1, frostEdge: 0.6, rim: 0.8, rimWidth: 0.9, fresnel: 0.5, light: 0.4, reflection: 0.6, inner: 0.5, caustic: 0, mirror: 0.3, cursorLight: true, shadow: 0.5, shadowSoftness: 1.8, shadowFlush: true } as GlassOptics,
   } satisfies Partial<GlassLayerProps>,
   /** Bandeau figé : le contenu qui défile dessous se tord sur son bord bas. */
   band: { tint: 0.74, blur: 10, swell: false, slack: { y: 400 } } satisfies Partial<GlassLayerProps>,
@@ -66,20 +66,34 @@ export type GlassKind = keyof typeof GLASS;
    - un plafond par type : ce qui porte du texte long (card, band,
      float) ne dépasse jamais « affirmé ».
    ------------------------------------------------------------ */
+type KindTune = { optics?: GlassOptics; tint?: number; blur?: number };
 const CAP: Record<GlassKind, GlassLevel> = {
   control: "expressif", lens: "expressif", thumb: "expressif", halo: "expressif",
   card: "affirme", band: "affirme", float: "affirme",
 };
-const ORDER: GlassLevel[] = ["subtil", "affirme", "expressif"];
+const ORDER: GlassLevel[] = ["subtil", "equilibre", "affirme", "expressif"];
 const capped = (l: GlassLevel, k: GlassKind) => ORDER[Math.min(ORDER.indexOf(l), ORDER.indexOf(CAP[k]))];
 
 /** Optiques ajoutées par niveau (fusionnées sur le réglage de base). */
-const LEVEL_OPTICS: Record<GlassLevel, { surface: GlassOptics; control: GlassOptics; minTint: number; blur: number }> = {
+const LEVEL_OPTICS: Record<GlassLevel, { surface: GlassOptics; control: GlassOptics; minTint: number; blur: number; kinds?: Partial<Record<GlassKind, KindTune>> }> = {
   // Aujourd'hui, affiné : bord fin, peu de couleur.
   subtil: {
     control: { refraction: 1, dispersion: 0.12, rim: 1, fresnel: 1, shadow: 0.6 },
     surface: {},
     minTint: 0.32, blur: 0,
+  },
+  // Le mélange retenu : contour et ombre de « subtil », fond (givre, voile)
+  // d'« affirmé », interrupteur d'« expressif » avec le contour de « subtil ».
+  equilibre: {
+    control: { refraction: 1, dispersion: 0.12, rim: 1, fresnel: 1, shadow: 0.6, frostMix: 1, frostEdge: 0.35, clearBlur: 0.15, clearBlurEdge: 0.3 },
+    surface: {},
+    minTint: 0.34, blur: 5,
+    kinds: {
+      thumb: {
+        tint: 0.18, blur: 0,
+        optics: { bendMode: "bezel", bendDepth: 0.8, refraction: 3.4, dispersion: 1.2, zoom: 1.08, magnify: 0.12, rimShine: 0.2, rim: 1, rimWidth: 1, fresnel: 1, reflection: 1.4, caustic: 1.6, light: 0.9, shadow: 0.6, saturation: 1.5, clearBlur: 0, clearBlurEdge: 0 },
+      },
+    },
   },
   // Inspis 1 et 3 : biseau épais, liseré lumineux, ombre douce ; centre givré, bord net.
   affirme: {
@@ -93,6 +107,8 @@ const LEVEL_OPTICS: Record<GlassLevel, { surface: GlassOptics; control: GlassOpt
     control: { bendMode: "bezel", bendDepth: 0.8, refraction: 3.4, dispersion: 2.2, zoom: 1.08, rimShine: 1, rim: 2, rimWidth: 1.7, fresnel: 1.7, reflection: 1.6, caustic: 2, mirror: 1.8, shadow: 2.2, shadowSoftness: 2, frostMix: 1, frostEdge: 0.1, saturation: 1.6, clearBlur: 0, clearBlurEdge: 0 },
     surface: {},
     minTint: 0.26, blur: 8,
+    // L'indicateur porte un libellé : moins de reflets et de caustique derrière lui.
+    kinds: { lens: { tint: 0.62, optics: { reflection: 0.8, caustic: 0.4, rimShine: 0.5, mirror: 0.6 } } },
   },
 };
 
@@ -137,10 +153,18 @@ export function useGlass(kind: GlassKind, extra?: Partial<GlassLayerProps>) {
   if (kind === "control") {
     props.tint = Math.max(props.tint ?? 0, L.minTint);
     props.blur = Math.max(props.blur ?? 0, L.blur);
-    // Verre sombre : le texte clair a besoin d'un voile plus dense (mesuré : ≥ 4,5:1).
-    props.optics = { ...props.optics, dark: { ...props.optics?.dark, tint: Math.max(0.6, props.tint) } };
+  }
+  // Verre sombre : le texte clair a besoin d'un voile plus dense (mesuré : ≥ 4,5:1).
+  if (kind === "control" || kind === "lens") {
+    props.optics = { ...props.optics, dark: { ...props.optics?.dark, tint: Math.max(0.6, props.tint ?? 0) } };
   }
   if (a11y.contrast) props.tint = Math.max(props.tint ?? 0, 0.8);
+  const tune = L.kinds?.[kind];
+  if (tune) {
+    if (tune.tint !== undefined) props.tint = tune.tint;
+    if (tune.blur !== undefined) props.blur = tune.blur;
+    props.optics = { ...props.optics, ...tune.optics };
+  }
   if (m.reduce) props.swell = false;
 
   return {

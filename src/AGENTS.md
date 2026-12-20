@@ -22,7 +22,7 @@ import { MaterialProvider, MotionScope } from "./ds/components";
 </MaterialProvider>
 ```
 
-Pose aussi `data-theme`, `data-material`, `data-chrome` et `data-technique` sur `<html>`
+Pose aussi `data-theme`, `data-material` et `data-technique` sur `<html>`
 (voir « Modes » plus bas). En matière Verre, le fond aurore est posé
 automatiquement sur `<body>` par `components.css` : n'ajoute jamais de fond
 en `position: fixed` ni en pseudo-élément, le moteur de verre ne les voit pas
@@ -81,21 +81,23 @@ pas de capitales en dur dans le texte.
 - **Verre** : moteur WebGL (réfraction). Réservé à ce qui flotte ou se touche.
   Toujours quelque chose de riche derrière. Deux couches de verre au maximum.
   Le texte long reste sur un verre dense (cartes, panneaux).
-  Trois intensités (`GlassLevelProvider`) : **subtil** (bord fin, outils du
-  quotidien), **affirme** (biseau épais, liseré lumineux, ombre douce ; par
-  défaut), **expressif** (lentille épaisse, bords irisés, halo ; moments héros
+  Quatre intensités (`GlassLevelProvider`) : **subtil** (bord fin, verre
+  clair), **equilibre** (contour et ombre de subtil, fond givré d'affirmé,
+  interrupteur d'expressif ; par défaut), **affirme** (biseau épais, liseré
+  lumineux, ombre douce), **expressif** (lentille épaisse, bords irisés, halo ; moments héros
   seulement). Cartes, bandeau et panneaux sont plafonnés à « affirme ».
   Garde-fous automatiques : voile et givre minimaux sous le texte, verre sombre
   plus dense, retour à « subtil » si `prefers-contrast: more`, pas de verre
   WebGL si `prefers-reduced-transparency`. Contraste mesuré ≥ 4,5:1 aux trois
-  niveaux, clair et sombre.
+  niveaux, clair et sombre, sur fond riche et sur aplat.
   Pour une nouvelle surface : `useGlass("control" | "lens" | "thumb" | "halo" | "card" | "band" | "float")`,
   hôte avec `{...g.host}` et `{g.layer}` en premier enfant.
 - **Chrome** : réservé à ce qu'on touche (bouton principal, pouces, halo,
   poignée, barre d'icônes) et à l'objet héros. Feuilles et cartes restent en
-  Standard. Deux finitions (`data-chrome`) : **poli** (miroir) et **satin**
-  (métal brossé, double biseau, icônes gravées ; par défaut). Une bascule
-  d'icônes seules devient une barre d'icônes en métal, l'icône choisie enfoncée.
+  Standard. Finition unique : **satiné** (métal brossé, double biseau, texte
+  et icônes gravés) ; le bouton secondaire est en métal clair. Une bascule
+  d'icônes seules devient une barre d'icônes en métal, l'icône choisie
+  enfoncée ; l'interrupteur est un creux où roule une bille.
 
 - **Technique** : mélange de neumorphisme et de brutalisme, pour toute
   l'interface. Fond minéral, mono en capitales, un seul orange de signal
@@ -107,22 +109,20 @@ pas de capitales en dur dans le texte.
 
 ## Modes
 
-Six réglages indépendants. Quatre sont des décisions de design, prises une
+Cinq réglages indépendants. Trois sont des décisions de design, prises une
 fois pour le site ; deux appartiennent à la personne qui visite.
 
 | Réglage | Où | Qui décide |
 | --- | --- | --- |
 | Matière | `data-material` sur `<html>` + `<MaterialProvider>` | Le design (une matière par défaut pour le site) |
 | Intensité du verre | `<GlassLevelProvider>` (imbricable) | Le design |
-| Finition du chrome | `data-chrome` (imbricable : ce sont des variables) | Le design |
 | Variante technique | `data-technique` sur `<html>` (non imbricable) | Le design |
 | Thème | `data-theme` sur `<html>`, d'après `prefers-color-scheme` | La personne (ou son système) |
 | Animations, contraste, transparence | Préférences du système, lues automatiquement | La personne |
 
 Pour un moment particulier (le hero en chrome sur une page standard, un
 bloc en verre expressif), enveloppe la section : `<MaterialProvider>` +
-`data-material` sur l'élément de section, `<GlassLevelProvider>`, ou
-`data-chrome`. Limite actuelle : une section en Standard à l'intérieur d'une
+`data-material` sur l'élément de section, ou `<GlassLevelProvider>`. Limite actuelle : une section en Standard à l'intérieur d'une
 page en Verre ou en Chrome n'est pas encore prise en charge par le CSS.
 N'expose pas ces réglages de design aux visiteurs : seul le thème leur revient.
 

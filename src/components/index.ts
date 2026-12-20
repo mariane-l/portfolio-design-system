@@ -4,7 +4,7 @@ import "./technique.css";
 
 export { MotionScope, useMotion } from "../system/MotionScope";
 export { MOTION, type Motion } from "../tokens/motion";
-export { MaterialProvider, useMaterial, useGlass, GLASS, GlassLevelProvider, useGlassLevel, type GlassLevel, type ChromeFinish, type TechniqueVariant } from "../system/Glass";
+export { MaterialProvider, useMaterial, useGlass, GLASS, GlassLevelProvider, useGlassLevel, type GlassLevel, type TechniqueVariant } from "../system/Glass";
 export { Button, IconButton } from "./Button";
 export { Segmented, type SegmentedItem } from "./Segmented";
 export { Switch } from "./Switch";

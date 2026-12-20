@@ -33,6 +33,11 @@
   --nm-up-sm: -3px -3px 7px var(--nm-light), 3px 3px 8px var(--nm-dark);
   --nm-down: inset 4px 4px 9px var(--nm-dark), inset -4px -4px 9px var(--nm-light);
   --nm-down-sm: inset 2px 2px 5px var(--nm-dark), inset -2px -2px 5px var(--nm-light);
+  /* relief marqué : bascule et interrupteur */
+  --nm-well: inset 4px 4px 8px var(--nm-dark-strong), inset -4px -4px 8px var(--nm-light), inset 0 0 0 1px var(--edge);
+  --nm-knob: -3px -3px 6px var(--nm-light), 4px 4px 8px var(--nm-dark-strong), inset 1px 1px 1px var(--nm-light);
+  --nm-dark-strong: rgba(60, 62, 55, .32);
+  --nm-convex: linear-gradient(145deg, #EEEFEB, #D3D4CF);
   --surf-sheet: var(--sheet);
   --surf-band: var(--sheet);
   --surf-pop: var(--sheet);
@@ -59,6 +64,8 @@
   --onpri: #1F201E;
   --nm-light: rgba(255, 255, 255, .06);
   --nm-dark: rgba(0, 0, 0, .55);
+  --nm-dark-strong: rgba(0, 0, 0, .7);
+  --nm-convex: linear-gradient(145deg, #2A2B29, #191A18);
   color-scheme: dark;
 }
 [data-material="technique"], [data-material="technique"] body { background: var(--bg); }
@@ -88,34 +95,35 @@
   --track-shadow: var(--nm-down-sm);
 }
 [data-technique="relief"][data-material="technique"] .sheet { box-shadow: 0 0 0 1px var(--edge); }
-[data-technique="relief"] .btn-primary,
-[data-technique="relief"] .btn-secondary { background: var(--bg); color: var(--ink); box-shadow: var(--nm-up-sm); font-weight: 600; }
-[data-technique="relief"] .btn-primary:hover, [data-technique="relief"] .btn-secondary:hover { box-shadow: var(--nm-up); }
-[data-technique="relief"] .btn:active:not(:disabled) { box-shadow: var(--nm-down-sm); }
-[data-technique="relief"] .btn::before { display: none; }
-[data-technique="relief"] .iconbtn:hover { background: var(--bg); box-shadow: var(--nm-up-sm); }
-[data-technique="relief"] .iconbtn[aria-expanded="true"] { background: var(--bg); box-shadow: var(--nm-down-sm); }
-[data-technique="relief"] .seg { box-shadow: var(--nm-down); }
-[data-technique="relief"] .sw { background: var(--bg); box-shadow: var(--nm-down-sm), inset 0 0 0 1px var(--edge); }
-[data-technique="relief"] .sw-thumb { background: var(--bg); box-shadow: var(--nm-up-sm); }
-[data-technique="relief"] .sw[data-state="checked"] { box-shadow: inset 2px 2px 5px rgba(120, 30, 10, .35), inset -1px -1px 3px rgba(255, 200, 180, .5); }
-[data-technique="relief"] .card { background: var(--bg); }
-[data-technique="relief"] .card-int:active { box-shadow: var(--nm-down); }
-[data-technique="relief"] :is(.card-accent, .card-opp, .card-risk) { background: var(--bg); }
-[data-technique="relief"] .card-opp { box-shadow: var(--nm-up), inset 3px 0 0 var(--opp); }
-[data-technique="relief"] .card-risk { box-shadow: var(--nm-up), inset 3px 0 0 var(--risk); }
-[data-technique="relief"] .card-accent { box-shadow: var(--nm-up), inset 3px 0 0 var(--signal); }
-[data-technique="relief"] .tag { background: var(--bg); box-shadow: var(--nm-down-sm); }
-[data-technique="relief"] .step-dot { background: var(--bg); box-shadow: var(--nm-up-sm); }
-[data-technique="relief"] .step[data-state="past"] .step-dot { box-shadow: var(--nm-down-sm); background: var(--bg); }
-[data-technique="relief"] .step-halo { background: var(--signal); box-shadow: inset 2px 2px 4px rgba(120, 30, 10, .35), 0 0 0 4px var(--acc-tint); }
-[data-technique="relief"] .step[data-state="current"] .step-n { color: var(--on-signal); }
-[data-technique="relief"] .step-line { height: 4px; background: var(--bg); box-shadow: var(--nm-down-sm); }
-[data-technique="relief"] .step-line-fill { background: var(--signal); }
-[data-technique="relief"] .chap-tab[data-on="true"] .chap-num { background: var(--signal); color: var(--on-signal); }
-[data-technique="relief"] .compare-handle { background: var(--bg); box-shadow: var(--nm-up); }
-[data-technique="relief"] .figure { box-shadow: var(--nm-down); background: var(--bg); }
-[data-technique="relief"] .pcard-cover { box-shadow: var(--nm-down-sm); }
+[data-material="technique"][data-technique="relief"] .btn-primary,
+[data-material="technique"][data-technique="relief"] .btn-secondary { background: var(--bg); color: var(--ink); box-shadow: var(--nm-up-sm); font-weight: 600; }
+[data-material="technique"][data-technique="relief"] .btn-primary:hover, [data-material="technique"][data-technique="relief"] .btn-secondary:hover { box-shadow: var(--nm-up); }
+[data-material="technique"][data-technique="relief"] .btn:active:not(:disabled) { box-shadow: var(--nm-down-sm); }
+[data-material="technique"][data-technique="relief"] .btn::before { display: none; }
+[data-material="technique"][data-technique="relief"] .iconbtn:hover { background: var(--bg); box-shadow: var(--nm-up-sm); }
+[data-material="technique"][data-technique="relief"] .iconbtn[aria-expanded="true"] { background: var(--bg); box-shadow: var(--nm-down-sm); }
+[data-material="technique"][data-technique="relief"] .seg { box-shadow: var(--nm-well); }
+[data-material="technique"][data-technique="relief"] .seg-skin { background: var(--nm-convex); box-shadow: var(--nm-knob); }
+[data-material="technique"][data-technique="relief"] .sw { background: var(--bg); box-shadow: var(--nm-well); }
+[data-material="technique"][data-technique="relief"] .sw-thumb { background: var(--nm-convex); box-shadow: var(--nm-knob); }
+[data-material="technique"][data-technique="relief"] .sw[data-state="checked"] { background: var(--signal); box-shadow: inset 2px 2px 5px rgba(120, 30, 10, .35), inset -1px -1px 3px rgba(255, 200, 180, .5); }
+[data-material="technique"][data-technique="relief"] .card { background: var(--bg); }
+[data-material="technique"][data-technique="relief"] .card-int:active { box-shadow: var(--nm-down); }
+[data-material="technique"][data-technique="relief"] :is(.card-accent, .card-opp, .card-risk) { background: var(--bg); }
+[data-material="technique"][data-technique="relief"] .card-opp { box-shadow: var(--nm-up), inset 3px 0 0 var(--opp); }
+[data-material="technique"][data-technique="relief"] .card-risk { box-shadow: var(--nm-up), inset 3px 0 0 var(--risk); }
+[data-material="technique"][data-technique="relief"] .card-accent { box-shadow: var(--nm-up), inset 3px 0 0 var(--signal); }
+[data-material="technique"][data-technique="relief"] .tag { background: var(--bg); box-shadow: var(--nm-down-sm); }
+[data-material="technique"][data-technique="relief"] .step-dot { background: var(--bg); box-shadow: var(--nm-up-sm); }
+[data-material="technique"][data-technique="relief"] .step[data-state="past"] .step-dot { box-shadow: var(--nm-down-sm); background: var(--bg); }
+[data-material="technique"][data-technique="relief"] .step-halo { background: var(--signal); box-shadow: inset 2px 2px 4px rgba(120, 30, 10, .35), 0 0 0 4px var(--acc-tint); }
+[data-material="technique"][data-technique="relief"] .step[data-state="current"] .step-n { color: var(--on-signal); }
+[data-material="technique"][data-technique="relief"] .step-line { height: 4px; background: var(--bg); box-shadow: var(--nm-down-sm); }
+[data-material="technique"][data-technique="relief"] .step-line-fill { background: var(--signal); }
+[data-material="technique"][data-technique="relief"] .chap-tab[data-on="true"] .chap-num { background: var(--signal); color: var(--on-signal); }
+[data-material="technique"][data-technique="relief"] .compare-handle { background: var(--bg); box-shadow: var(--nm-up); }
+[data-material="technique"][data-technique="relief"] .figure { box-shadow: var(--nm-down); background: var(--bg); }
+[data-material="technique"][data-technique="relief"] .pcard-cover { box-shadow: var(--nm-down-sm); }
 
 /* ============================================================
    Variante Trait (dominante brutaliste)
@@ -132,7 +140,7 @@
   --rim: var(--ink);
 }
 /* repères de coupe aux quatre coins (cartes, figures) */
-[data-technique="trait"] :is(.card, .figure) {
+[data-material="technique"][data-technique="trait"] :is(.card, .figure) {
   --cm: linear-gradient(var(--ink), var(--ink));
   background:
     var(--cm) top 7px left 7px / 9px 1px no-repeat, var(--cm) top 7px left 7px / 1px 9px no-repeat,
@@ -141,33 +149,37 @@
     var(--cm) bottom 7px right 7px / 9px 1px no-repeat, var(--cm) bottom 7px right 7px / 1px 9px no-repeat,
     var(--bg);
 }
-[data-technique="trait"] .card-int:hover { box-shadow: 0 0 0 1px var(--ink), 4px 4px 0 var(--ink); }
-[data-technique="trait"] .card-int:active { box-shadow: 0 0 0 1px var(--ink); }
-[data-technique="trait"] .card-accent { box-shadow: 0 0 0 1px var(--ink), inset 0 4px 0 var(--signal); }
-[data-technique="trait"] .card-opp { box-shadow: 0 0 0 1px var(--ink), inset 0 4px 0 var(--opp); }
-[data-technique="trait"] .card-risk { box-shadow: 0 0 0 1px var(--ink), inset 0 4px 0 var(--risk); }
-[data-technique="trait"] .btn::before { display: none; }
-[data-technique="trait"] .btn-primary { background: var(--ink); color: var(--bg); box-shadow: none; }
-[data-technique="trait"] .btn-primary:hover { background: var(--signal); color: var(--on-signal); }
-[data-technique="trait"] .btn-primary:hover .btn-icon { color: var(--on-signal); }
-[data-technique="trait"] .btn-secondary { background: transparent; box-shadow: inset 0 0 0 1px var(--ink); }
-[data-technique="trait"] .btn-secondary:hover { background: var(--ink); color: var(--bg); }
-[data-technique="trait"] .iconbtn:hover { background: transparent; box-shadow: inset 0 0 0 1px var(--ink); }
-[data-technique="trait"] .iconbtn[aria-expanded="true"] { background: var(--ink); color: var(--bg); box-shadow: none; }
-[data-technique="trait"] .seg-item[data-on="true"] { color: var(--bg); }
-[data-technique="trait"] .sw { background: transparent; box-shadow: inset 0 0 0 1px var(--ink); }
-[data-technique="trait"] .sw-thumb { background: var(--ink); box-shadow: none; }
-[data-technique="trait"] .sw[data-state="checked"] { box-shadow: inset 0 0 0 1px var(--ink); }
-[data-technique="trait"] .tag { background: transparent; box-shadow: inset 0 0 0 1px var(--ink); color: var(--ink); }
-[data-technique="trait"] .tag-accent { background: var(--signal); box-shadow: none; color: var(--on-signal); }
-[data-technique="trait"] .step-dot { box-shadow: inset 0 0 0 1px var(--ink); color: var(--ink); }
-[data-technique="trait"] .step[data-state="past"] .step-dot { background: transparent; box-shadow: inset 0 0 0 1px var(--ink); }
-[data-technique="trait"] .step-halo { background: var(--ink); box-shadow: 0 0 0 4px var(--bg), 0 0 0 5px var(--ink); }
-[data-technique="trait"] .step-line { height: 1px; background: repeating-linear-gradient(90deg, var(--ink) 0 2px, transparent 2px 5px); }
-[data-technique="trait"] .step-line-fill { background: var(--ink); }
-[data-technique="trait"] .chap-tab[data-on="true"] .chap-num { background: var(--ink); color: var(--bg); }
-[data-technique="trait"] .compare-handle { background: var(--ink); color: var(--bg); box-shadow: none; }
-[data-technique="trait"] .compare-line { background: var(--ink); }
-[data-technique="trait"] .panel-sec + .panel-sec, [data-technique="trait"] .drawer-head { border-color: var(--ink); }
-[data-technique="trait"] .pcard-cover { box-shadow: inset 0 0 0 1px var(--ink); }
-[data-technique="trait"] .insight::before { width: 4px; background: var(--signal); }
+[data-material="technique"][data-technique="trait"] .card-int:hover { box-shadow: 0 0 0 1px var(--ink), 4px 4px 0 var(--ink); }
+[data-material="technique"][data-technique="trait"] .card-int:active { box-shadow: 0 0 0 1px var(--ink); }
+[data-material="technique"][data-technique="trait"] .card-accent { box-shadow: 0 0 0 1px var(--ink), inset 0 4px 0 var(--signal); }
+[data-material="technique"][data-technique="trait"] .card-opp { box-shadow: 0 0 0 1px var(--ink), inset 0 4px 0 var(--opp); }
+[data-material="technique"][data-technique="trait"] .card-risk { box-shadow: 0 0 0 1px var(--ink), inset 0 4px 0 var(--risk); }
+[data-material="technique"][data-technique="trait"] .btn::before { display: none; }
+[data-material="technique"][data-technique="trait"] .btn-primary { background: var(--ink); color: var(--bg); box-shadow: none; }
+[data-material="technique"][data-technique="trait"] .btn-primary:hover { background: var(--signal); color: var(--on-signal); }
+[data-material="technique"][data-technique="trait"] .btn-primary:hover .btn-icon { color: var(--on-signal); }
+[data-material="technique"][data-technique="trait"] .btn-secondary { background: transparent; box-shadow: inset 0 0 0 1px var(--ink); }
+[data-material="technique"][data-technique="trait"] .btn-secondary:hover { background: var(--ink); color: var(--bg); }
+[data-material="technique"][data-technique="trait"] .iconbtn:hover { background: transparent; box-shadow: inset 0 0 0 1px var(--ink); }
+[data-material="technique"][data-technique="trait"] .iconbtn[aria-expanded="true"] { background: var(--ink); color: var(--bg); box-shadow: none; }
+[data-material="technique"][data-technique="trait"] .seg-item[data-on="true"] { color: var(--bg); }
+[data-material="technique"][data-technique="trait"] .sw { background: transparent; box-shadow: inset 0 0 0 1px var(--ink); }
+[data-material="technique"][data-technique="trait"] .sw-thumb { background: var(--ink); box-shadow: none; }
+[data-material="technique"][data-technique="trait"] .sw[data-state="checked"] { background: var(--signal); box-shadow: inset 0 0 0 1px var(--ink); }
+[data-material="technique"][data-technique="trait"] .tag { background: transparent; box-shadow: inset 0 0 0 1px var(--ink); color: var(--ink); }
+[data-material="technique"][data-technique="trait"] .tag-accent { background: var(--signal); box-shadow: none; color: var(--on-signal); }
+[data-material="technique"][data-technique="trait"] .step-dot { box-shadow: inset 0 0 0 1px var(--ink); color: var(--ink); }
+[data-material="technique"][data-technique="trait"] .step[data-state="past"] .step-dot { background: transparent; box-shadow: inset 0 0 0 1px var(--ink); }
+[data-material="technique"][data-technique="trait"] .step-halo { background: var(--ink); box-shadow: 0 0 0 4px var(--bg), 0 0 0 5px var(--ink); }
+[data-material="technique"][data-technique="trait"] .step-line { height: 1px; background: repeating-linear-gradient(90deg, var(--ink) 0 2px, transparent 2px 5px); }
+[data-material="technique"][data-technique="trait"] .step-line-fill { background: var(--ink); }
+[data-material="technique"][data-technique="trait"] .chap-tab[data-on="true"] .chap-num { background: var(--ink); color: var(--bg); }
+[data-material="technique"][data-technique="trait"] .compare-handle { background: var(--ink); color: var(--bg); box-shadow: none; }
+[data-material="technique"][data-technique="trait"] .compare-line { background: var(--ink); }
+[data-material="technique"][data-technique="trait"] .panel-sec + .panel-sec, [data-material="technique"][data-technique="trait"] .drawer-head { border-color: var(--ink); }
+[data-material="technique"][data-technique="trait"] .pcard-cover { box-shadow: inset 0 0 0 1px var(--ink); }
+[data-material="technique"][data-technique="trait"] .insight::before { width: 4px; background: var(--signal); }
+
+/* état activé : toujours après les règles de base de l'interrupteur */
+[data-material="technique"][data-technique="relief"] .sw[data-state="checked"] { background: var(--signal); box-shadow: inset 3px 3px 6px rgba(120, 30, 10, .45), inset -2px -2px 5px rgba(255, 190, 170, .5), inset 0 0 0 1px rgba(120, 30, 10, .25); }
+[data-material="technique"][data-technique="trait"] .sw[data-state="checked"] { background: var(--signal); }

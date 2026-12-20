@@ -255,6 +255,15 @@
 [data-material="chrome"] .btn-primary:hover::before { background-position: -20% 0; }
 [data-material="chrome"] .btn-primary:active:not(:disabled) { box-shadow: var(--chrome-pressed); }
 [data-material="chrome"] .seg-item[data-on="true"] { color: var(--chrome-ink); text-shadow: var(--chrome-emboss); }
+/* bouton secondaire : métal clair, sans bandes */
+[data-material="chrome"] .btn-secondary {
+  background: var(--chrome-grain), var(--chrome-soft); box-shadow: var(--chrome-bevel-soft); color: var(--chrome-ink); text-shadow: var(--chrome-emboss);
+}
+[data-material="chrome"] .btn-secondary:active:not(:disabled) { box-shadow: var(--chrome-pressed); }
+[data-material="chrome"] .btn-secondary::after { display: none; }
+/* interrupteur : un creux dans le métal, la bille s'y déplace */
+[data-material="chrome"] .sw { box-shadow: inset 0 1px 3px rgba(0,0,0,.35), inset 0 0 0 1px rgba(0,0,0,.18), 0 1px 0 rgba(255,255,255,.7); }
+[data-theme="dark"][data-material="chrome"] .sw { box-shadow: inset 0 1px 3px rgba(0,0,0,.7), inset 0 0 0 1px rgba(0,0,0,.5), 0 1px 0 rgba(255,255,255,.08); }
 [data-material="chrome"] .sw-thumb { background: var(--chrome-ball); box-shadow: inset 0 0 0 1px rgba(0,0,0,.25), 0 1px 2px rgba(0,0,0,.35); }
 [data-material="chrome"] .step-halo { box-shadow: var(--chrome-bevel), 0 0 0 4px color-mix(in srgb, var(--ink) 10%, transparent); }
 [data-material="chrome"] .step[data-state="current"] .step-n { color: var(--chrome-ink); text-shadow: var(--chrome-emboss); }
@@ -293,7 +302,6 @@
 [data-theme="dark"][data-material="glass"] .card-opp { --glass-tint: #253021; }
 [data-theme="dark"][data-material="glass"] .card-risk { --glass-tint: #3A231E; }
 /* Halo et pouce en verre : teintes lues par le moteur */
-[data-material="glass"] .step-halo { --glass-tint: var(--ink); }
 [data-material="glass"] .sw-thumb { --glass-tint: #FFFFFF; }
 [data-material="glass"] .sw { box-shadow: inset 0 1px 3px rgba(40,25,10,.22), inset 0 0 0 1px rgba(255,255,255,.4); }
 
@@ -335,3 +343,17 @@
   background-attachment: fixed;
 }
 [data-material="glass"] { background: var(--aur-bg); }
+
+/* Stepper en verre : une lentille givrée sous toute l'étape en cours
+   (pastille + libellé), qui voyage d'étape en étape ; la pastille devient
+   un anneau d'encre et le chiffre reste en encre (lisible sur le verre). */
+.step-glass { position: relative; isolation: isolate; }
+.step-glass .step-dot, .step-glass .step-label { position: relative; z-index: 1; }
+.step-lens {
+  position: absolute; inset: 0; z-index: 0; border-radius: var(--r-ct);
+  background: rgba(255, 255, 255, .62); box-shadow: var(--thumb-shadow);
+}
+[data-theme="dark"] .step-lens { background: rgba(40, 36, 32, .7); }
+.step-glass[data-state="current"] .step-dot { background: transparent; box-shadow: inset 0 0 0 1.5px var(--ink); }
+.step-glass[data-state="current"] .step-n { color: var(--ink); }
+.step-glass[data-state="current"] .step-label { text-decoration: none; font-weight: 600; }
