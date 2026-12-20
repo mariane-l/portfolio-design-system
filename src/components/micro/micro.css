@@ -59,6 +59,15 @@
 /* ---------- Transition entre pages ---------- */
 .ptrans { position: relative; overflow: hidden; border-radius: inherit; }
 .ptrans-veil { position: absolute; inset: 0; z-index: 3; background: var(--ink); pointer-events: none; transform-origin: 50% 100%; }
-[data-material="glass"] .ptrans-veil { background: linear-gradient(180deg, var(--aur-b), var(--aur-c)); }
-[data-material="chrome"] .ptrans-veil { background: var(--chrome-fill); }
+/* Chrome : une lame de métal poli, inclinée, qui traverse la zone.
+   Reflet d'environnement en bandes verticales (ciel, horizon, sol),
+   arêtes vives, ombre portée sur la page ; un éclat glisse sur la lame. */
+.ptrans-blade { position: absolute; top: -20%; bottom: -20%; left: -10%; width: 70%; z-index: 3; pointer-events: none; transform-origin: center;
+  rotate: 12deg; border-radius: 2px;
+  background: linear-gradient(90deg, #8A8E96 0%, #F4F5F7 7%, #C9CCD1 16%, #6E727A 27%, #2E3036 33%, #9EA2AA 40%, #F7F8FA 52%, #DADDE1 61%, #7C8088 72%, #B9BDC4 84%, #FFFFFF 93%, #9A9EA6 100%);
+  box-shadow: inset 2px 0 0 rgba(255,255,255,.9), inset -2px 0 0 rgba(0,0,0,.35), -30px 0 40px -20px rgba(0,0,0,.35), 30px 0 40px -20px rgba(0,0,0,.25); }
+[data-theme="dark"] .ptrans-blade { background: linear-gradient(90deg, #3A3D44 0%, #DCDFE5 7%, #8E929A 16%, #2A2C32 27%, #0C0D10 33%, #5D6168 40%, #E4E7EC 52%, #A0A4AC 61%, #30323A 72%, #6C7078 84%, #F2F4F7 93%, #44474E 100%); }
+.ptrans-blade-sheen { position: absolute; inset: 0; mix-blend-mode: screen;
+  background: linear-gradient(180deg, transparent 0%, rgba(255,255,255,.0) 30%, rgba(255,255,255,.85) 48%, rgba(255,255,255,.0) 66%, transparent 100%);
+  background-size: 100% 300%; }
 [data-material="technique"] .ptrans-veil { background: var(--signal, var(--acc)); }

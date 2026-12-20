@@ -1,4 +1,6 @@
-import { useEffect, useId, useRef, useState, type ReactNode } from "react";
+import { Fragment, useEffect, useId, useRef, useState, type ReactNode } from "react";
+import * as ToggleGroup from "@radix-ui/react-toggle-group";
+import { GlassLens } from "../vendor/liquid-glass/glass-lens";
 import { animate, motion, useInView } from "motion/react";
 import { useMotion } from "../system/MotionScope";
 import { useGlass } from "../system/Glass";
@@ -16,44 +18,46 @@ export function Tag({ children, tone = "neutral", icon }: { children: ReactNode;
 /**
  * Stepper : pastilles numérotées 28 px, traits de liaison 2 px.
  * L'étape en cours est très contrastée, avec un halo qui la suit.
+ * Clavier : flèches pour passer d'une étape à l'autre (Radix).
+ * En verre, la sélection est la lentille du moteur Liquid Glass : elle se
+ * détache, grossit et plie les étapes et les traits qu'elle traverse.
  */
 export function Stepper({ steps, current, onChange, label }: { steps: string[]; current: number; onChange: (i: number) => void; label: string }) {
   const m = useMotion();
   const id = useId();
   const g = useGlass("halo");
+  const lens = g.active && !m.reduce;
   return (
-    <nav aria-label={label}>
-      <ol className="stepper">
-        {steps.map((s, i) => {
-          const state = i < current ? "past" : i === current ? "current" : "upcoming";
-          return (
-            <li key={s} className="step-wrap">
-              {i > 0 && (
-                <span className="step-line" aria-hidden="true">
-                  <motion.span className="step-line-fill" initial={false} animate={{ scaleX: i <= current ? 1 : 0 }} transition={m.panel} />
-                </span>
-              )}
-              <button
-                type="button"
-                className={`step ${g.active ? "step-glass" : ""}`}
-                data-state={state}
-                aria-current={state === "current" ? "step" : undefined}
-                onClick={() => onChange(i)}
-              >
-                {g.active && state === "current" && (
-                  <motion.span {...g.host} layoutId={`${id}-lens`} className="step-lens" transition={m.spring}>{g.layer}</motion.span>
-                )}
-                <span className="step-dot">
-                  {state === "current" && !g.active && <motion.span layoutId={`${id}-halo`} className="step-halo" transition={m.spring} />}
-                  <span className="step-n">{i + 1}</span>
-                </span>
-                <span className="step-label">{s}</span>
-              </button>
-            </li>
-          );
-        })}
-      </ol>
-    </nav>
+    <ToggleGroup.Root
+      type="single"
+      value={String(current)}
+      onValueChange={(v) => { if (v) onChange(Number(v)); }}
+      aria-label={label}
+      className={`stepper ${lens ? "stepper-lens" : ""}`}
+      {...(lens ? { "data-glass-host": "" } : {})}
+    >
+      {lens && <GlassLens value={current} />}
+      {steps.map((s, i) => {
+        const state = i < current ? "past" : i === current ? "current" : "upcoming";
+        return (
+          <Fragment key={s}>
+            {i > 0 && (
+              <span className="step-line" aria-hidden="true">
+                <motion.span className="step-line-fill" initial={false} animate={{ scaleX: i <= current ? 1 : 0 }} transition={m.panel} />
+              </span>
+            )}
+            <ToggleGroup.Item value={String(i)} className="step" data-state-step={state} aria-current={state === "current" ? "step" : undefined}>
+              {lens && state === "current" && <span className="step-hl" data-glass-highlight="" aria-hidden="true" />}
+              <span className="step-dot">
+                {state === "current" && !lens && <motion.span layoutId={`${id}-halo`} className="step-halo" transition={m.spring} />}
+                <span className="step-n">{i + 1}</span>
+              </span>
+              <span className="step-label">{s}</span>
+            </ToggleGroup.Item>
+          </Fragment>
+        );
+      })}
+    </ToggleGroup.Root>
   );
 }
 

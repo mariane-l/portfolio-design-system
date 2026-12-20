@@ -54,7 +54,7 @@ Dans les fonds que le verre doit réfracter, écris les couleurs en clair
 | Statut | `Tag` (toujours un libellé, jamais la couleur seule) |
 | Progression | `Stepper` |
 | Chiffre important | `Stat` |
-| Portfolio | `Hero`, `HeroObject`, `SectionHeader`, `ProjectGrid`, `ProjectCard`, `CaseHeader`, `FigureRow`, `CompareSlider`, `MediaFrame`, `Quote`, `Insight`, `Toast` + `useToast`, `ContactBlock` |
+| Portfolio | `Hero`, `HeroObject`, `SectionHeader`, `ProjectGrid`, `ProjectCard`, `CaseHeader`, `FigureRow`, `CompareSlider`, `MediaFrame`, `Insight`, `Toast` + `useToast`, `ContactBlock` |
 | En-tête de site | `SiteHeader` (pastille flottante, se cache en descendant, menu plein écran sur mobile) |
 | Recherche, raccourcis | `CommandPalette` + `useCommandK` + `CommandTrigger` (⌘K / Ctrl K) |
 | Lecture longue | `ReadingProgress` (trait en haut d'écran) + `Toc` (sommaire collant, sections avec `id`) |
@@ -67,7 +67,8 @@ Dans les fonds que le verre doit réfracter, écris les couleurs en clair
 | Un mot d'aide | `Tooltip` ; lien qui montre sa cible : `LinkPreview` |
 | Action principale qui attire | `MagneticButton` (ou `Magnetic` autour d'un élément) |
 | Curseur de marque | `CustomCursor` (limité à une zone avec `scope`) |
-| Thème | `ThemeToggle` ; retour en haut : `BackToTop` ; changement de page : `PageTransition` |
+| Thème | `ThemeToggle` ; retour en haut : `BackToTop` |
+| Changement de page | `usePageTurn()` pour tourner la page (vague Sweep en verre) + `PageTransition` autour du contenu qui change (voile en Standard et Technique, lame de métal en Chrome) |
 
 Si un besoin n'est pas couvert, propose un composant qui respecte la
 géométrie ci-dessus, et signale-le au lieu de l'inventer en silence.
@@ -98,7 +99,7 @@ WebGL : une barre d'interface s'efface, elle ne flotte pas.
 
 `--font-ui` (Inter) pour tout ; `--font-display` (serif) seulement pour les
 énoncés : hero, titres de section du portfolio, titres d'étude de cas,
-verbatims. Pas d'italique. Chiffres tabulaires. Guillemets français.
+témoignages. Pas d'italique. Chiffres tabulaires. Guillemets français.
 En matière Technique, libellés, étiquettes, boutons et chiffres passent
 automatiquement en `--font-mono` (IBM Plex Mono), en capitales : n'écris
 pas de capitales en dur dans le texte.
@@ -106,16 +107,21 @@ pas de capitales en dur dans le texte.
 ## Matières
 
 - **Standard** : par défaut.
-- **Verre** : moteur WebGL (réfraction). Réservé à ce qui flotte ou se touche.
-  Toujours quelque chose de riche derrière. Deux couches de verre au maximum.
-  Le texte long reste sur un verre dense (cartes, panneaux).
+- **Verre** : liquid glass complet. Plus aucune surface opaque : la feuille
+  est une vitre givrée sur l'aurore, panneaux, onglets, étiquettes et pistes
+  sont du verre ; ce qui se touche ou flotte est réfracté par le moteur WebGL.
+  Deux couches de verre au maximum. Le texte long reste sur un verre dense.
+  Bascule segmentée et stepper : la sélection est la **lentille** du moteur
+  (`GlassLens`) ; en passant d'une option à l'autre elle se détache, grossit et
+  plie ce qu'elle traverse, puis se repose. Changement de page : la vague
+  **Sweep** du moteur (`usePageTurn()`), qui part du bouton pressé.
   Un réglage par thème, rien à choisir : en **clair**, verre équilibré
   (bord fin, fond givré, ombre légère) et interrupteurs en verre expressif ;
   en **sombre**, verre expressif partout (lentille épaisse, bords irisés,
   voile plus dense). Le thème est lu sur `<html>` (`useTheme()`).
   Garde-fous automatiques : voile et givre minimaux sous le texte, verre sombre
   plus dense, optique réduite et voile ≥ 0,8 si `prefers-contrast: more`, pas
-  de verre WebGL si `prefers-reduced-transparency`. Contraste mesuré ≥ 4,5:1
+  de verre WebGL si `prefers-reduced-transparency`. Contraste mesuré ≥ 5:1
   en clair et en sombre, sur fond riche et sur aplat.
   Pour une nouvelle surface : `useGlass("control" | "lens" | "thumb" | "halo" | "card" | "band" | "float")`,
   hôte avec `{...g.host}` et `{g.layer}` en premier enfant.
@@ -126,12 +132,17 @@ pas de capitales en dur dans le texte.
   aperçu de lien, retour en haut) est en verre WebGL ; les blocs de texte
   (chiffres, encart, témoignage, contact) en verre dense. Pas de verre WebGL
   sur le bandeau de page. Contraste mesuré sur les plaques : ≥ 5,7:1.
-- **Chrome** : réservé à ce qu'on touche (bouton principal, pouces, halo,
-  poignée, barre d'icônes) et à l'objet héros. Feuilles et cartes restent en
-  Standard. Finition unique : **satiné**, traité comme un reflet
+- **Chrome** : deux matières qui se répondent. Le **métal** pour ce qu'on
+  touche (bouton principal, pouces, halo, poignée, barre d'icônes, indicateurs)
+  et l'objet héros. Le **film rayon X** pour tout le reste (feuille, cartes,
+  panneaux, pistes, étiquettes) : translucide, bleuté, plus dense au centre,
+  éclairé par ses bords (liseré néon, halo intérieur), grain fin ; film bleu
+  acier sur fond pâle en clair, film cyan lumineux sur noir en sombre. Jetons
+  `--xr-*` et `--surf-*` sous `[data-material="chrome"]`. Changement de page :
+  une lame de métal poli traverse la zone (`PageTransition`). Finition unique : **satiné**, traité comme un reflet
   d'environnement (ciel clair, horizon sombre, sol) avec un éclat qui suit le
   pointeur (`--gx`). La zone du texte reste claire en clair et sombre en
-  sombre : contraste mesuré ≥ 8:1. Le bouton secondaire est en métal doux.
+  sombre : contraste mesuré ≥ 8:1 sur le métal, ≥ 5:1 sur le film. Le bouton secondaire est en métal doux.
   Une bascule d'icônes seules devient une barre d'icônes en métal, l'icône choisie
   enfoncée ; l'interrupteur est un creux où roule une bille. Ce qui indique
   est aussi en métal : pastille de lien actif, repère du sommaire, barre de

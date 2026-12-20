@@ -17,7 +17,7 @@ export { HeroObject } from "./portfolio/HeroObject";
 export type { Material } from "../system/Glass";
 export {
   Hero, SectionHeader, ProjectCard, ProjectGrid, type Project, CaseHeader, FigureRow,
-  CompareSlider, MediaFrame, Quote, Insight, Toast, useToast, ContactBlock,
+  CompareSlider, MediaFrame, Insight, Toast, useToast, ContactBlock,
 } from "./portfolio/Portfolio";
 import "./nav/navigation.css";
 export {
@@ -27,4 +27,4 @@ export {
 import "./showcase/showcase.css";
 export { Gallery, Lightbox, type GalleryItem, ImpactStat, DeviceMockup, Testimonial } from "./showcase/Showcase";
 import "./micro/micro.css";
-export { Tooltip, LinkPreview, Magnetic, MagneticButton, CustomCursor, ThemeToggle, BackToTop, PageTransition } from "./micro/Micro";
+export { Tooltip, LinkPreview, Magnetic, MagneticButton, CustomCursor, ThemeToggle, BackToTop, PageTransition, usePageTurn } from "./micro/Micro";

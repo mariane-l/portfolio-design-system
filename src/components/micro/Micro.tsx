@@ -1,9 +1,10 @@
-import { useEffect, useRef, useState, type ReactNode, type RefObject, type ReactElement } from "react";
+import { useCallback, useEffect, useRef, useState, type ReactNode, type RefObject, type ReactElement } from "react";
 import * as Tip from "@radix-ui/react-tooltip";
 import * as Hover from "@radix-ui/react-hover-card";
 import { AnimatePresence, motion, useMotionValue, useSpring, useScroll, useMotionValueEvent } from "motion/react";
 import { useMotion } from "../../system/MotionScope";
-import { useGlass } from "../../system/Glass";
+import { useGlass, useMaterial, useTheme } from "../../system/Glass";
+import { sweepFrom, sweepPage } from "../../vendor/liquid-glass/glass-sweep";
 import { Button, IconButton, type ButtonProps } from "../Button";
 
 /* ============================================================
@@ -203,16 +204,69 @@ export function BackToTop({ threshold = 600 }: { threshold?: number }) {
 }
 
 /* ------------------------------------------------------------
-   Transition entre pages : la page qui part glisse et s'estompe,
-   un voile balaie, la nouvelle arrive. `id` : la page courante.
+   Transition entre pages. Une par matière :
+   - Standard et Technique : la page s'estompe, un voile balaie.
+   - Verre : la vague « Sweep » du moteur Liquid Glass. Une bande de
+     couleur traverse l'écran, plie et floute la page qui part, et
+     dévoile la nouvelle derrière elle. Elle part du bouton pressé.
+   - Chrome : une lame de métal poli traverse la zone ; son reflet
+     d'environnement glisse sur elle, la nouvelle page apparaît dans
+     son sillage.
+   `usePageTurn()` donne la fonction qui tourne la page (à appeler au
+   clic) ; `PageTransition` habille le contenu qui change.
    ------------------------------------------------------------ */
+const SWEEP_SABLE = {
+  light: ["#9C4A2A", "#E58A62", "#F2BE8C", "#FFF2E2"],
+  dark: ["#1E3460", "#4F74C4", "#9FB8F0", "#E8EEFF"],
+};
+
+export function usePageTurn() {
+  const material = useMaterial();
+  const theme = useTheme();
+  const m = useMotion();
+  return useCallback((change: () => void, from?: Element | null) => {
+    if (material === "glass" && !m.reduce) {
+      const ok = sweepPage({
+        ...(from ? sweepFrom(from, "center") : { at: { x: window.innerWidth / 2, y: 0 }, from: "top" as const }),
+        under: null,
+        colors: SWEEP_SABLE[theme],
+        tune: { gather: 420 },
+        work: Promise.resolve(),
+        change,
+      });
+      if (ok) return;
+    }
+    change();
+  }, [material, theme, m.reduce]);
+}
+
 export function PageTransition({ id, children, variant = "voile" }: { id: string; children: ReactNode; variant?: "voile" | "fondu" }) {
   const m = useMotion();
-  if (m.reduce || variant === "fondu") {
+  const material = useMaterial();
+  if (m.reduce || variant === "fondu" || material === "glass") {
+    // En verre, la vague du moteur fait la transition (usePageTurn) : le contenu change net derrière elle.
     return (
       <AnimatePresence mode="wait" initial={false}>
-        <motion.div key={id} initial={{ opacity: 0 }} animate={{ opacity: 1 }} exit={{ opacity: 0 }} transition={{ duration: 0.18 }}>{children}</motion.div>
+        <motion.div key={id} initial={{ opacity: material === "glass" && !m.reduce ? 1 : 0 }} animate={{ opacity: 1 }} exit={{ opacity: material === "glass" && !m.reduce ? 1 : 0 }} transition={{ duration: material === "glass" ? 0 : 0.18 }}>{children}</motion.div>
       </AnimatePresence>
+    );
+  }
+  if (material === "chrome") {
+    return (
+      <div className="ptrans">
+        <AnimatePresence mode="wait" initial={false}>
+          <motion.div key={id} initial={{ opacity: 0, x: 24, filter: "blur(3px)" }} animate={{ opacity: 1, x: 0, filter: "blur(0px)" }}
+            exit={{ opacity: 0, x: -18, transition: { duration: 0.22 } }} transition={{ ...m.panel, delay: 0.32 }}>
+            {children}
+          </motion.div>
+        </AnimatePresence>
+        <AnimatePresence initial={false}>
+          <motion.span key={id} className="ptrans-blade" aria-hidden="true"
+            initial={{ x: "-110%" }} animate={{ x: "110%" }} transition={{ duration: 0.95, ease: [0.65, 0, 0.25, 1] }}>
+            <motion.span className="ptrans-blade-sheen" initial={{ backgroundPositionY: "0%" }} animate={{ backgroundPositionY: "100%" }} transition={{ duration: 0.95, ease: "linear" }} />
+          </motion.span>
+        </AnimatePresence>
+      </div>
     );
   }
   return (
