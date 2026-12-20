@@ -13,12 +13,15 @@
     "mariane-l/portfolio-design-system/card",
     "mariane-l/portfolio-design-system/overlays",
     "mariane-l/portfolio-design-system/small",
-    "mariane-l/portfolio-design-system/portfolio"
+    "mariane-l/portfolio-design-system/portfolio",
+    "mariane-l/portfolio-design-system/navigation",
+    "mariane-l/portfolio-design-system/showcase",
+    "mariane-l/portfolio-design-system/micro"
   ],
   "files": [
     {
       "path": "src/components/index.ts",
-      "content": "import \"../tokens/tokens.css\";\nimport \"./components.css\";\nimport \"./technique.css\";\n\nexport { MotionScope, useMotion } from \"../system/MotionScope\";\nexport { MOTION, type Motion } from \"../tokens/motion\";\nexport { MaterialProvider, useMaterial, useGlass, GLASS, useTheme, type TechniqueVariant } from \"../system/Glass\";\nexport { Button, IconButton } from \"./Button\";\nexport { Segmented, type SegmentedItem } from \"./Segmented\";\nexport { Switch } from \"./Switch\";\nexport { FolderTabs, SheetHead, type FolderTab } from \"./FolderTabs\";\nexport { Card } from \"./Card\";\nexport { Panel, PanelSection, Drawer } from \"./Overlays\";\nexport { Tag, Stepper, Stat } from \"./Small\";\nimport \"./portfolio/portfolio.css\";\nexport { HeroObject } from \"./portfolio/HeroObject\";\nexport type { Material } from \"../system/Glass\";\nexport {\n  Hero, SectionHeader, ProjectCard, ProjectGrid, type Project, CaseHeader, FigureRow,\n  CompareSlider, MediaFrame, Quote, Insight, Toast, useToast, ContactBlock,\n} from \"./portfolio/Portfolio\";\n",
+      "content": "import \"../tokens/tokens.css\";\nimport \"./components.css\";\nimport \"./technique.css\";\n\nexport { MotionScope, useMotion } from \"../system/MotionScope\";\nexport { MOTION, type Motion } from \"../tokens/motion\";\nexport { MaterialProvider, useMaterial, useGlass, GLASS, useTheme, type TechniqueVariant } from \"../system/Glass\";\nexport { Button, IconButton } from \"./Button\";\nexport { Segmented, type SegmentedItem } from \"./Segmented\";\nexport { Switch } from \"./Switch\";\nexport { FolderTabs, SheetHead, type FolderTab } from \"./FolderTabs\";\nexport { Card } from \"./Card\";\nexport { Panel, PanelSection, Drawer } from \"./Overlays\";\nexport { Tag, Stepper, Stat } from \"./Small\";\nimport \"./portfolio/portfolio.css\";\nexport { HeroObject } from \"./portfolio/HeroObject\";\nexport type { Material } from \"../system/Glass\";\nexport {\n  Hero, SectionHeader, ProjectCard, ProjectGrid, type Project, CaseHeader, FigureRow,\n  CompareSlider, MediaFrame, Quote, Insight, Toast, useToast, ContactBlock,\n} from \"./portfolio/Portfolio\";\nimport \"./nav/navigation.css\";\nexport {\n  SiteHeader, type NavLink, CommandPalette, CommandTrigger, useCommandK, type Command,\n  ReadingProgress, Toc, Accordion, Breadcrumb, NextProject,\n} from \"./nav/Navigation\";\nimport \"./showcase/showcase.css\";\nexport { Gallery, Lightbox, type GalleryItem, ImpactStat, DeviceMockup, Testimonial } from \"./showcase/Showcase\";\nimport \"./micro/micro.css\";\nexport { Tooltip, LinkPreview, Magnetic, MagneticButton, CustomCursor, ThemeToggle, BackToTop, PageTransition } from \"./micro/Micro\";\n",
       "type": "registry:lib",
       "target": "~/src/ds/components/index.ts"
     }

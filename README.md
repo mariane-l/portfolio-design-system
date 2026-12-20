@@ -73,6 +73,11 @@ src/
   components/portfolio/ HeroObject, Hero, SectionHeader, ProjectCard, ProjectGrid,
                         CaseHeader, FigureRow, CompareSlider, MediaFrame, Quote,
                         Insight, Toast + useToast, ContactBlock
+  components/nav/       SiteHeader, CommandPalette + useCommandK, ReadingProgress, Toc,
+                        Accordion, Breadcrumb, NextProject
+  components/showcase/  Gallery + Lightbox, ImpactStat, DeviceMockup, Testimonial
+  components/micro/     Tooltip, LinkPreview, Magnetic, MagneticButton, CustomCursor,
+                        ThemeToggle, BackToTop, PageTransition
   AGENTS.md             règles d'usage pour les agents
   App.tsx, samples.tsx  terrain de jeu et contenus d'exemple (hors registry)
 ```

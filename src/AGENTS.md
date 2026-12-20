@@ -55,6 +55,19 @@ Dans les fonds que le verre doit réfracter, écris les couleurs en clair
 | Progression | `Stepper` |
 | Chiffre important | `Stat` |
 | Portfolio | `Hero`, `HeroObject`, `SectionHeader`, `ProjectGrid`, `ProjectCard`, `CaseHeader`, `FigureRow`, `CompareSlider`, `MediaFrame`, `Quote`, `Insight`, `Toast` + `useToast`, `ContactBlock` |
+| En-tête de site | `SiteHeader` (pastille flottante, se cache en descendant, menu plein écran sur mobile) |
+| Recherche, raccourcis | `CommandPalette` + `useCommandK` + `CommandTrigger` (⌘K / Ctrl K) |
+| Lecture longue | `ReadingProgress` (trait en haut d'écran) + `Toc` (sommaire collant, sections avec `id`) |
+| Questions, détails repliés | `Accordion` |
+| Où je suis | `Breadcrumb` ; fin d'étude de cas : `NextProject` |
+| Images d'un projet | `Gallery` (+ `Lightbox`, flèches et Échap) |
+| Résultat chiffré | `ImpactStat` (préfixe, unité, avant → après, source obligatoire) |
+| Capture dans un appareil | `DeviceMockup` (`phone` ou `browser`) |
+| Témoignage | `Testimonial` (`sample` tant qu'il n'est pas réel) |
+| Un mot d'aide | `Tooltip` ; lien qui montre sa cible : `LinkPreview` |
+| Action principale qui attire | `MagneticButton` (ou `Magnetic` autour d'un élément) |
+| Curseur de marque | `CustomCursor` (limité à une zone avec `scope`) |
+| Thème | `ThemeToggle` ; retour en haut : `BackToTop` ; changement de page : `PageTransition` |
 
 Si un besoin n'est pas couvert, propose un composant qui respecte la
 géométrie ci-dessus, et signale-le au lieu de l'inventer en silence.
@@ -106,9 +119,13 @@ pas de capitales en dur dans le texte.
   en clair et en sombre, sur fond riche et sur aplat.
   Pour une nouvelle surface : `useGlass("control" | "lens" | "thumb" | "halo" | "card" | "band" | "float")`,
   hôte avec `{...g.host}` et `{g.layer}` en premier enfant.
-  Pas de verre sur une surface qui encadre une image (carte projet) : le
-  verre va sur la pastille posée dessus, où il a quelque chose à réfracter.
-  Pas de verre WebGL non plus sur le bandeau de page.
+  Le verre se pose sur ce qui a quelque chose à réfracter : jamais en cadre
+  autour d'une image, toujours en plaque posée dessus (légende de la carte
+  projet, texte de `NextProject`, étiquettes de l'avant / après, barre
+  d'adresse du navigateur). Ce qui flotte (en-tête de site, palette, menu,
+  aperçu de lien, retour en haut) est en verre WebGL ; les blocs de texte
+  (chiffres, encart, témoignage, contact) en verre dense. Pas de verre WebGL
+  sur le bandeau de page. Contraste mesuré sur les plaques : ≥ 5,7:1.
 - **Chrome** : réservé à ce qu'on touche (bouton principal, pouces, halo,
   poignée, barre d'icônes) et à l'objet héros. Feuilles et cartes restent en
   Standard. Finition unique : **satiné**, traité comme un reflet
@@ -116,7 +133,11 @@ pas de capitales en dur dans le texte.
   pointeur (`--gx`). La zone du texte reste claire en clair et sombre en
   sombre : contraste mesuré ≥ 8:1. Le bouton secondaire est en métal doux.
   Une bascule d'icônes seules devient une barre d'icônes en métal, l'icône choisie
-  enfoncée ; l'interrupteur est un creux où roule une bille.
+  enfoncée ; l'interrupteur est un creux où roule une bille. Ce qui indique
+  est aussi en métal : pastille de lien actif, repère du sommaire, barre de
+  lecture, cadre du téléphone. Les cartes gardent un liseré de métal discret.
+  En clair, le métal reste doux (reflet réaliste, pas de grain) ; en sombre,
+  il est plus contrasté.
 
 - **Technique** : mélange de neumorphisme et de brutalisme, pour toute
   l'interface. Fond minéral, mono en capitales, un seul orange de signal

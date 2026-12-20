@@ -375,3 +375,7 @@
   .sheet-head[data-stuck="true"] .toolbar::-webkit-scrollbar { display: none; }
   .sheet-head[data-stuck="true"] .tool { flex: none; }
 }
+
+/* Utilitaires partagés */
+.sr-only { position: absolute; width: 1px; height: 1px; padding: 0; margin: -1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; border: 0; }
+.sample { width: 100%; text-align: right; font: 400 12px/1.4 var(--font-ui); color: var(--ink2); }

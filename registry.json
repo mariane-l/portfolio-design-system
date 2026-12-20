@@ -257,6 +257,83 @@
       ]
     },
     {
+      "name": "navigation",
+      "type": "registry:block",
+      "title": "Navigation et structure",
+      "description": "En-tête de site flottant (se cache au scroll, menu plein écran sur mobile), palette de commandes ⌘K, progression de lecture, sommaire collant, accordéon, fil d'Ariane, projet suivant.",
+      "dependencies": [
+        "@radix-ui/react-dialog",
+        "@radix-ui/react-accordion",
+        "motion"
+      ],
+      "registryDependencies": [
+        "mariane-l/portfolio-design-system/button"
+      ],
+      "files": [
+        {
+          "path": "src/components/nav/Navigation.tsx",
+          "type": "registry:component",
+          "target": "~/src/ds/components/nav/Navigation.tsx"
+        },
+        {
+          "path": "src/components/nav/navigation.css",
+          "type": "registry:file",
+          "target": "~/src/ds/components/nav/navigation.css"
+        }
+      ]
+    },
+    {
+      "name": "showcase",
+      "type": "registry:block",
+      "title": "Présentation du travail",
+      "description": "Galerie et visionneuse plein écran, chiffre d'impact animé, téléphone et navigateur autour d'une capture, témoignage.",
+      "dependencies": [
+        "@radix-ui/react-dialog",
+        "motion"
+      ],
+      "registryDependencies": [
+        "mariane-l/portfolio-design-system/button"
+      ],
+      "files": [
+        {
+          "path": "src/components/showcase/Showcase.tsx",
+          "type": "registry:component",
+          "target": "~/src/ds/components/showcase/Showcase.tsx"
+        },
+        {
+          "path": "src/components/showcase/showcase.css",
+          "type": "registry:file",
+          "target": "~/src/ds/components/showcase/showcase.css"
+        }
+      ]
+    },
+    {
+      "name": "micro",
+      "type": "registry:block",
+      "title": "Micro-interactions",
+      "description": "Infobulle, lien avec aperçu, bouton magnétique, curseur personnalisé, bascule de thème animée, retour en haut, transition entre pages.",
+      "dependencies": [
+        "@radix-ui/react-tooltip",
+        "@radix-ui/react-hover-card",
+        "motion"
+      ],
+      "registryDependencies": [
+        "mariane-l/portfolio-design-system/button"
+      ],
+      "files": [
+        {
+          "path": "src/components/micro/Micro.tsx",
+          "type": "registry:component",
+          "target": "~/src/ds/components/micro/Micro.tsx"
+        },
+        {
+          "path": "src/components/micro/micro.css",
+          "type": "registry:file",
+          "target": "~/src/ds/components/micro/micro.css"
+        }
+      ]
+    },
+    {
       "name": "design-system",
       "type": "registry:item",
       "title": "Tout le système",
@@ -271,7 +348,10 @@
         "mariane-l/portfolio-design-system/card",
         "mariane-l/portfolio-design-system/overlays",
         "mariane-l/portfolio-design-system/small",
-        "mariane-l/portfolio-design-system/portfolio"
+        "mariane-l/portfolio-design-system/portfolio",
+        "mariane-l/portfolio-design-system/navigation",
+        "mariane-l/portfolio-design-system/showcase",
+        "mariane-l/portfolio-design-system/micro"
       ],
       "files": [
         {
