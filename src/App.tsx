@@ -2,11 +2,11 @@ import { useEffect, useRef, useState, type ReactNode } from "react";
 import {
   MotionScope, MOTION, MaterialProvider, type TechniqueVariant,
   Button, IconButton, Segmented, Switch, FolderTabs, SheetHead, Card, Panel, PanelSection, Drawer, Tag, Stepper, Stat,
-  HeroObject, Hero, SectionHeader, ProjectGrid, CaseHeader, FigureRow, CompareSlider, Quote, Insight,
+  HeroObject, Hero, SectionHeader, ProjectGrid, ProjectCard, CaseHeader, FigureRow, CompareSlider, MediaFrame, Insight,
   Toast, useToast, ContactBlock,
   SiteHeader, CommandPalette, CommandTrigger, useCommandK, type Command, ReadingProgress, Toc, Accordion, Breadcrumb, NextProject,
   Gallery, ImpactStat, DeviceMockup, Testimonial,
-  Tooltip, LinkPreview, MagneticButton, CustomCursor, ThemeToggle, BackToTop, PageTransition,
+  Tooltip, LinkPreview, MagneticButton, CustomCursor, ThemeToggle, BackToTop, PageTransition, usePageTurn,
 } from "./components";
 import { PROJECTS, WireBefore, WireAfter, WireFlow, PhoneScreen } from "./samples";
 import "./playground.css";
@@ -14,7 +14,7 @@ import "./playground.css";
 type Theme = "light" | "dark";
 type Material = "standard" | "glass" | "chrome" | "technique";
 type Backdrop = "riche" | "aplat";
-type TabId = "composants" | "navigation" | "pages" | "mouvement" | "fondations";
+type TabId = "composants" | "pages" | "fondations";
 
 export type Settings = { tab: TabId; material: Material; theme: Theme; reduce: boolean; technique: TechniqueVariant; backdrop: Backdrop };
 export const DEFAULTS: Settings = { tab: "composants", material: "standard", theme: "light", reduce: false, technique: "relief", backdrop: "riche" };
@@ -57,9 +57,9 @@ export default function App({ initial }: { initial: Settings }) {
   };
   const commands: Command[] = [
     { id: "c1", group: "Pages", label: "Composants", onSelect: () => go("composants") },
-    { id: "c2", group: "Pages", label: "Navigation et structure", onSelect: () => go("navigation") },
+    { id: "c2", group: "Pages", label: "Navigation et structure", keywords: "en-tête menu", onSelect: () => go("composants", "sec-nav") },
     { id: "c3", group: "Pages", label: "Pages du portfolio", onSelect: () => go("pages") },
-    { id: "c4", group: "Pages", label: "Mouvement", onSelect: () => go("mouvement") },
+    { id: "c4", group: "Pages", label: "Mouvement", onSelect: () => go("fondations", "sec-motion") },
     { id: "c5", group: "Pages", label: "Fondations", onSelect: () => go("fondations") },
     { id: "p1", group: "Projets d'exemple", label: "Simplifier un parcours de réservation", hint: "Étude de cas", keywords: "mobilité réservation", onSelect: () => go("pages", "case") },
     { id: "p2", group: "Projets d'exemple", label: "Projets choisis", hint: "Grille", onSelect: () => go("pages", "work") },
@@ -102,25 +102,36 @@ export default function App({ initial }: { initial: Settings }) {
   return (
     <MaterialProvider value={s.material}>
     <MotionScope reduce={s.reduce}>
+      <Chapters s={s} set={set} head={head} settings={settings} commands={commands} cmdk={cmdk} setCmdk={setCmdk} />
+    </MotionScope>
+    </MaterialProvider>
+  );
+}
+
+/* Les chapitres vivent sous MaterialProvider : en verre, changer de chapitre lance la vague. */
+function Chapters({ s, set, head, settings, commands, cmdk, setCmdk }: {
+  s: Settings; set: <K extends keyof Settings>(k: K, v: Settings[K]) => void; head: ReactNode; settings: ReactNode;
+  commands: Command[]; cmdk: boolean; setCmdk: (v: boolean) => void;
+}) {
+  const turn = usePageTurn();
+  return (
+    <>
       <FolderTabs<TabId>
         label="Chapitres du design system"
         value={s.tab}
-        onChange={(v) => set("tab", v)}
+        onChange={(v) => turn(() => set("tab", v), document.activeElement)}
         before={<span className="logo">Portfolio</span>}
         after={settings}
         sheetHead={head}
         tabs={[
-          { value: "composants", label: "Composants", content: <Components material={s.material} theme={s.theme} onTheme={(t) => set("theme", t)} /> },
-          { value: "navigation", label: "Navigation", content: <NavigationDoc onPalette={() => setCmdk(true)} theme={s.theme} onTheme={(t) => set("theme", t)} /> },
+          { value: "composants", label: "Composants", content: <Components material={s.material} theme={s.theme} onTheme={(t) => set("theme", t)} onPalette={() => setCmdk(true)} /> },
           { value: "pages", label: "Pages", content: <Pages material={s.material} /> },
-          { value: "mouvement", label: "Mouvement", content: <MotionDoc /> },
           { value: "fondations", label: "Fondations", content: <Foundations theme={s.theme} material={s.material} /> },
         ]}
       />
       <CommandPalette open={cmdk} onOpenChange={setCmdk} commands={commands} />
       <BackToTop />
-    </MotionScope>
-    </MaterialProvider>
+    </>
   );
 }
 
@@ -129,7 +140,7 @@ function PlaygroundHead({ s, set }: { s: Settings; set: <K extends keyof Setting
   const material = s.material;
   return (
     <SheetHead
-      kicker="Portfolio · base de composants v0.11"
+      kicker="Portfolio · base de composants v0.12"
       title="Design system"
       lead="Une géométrie, quatre matières, un mouvement liquide. Choisis une matière ; le verre s'adapte au thème."
       actions={<>
@@ -176,8 +187,18 @@ const NOTES = {
   stat: "Compte jusqu'à sa valeur en 900 ms.",
 };
 
-function Components({ material, theme, onTheme }: { material: Material; theme: Theme; onTheme: (t: Theme) => void }) {
+function Section({ id, title, intro }: { id: string; title: string; intro: string }) {
+  return (
+    <header className="grid-sec" id={id}>
+      <h2 className="grid-h">{title}</h2>
+      <p className="grid-intro">{intro}</p>
+    </header>
+  );
+}
+
+function Components({ material, theme, onTheme, onPalette }: { material: Material; theme: Theme; onTheme: (t: Theme) => void; onPalette: () => void }) {
   const n = NOTES;
+  const toast = useToast();
   const [view, setView] = useState<"liste" | "grille" | "carte">("grille");
   const [zoom, setZoom] = useState<"moins" | "plus">("moins");
   const [sw1, setSw1] = useState(true);
@@ -186,11 +207,20 @@ function Components({ material, theme, onTheme }: { material: Material; theme: T
   const [menu, setMenu] = useState(false);
   const [drawer, setDrawer] = useState(false);
   const [replay, setReplay] = useState(0);
+  const scroller = useRef<HTMLDivElement>(null);
+  const links = [
+    { label: "Projets", href: "#sec-nav", active: true },
+    { label: "À propos", href: "#sec-nav" },
+    { label: "Notes", href: "#sec-nav" },
+    { label: "Contact", href: "#sec-nav" },
+  ];
 
   return (
     <div className="grid">
       {material === "glass" && <GlassCompare />}
       {material === "chrome" && <ChromeCompare />}
+
+      <Section id="sec-actions" title="Actions et choix" intro="Ce qu'on touche : agir, choisir, avancer." />
       <Spec title="Boutons" note={n.btn}>
         <Button icon={<PlayIcon />}>Présenter</Button>
         <Button variant="secondary">Secondaire</Button>
@@ -198,7 +228,6 @@ function Components({ material, theme, onTheme }: { material: Material; theme: T
         <Button size="sm">Voir</Button>
         <Button variant="secondary" disabled>Désactivé</Button>
       </Spec>
-
       <Spec title="Bascule segmentée" note={n.seg}>
         <div className="stack">
           <Segmented label="Affichage" value={view} onChange={setView}
@@ -210,14 +239,20 @@ function Components({ material, theme, onTheme }: { material: Material; theme: T
           </div>
         </div>
       </Spec>
-
       <Spec title="Interrupteur" note={n.sw}>
         <div className="stack stack-w">
           <Switch label="Mode présentation" hint="Masque les outils d'édition" checked={sw1} onChange={setSw1} />
           <Switch label="Afficher les flux" checked={sw2} onChange={setSw2} />
         </div>
       </Spec>
+      <Spec title="Stepper" note={n.step} wide>
+        <Stepper label="Étapes du projet" steps={["Comprendre", "Explorer", "Concevoir", "Livrer"]} current={step} onChange={setStep} />
+      </Spec>
+      <Spec title="Bouton magnétique" note="Attiré par le pointeur dans un rayon, revient en ressort. Inactif au doigt.">
+        <MagneticButton icon={<MailIcon />}>Me contacter</MagneticButton>
+      </Spec>
 
+      <Section id="sec-contenus" title="Contenus" intro="Grouper, chiffrer, qualifier, déplier." />
       <Spec title="Cartes" note={n.card} wide>
         <div className="cards">
           <Card interactive onClick={() => setDrawer(true)}>
@@ -238,18 +273,64 @@ function Components({ material, theme, onTheme }: { material: Material; theme: T
         </div>
         <p className="sample">Contenus d'exemple.</p>
       </Spec>
-
       <Spec title="Chiffre clé" note={n.stat}>
         <div className="stack">
           <Stat value={38} unit="%" label="chiffre clé d'exemple" replayKey={replay} />
           <Button size="sm" variant="secondary" onClick={() => setReplay((r) => r + 1)}>Rejouer</Button>
         </div>
       </Spec>
-
-      <Spec title="Stepper" note={n.step} wide>
-        <Stepper label="Étapes du projet" steps={["Comprendre", "Explorer", "Concevoir", "Livrer"]} current={step} onChange={setStep} />
+      <Spec title="Chiffre d'impact" note="Préfixe, unité, avant → après. La source est obligatoire.">
+        <div className="spec-fill"><ImpactStat prefix="+" value={32} unit="%" label="de réservations terminées" from="de 41 % à 54 %" source="Chiffre d'exemple." /></div>
+      </Spec>
+      <Spec title="Étiquettes" note="Statiques. La couleur dit quelque chose, et toujours avec un libellé.">
+        <Tag>Neutre</Tag>
+        <Tag tone="accent">Accent</Tag>
+        <Tag tone="opp" icon="↗">Opportunité</Tag>
+        <Tag tone="risk" icon="!">Risque</Tag>
+      </Spec>
+      <Spec title="Encart" note="« À retenir », « Ce que j'ai appris » : une phrase, une barre de couleur.">
+        <div className="spec-fill"><Insight title="Ce que j'en ai retenu">Une seule phrase qui dit l'apprentissage. Texte d'exemple.</Insight></div>
+      </Spec>
+      <Spec title="Accordéon" note="FAQ, méthode, détails : une question par ligne, le + pivote en ×." wide>
+        <div className="spec-fill">
+          <Accordion items={[
+            { value: "q1", title: "Sur quels types de projets interviens-tu ?", content: "Texte d'exemple : produits numériques, de la recherche au design system." },
+            { value: "q2", title: "Comment se passe une mission ?", content: "Texte d'exemple : cadrage, recherche, conception, tests, passation." },
+            { value: "q3", title: "Peux-tu travailler avec une équipe existante ?", content: "Texte d'exemple : oui, en binôme avec le produit et le développement." },
+          ]} />
+        </div>
+      </Spec>
+      <Spec title="Témoignage" note="Toujours sourcé ; marqué « exemple » tant qu'il n'est pas réel.">
+        <div className="spec-fill"><Testimonial sample quote="Un parcours qu'on peut expliquer en une phrase." name="Prénom Nom" role="Client d'exemple" /></div>
       </Spec>
 
+      <Section id="sec-nav" title="Navigation et structure" intro="Se repérer, aller ailleurs, chercher." />
+      <Spec wide title="En-tête de site" note="Une pastille flottante : marque, liens centrés, recherche et thème. Fais défiler le cadre : elle se cache en descendant, revient en remontant. Sur petit écran, un menu plein écran.">
+        <div className="nav-frame" ref={scroller}>
+          <SiteHeader fixed={false} scrollRef={scroller} brand="Mariane" links={links}
+            actions={<><CommandTrigger compact onClick={onPalette} /><ThemeToggle theme={theme} onChange={onTheme} /></>} />
+          <div className="nav-filler">
+            {Array.from({ length: 8 }).map((_, i) => <div key={i} className="nav-block">{i === 0 ? "Contenu d'exemple : fais défiler" : ""}</div>)}
+          </div>
+        </div>
+      </Spec>
+      <Spec title="Palette de commandes" note="⌘ K ou Ctrl K, partout dans cette page : projets, chapitres, actions. Flèches et Entrée.">
+        <CommandTrigger onClick={onPalette} />
+      </Spec>
+      <Spec title="Onglets en dossier" note="En haut de page : l'onglet actif est une seule forme qui glisse et se raccorde à la feuille.">
+        <p className="pointer">↑ Chapitres de cette page</p>
+      </Spec>
+      <Spec title="Fil d'Ariane" note="Où je suis, d'où je viens. Le dernier élément n'est pas un lien.">
+        <Breadcrumb items={[{ label: "Accueil", href: "#sec-nav" }, { label: "Projets", href: "#sec-nav" }, { label: "Parcours de réservation" }]} />
+      </Spec>
+      <Spec title="Sommaire et progression" note="Le sommaire suit la section lue ; un trait en haut d'écran suit la lecture (voir l'étude de cas, onglet Pages).">
+        <Toc items={[{ id: "sec-actions", label: "Actions et choix" }, { id: "sec-contenus", label: "Contenus" }, { id: "sec-nav", label: "Navigation" }, { id: "sec-medias", label: "Médias" }]} />
+      </Spec>
+      <Spec wide title="Projet suivant" note="En fin d'étude de cas. En verre, le texte est une plaque posée sur la couverture.">
+        <div className="spec-fill"><NextProject href="#sec-nav" title="Cartographie de services" meta="Secteur public · exemple" cover={PROJECTS[1].cover} /></div>
+      </Spec>
+
+      <Section id="sec-surfaces" title="Superpositions" intro="Ce qui s'ouvre par-dessus la page, puis se referme." />
       <Spec title="Panneau et fiche" note={n.pop}>
         <div className="row">
           <Panel open={menu} onOpenChange={setMenu} width={240}
@@ -262,16 +343,43 @@ function Components({ material, theme, onTheme }: { material: Material; theme: T
           <Button onClick={() => setDrawer(true)}>Ouvrir une fiche</Button>
         </div>
       </Spec>
-
-      <Spec title="Étiquettes" note="Statiques. La couleur dit quelque chose, et toujours avec un libellé.">
-        <Tag>Neutre</Tag>
-        <Tag tone="accent">Accent</Tag>
-        <Tag tone="opp" icon="↗">Opportunité</Tag>
-        <Tag tone="risk" icon="!">Risque</Tag>
+      <Spec title="Infobulle" note="Après 400 ms au survol, tout de suite au clavier. Un mot, jamais une phrase cachée.">
+        <Tooltip content="Copier le lien"><IconButton label="Copier le lien" icon={<LinkIcon />} /></Tooltip>
+        <Tooltip content="Temps de lecture estimé"><span className="tip-term" tabIndex={0}>6 min</span></Tooltip>
+      </Spec>
+      <Spec title="Lien avec aperçu" note="Le lien reste un lien ; la carte montre où il mène.">
+        <p className="lp-demo">Voir aussi le <LinkPreview href="https://exemple.fr/cartographie" title="Cartographie de services" description="Étude de cas d'exemple." image={PROJECTS[1].cover}>projet de cartographie</LinkPreview>.</p>
+      </Spec>
+      <Spec title="Notification" note="Une confirmation discrète, en bas, qui disparaît seule.">
+        <Button variant="secondary" onClick={() => toast.show("Lien copié")}>Afficher une notification</Button>
       </Spec>
 
-      <Spec title="Onglets en dossier" note="En haut de page : l'onglet actif est une seule forme qui glisse et se raccorde à la feuille." >
-        <p className="pointer">↑ Chapitres de cette page</p>
+      <Section id="sec-medias" title="Médias" intro="Montrer le travail : projets, écrans, avant / après." />
+      <Spec wide title="Carte projet" note="Filtrable en grille ; la couverture s'agrandit doucement au survol.">
+        <div className="spec-fill"><div className="pgrid pgrid-demo">{PROJECTS.slice(0, 2).map((p) => <ProjectCard key={p.id} p={p} />)}</div></div>
+      </Spec>
+      <Spec title="Galerie" note="La vignette s'agrandit jusqu'à la visionneuse. Flèches ← → et Échap.">
+        <div className="spec-fill"><Gallery columns={2} items={[
+          { id: "cg1", content: PROJECTS[0].cover, alt: "Écrans mobiles", caption: "Exploration. Exemple." },
+          { id: "cg2", content: PROJECTS[1].cover, alt: "Cartographie", caption: "Cartographie. Exemple." },
+        ]} /></div>
+      </Spec>
+      <Spec wide title="Avant / après" note="Glisse la poignée, ou utilise les flèches du clavier.">
+        <div className="spec-fill"><CompareSlider before={<WireBefore />} after={<WireAfter />} caption="Écrans d'exemple." /></div>
+      </Spec>
+      <Spec title="Appareils" note="Téléphone ou navigateur autour d'une capture.">
+        <div className="spec-fill devices devices-mini">
+          <DeviceMockup device="phone" label="Écran mobile d'exemple"><PhoneScreen /></DeviceMockup>
+        </div>
+      </Spec>
+      <Spec wide title="Navigateur et cadre de média" note="Une capture web dans sa fenêtre ; un visuel seul dans un cadre légendé.">
+        <div className="spec-fill media-pair">
+          <DeviceMockup device="browser" url="exemple.fr/reserver" label="Écran web d'exemple"><WireAfter /></DeviceMockup>
+          <MediaFrame caption="Visuel d'exemple."><WireFlow /></MediaFrame>
+        </div>
+      </Spec>
+      <Spec wide title="Bloc contact" note="Une phrase, l'adresse à copier, des liens.">
+        <div className="spec-fill"><ContactBlock title="Un projet, une question ? Écris-moi." email="adresse@exemple.fr" links={[{ label: "LinkedIn", href: "https://www.linkedin.com" }]} onCopied={toast.show} /></div>
       </Spec>
 
       <MicroSpecs theme={theme} onTheme={onTheme} />
@@ -282,6 +390,7 @@ function Components({ material, theme, onTheme }: { material: Material; theme: T
         <p>Une fiche latérale s'ouvre par-dessus la page sans la quitter. Elle garde son propre défilement, et Échap la ferme.</p>
         <Button variant="secondary" onClick={() => setDrawer(false)}>Fermer</Button>
       </Drawer>
+      <Toast msg={toast.msg} />
     </div>
   );
 }
@@ -354,10 +463,7 @@ function CaseStudy() {
           <section id="cs-recherche" className="case-sec">
             <h3 className="case-h">Recherche</h3>
             <FigureRow note="Chiffres d'exemple." items={[{ value: 12, label: "entretiens menés" }, { value: 5, label: "écrans redessinés" }, { value: 3, label: "pistes retenues" }]} />
-            <div className="case-two">
-              <Quote source="Verbatim d'exemple · entretien n° 4">Je ne sais jamais par où commencer, tout est au même niveau.</Quote>
-              <Insight title="Ce que j'en ai retenu">Une seule phrase qui dit l'apprentissage, et ce qu'il a changé dans la conception.</Insight>
-            </div>
+            <Insight title="Ce que j'en ai retenu">Une seule phrase qui dit l'apprentissage, et ce qu'il a changé dans la conception.</Insight>
           </section>
           <section id="cs-conception" className="case-sec">
             <h3 className="case-h">Conception</h3>
@@ -391,20 +497,11 @@ function CaseStudy() {
 function MicroSpecs({ theme, onTheme }: { theme: Theme; onTheme: (t: Theme) => void }) {
   const zone = useRef<HTMLDivElement>(null);
   const [page, setPage] = useState<"a" | "b" | "c">("a");
+  const turn = usePageTurn();
   const PAGES = { a: "Accueil", b: "Projets", c: "À propos" } as const;
   return (
     <>
-      <h2 className="grid-h">Micro-détails</h2>
-      <Spec title="Infobulle" note="Après 400 ms au survol, tout de suite au clavier. Un mot, jamais une phrase cachée.">
-        <Tooltip content="Copier le lien"><IconButton label="Copier le lien" icon={<LinkIcon />} /></Tooltip>
-        <Tooltip content="Temps de lecture estimé"><span className="tip-term" tabIndex={0}>6 min</span></Tooltip>
-      </Spec>
-      <Spec title="Lien avec aperçu" note="Le lien reste un lien ; la carte montre où il mène.">
-        <p className="lp-demo">Voir aussi le <LinkPreview href="https://exemple.fr/cartographie" title="Cartographie de services" description="Étude de cas d'exemple." image={PROJECTS[1].cover}>projet de cartographie</LinkPreview>.</p>
-      </Spec>
-      <Spec title="Bouton magnétique" note="Attiré par le pointeur dans un rayon, revient en ressort. Inactif au doigt.">
-        <MagneticButton icon={<MailIcon />}>Me contacter</MagneticButton>
-      </Spec>
+      <Section id="sec-micro" title="Micro-détails" intro="De petits gestes, jamais gratuits. Tous se coupent quand on réduit les animations." />
       <Spec title="Curseur personnalisé" note="Survole la zone : un point, un anneau qui suit et grandit sur ce qui se clique.">
         <div className="cursor-zone" ref={zone}>
           <CustomCursor scope={zone} />
@@ -418,9 +515,9 @@ function MicroSpecs({ theme, onTheme }: { theme: Theme; onTheme: (t: Theme) => v
       <Spec title="Retour en haut" note="Apparaît en bas à droite après 600 px de défilement ; l'anneau dit où l'on en est.">
         <p className="pointer">↘ Fais défiler la page</p>
       </Spec>
-      <Spec wide title="Transition entre pages" note="La page qui part s'estompe, un voile balaie, la nouvelle arrive.">
+      <Spec wide title="Transition entre pages" note="Standard et Technique : un voile balaie. Verre : la vague du moteur Liquid Glass traverse tout l'écran depuis le bouton pressé (comme en changeant de chapitre). Chrome : une lame de métal poli traverse la page.">
         <div className="pt-demo">
-          <Segmented label="Page" value={page} onChange={setPage} items={(Object.keys(PAGES) as (keyof typeof PAGES)[]).map((k) => ({ value: k, label: PAGES[k] }))} />
+          <Segmented label="Page" value={page} onChange={(v) => turn(() => setPage(v), document.activeElement)} items={(Object.keys(PAGES) as (keyof typeof PAGES)[]).map((k) => ({ value: k, label: PAGES[k] }))} />
           <div className="pt-frame">
             <PageTransition id={page}>
               <div className="pt-page"><p className="overline">Page d'exemple</p><p className="pt-title">{PAGES[page]}</p></div>
@@ -429,51 +526,6 @@ function MicroSpecs({ theme, onTheme }: { theme: Theme; onTheme: (t: Theme) => v
         </div>
       </Spec>
     </>
-  );
-}
-
-/* Onglet Navigation */
-function NavigationDoc({ onPalette, theme, onTheme }: { onPalette: () => void; theme: Theme; onTheme: (t: Theme) => void }) {
-  const scroller = useRef<HTMLDivElement>(null);
-  const links = [
-    { label: "Projets", href: "#nav-demo", active: true },
-    { label: "À propos", href: "#nav-demo" },
-    { label: "Notes", href: "#nav-demo" },
-    { label: "Contact", href: "#nav-demo" },
-  ];
-  return (
-    <div className="grid">
-      <Spec wide title="En-tête de site" note="Une pastille flottante. Fais défiler le cadre : elle se cache en descendant, revient en remontant. Sur petit écran, un menu plein écran.">
-        <div className="nav-frame" ref={scroller} id="nav-demo">
-          <SiteHeader fixed={false} scrollRef={scroller} brand="Mariane" links={links}
-            actions={<><CommandTrigger onClick={onPalette} /><ThemeToggle theme={theme} onChange={onTheme} /></>} />
-          <div className="nav-filler">
-            {Array.from({ length: 8 }).map((_, i) => <div key={i} className="nav-block">{i === 0 ? "Contenu d'exemple : fais défiler" : ""}</div>)}
-          </div>
-        </div>
-      </Spec>
-      <Spec title="Palette de commandes" note="⌘ K ou Ctrl K, partout dans cette page : projets, chapitres, actions. Flèches et Entrée.">
-        <CommandTrigger onClick={onPalette} label="Rechercher" />
-      </Spec>
-      <Spec title="Fil d'Ariane" note="Où je suis, d'où je viens. Le dernier élément n'est pas un lien.">
-        <Breadcrumb items={[{ label: "Accueil", href: "#nav-demo" }, { label: "Projets", href: "#nav-demo" }, { label: "Parcours de réservation" }]} />
-      </Spec>
-      <Spec wide title="Accordéon" note="FAQ, méthode, détails : une question par ligne, le + pivote en ×.">
-        <div className="acc-demo">
-          <Accordion items={[
-            { value: "q1", title: "Sur quels types de projets interviens-tu ?", content: "Texte d'exemple : produits numériques, de la recherche au design system." },
-            { value: "q2", title: "Comment se passe une mission ?", content: "Texte d'exemple : cadrage, recherche, conception, tests, passation." },
-            { value: "q3", title: "Peux-tu travailler avec une équipe existante ?", content: "Texte d'exemple : oui, en binôme avec le produit et le développement." },
-          ]} />
-        </div>
-      </Spec>
-      <Spec title="Progression et sommaire" note="Dans l'onglet Pages, étude de cas : un trait suit la lecture en haut de l'écran, le sommaire suit la section lue.">
-        <p className="pointer">→ Onglet Pages</p>
-      </Spec>
-      <Spec title="Projet suivant" note="En fin d'étude de cas. En verre, le texte est une plaque posée sur la couverture.">
-        <p className="pointer">→ Onglet Pages, fin de l'étude</p>
-      </Spec>
-    </div>
   );
 }
 
@@ -600,6 +652,9 @@ function Foundations({ theme, material }: { theme: Theme; material: Material }) 
   }, [theme, material]);
   return (
     <div className="found">
+      <section className="found-intro">
+        <p className="lead">Les fondations : ce qui ne change jamais d'un écran à l'autre. Couleurs, typographie, matières, formes et mouvement. Les composants n'utilisent que ces jetons.</p>
+      </section>
       <section>
         <h2 className="h-section">Couleurs · palette Sable</h2>
         <p className="lead">Neutres chauds, un accent encre, un rouge et un vert accordés. L'accent couvre moins de 10 % de l'écran.</p>
@@ -631,9 +686,9 @@ function Foundations({ theme, material }: { theme: Theme; material: Material }) 
             <thead><tr><th>Matière</th><th>Ce qui change</th><th>Où</th></tr></thead>
             <tbody>
               <tr><td>Standard</td><td>Aplats, liseré 1 px, reflet interne</td><td>Partout, par défaut</td></tr>
-              <tr><td>Verre</td><td>Réfraction WebGL, un réglage par thème : équilibré en clair (interrupteurs expressifs), expressif en sombre. Givre au centre, voile minimal sous le texte, fond aurore</td><td>Contrôles, cartes de texte, panneaux, pastilles sur image. Jamais sur le bandeau de page ni autour d'une image</td></tr>
+              <tr><td>Verre</td><td>Liquid glass complet sur une aurore : feuille givrée, panneaux et étiquettes en verre, réfraction WebGL sur ce qui se touche ou flotte, lentille qui grossit en passant d'une option à l'autre (bascule, stepper), vague « Sweep » entre les pages. Équilibré en clair (interrupteurs expressifs), expressif en sombre</td><td>Toute l'interface. Sur une image, le verre est une plaque posée dessus, jamais un cadre autour</td></tr>
               <tr><td>Technique</td><td>Fond minéral, mono en capitales pour libellés et chiffres, orange de signal en aplat. Relief : surfaces en relief doux, creux pour pistes et appui. Trait : traits fins à l'encre, repères de coupe, états inversés, ombre portée dure</td><td>Toute l'interface ; même géométrie que les autres matières</td></tr>
-              <tr><td>Chrome</td><td>Finition satinée : métal brossé, bandes qui glissent avec le pointeur, double biseau, reflet qui balaie, texte et icônes gravés, curseur chrome</td><td>Ce qu'on touche (bouton principal, pouces, halo) et l'objet héros. Feuilles et cartes restent en Standard</td></tr>
+              <tr><td>Chrome</td><td>Deux matières qui se répondent. Le métal (satiné, reflet d'environnement, éclat qui suit le pointeur) pour ce qu'on touche. Le film rayon X (translucide, bleuté, liserés néon) pour tout le reste : feuille, cartes, panneaux, pistes. Transition de page en reflet de métal qui balaie</td><td>Métal : bouton principal, pouces, halo, poignée, indicateurs, objet héros. Rayon X : surfaces et contenus</td></tr>
             </tbody>
           </table>
         </div>
@@ -656,6 +711,10 @@ function Foundations({ theme, material }: { theme: Theme; material: Material }) 
             </div>
           ))}
         </div>
+      </section>
+      <section id="sec-motion">
+        <h2 className="h-section">Mouvement</h2>
+        <MotionDoc />
       </section>
     </div>
   );

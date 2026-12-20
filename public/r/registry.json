@@ -7,7 +7,7 @@
       "name": "liquid-glass-engine",
       "type": "registry:lib",
       "title": "Moteur Liquid Glass (WebGL2)",
-      "description": "Moteur tiers MIT (bilalgursen/liquid-glass) : réfraction, biseau, reflets, ressorts. Copié tel quel.",
+      "description": "Moteur Liquid Glass (MIT) : réfraction WebGL, lentille des bascules, transition de page Sweep.",
       "dependencies": [
         "react@^19"
       ],
@@ -41,6 +41,31 @@
           "path": "src/vendor/liquid-glass/VERSION.txt",
           "type": "registry:file",
           "target": "~/src/ds/vendor/liquid-glass/VERSION.txt"
+        },
+        {
+          "path": "src/vendor/liquid-glass/glass-lens.tsx",
+          "type": "registry:lib",
+          "target": "~/src/ds/vendor/liquid-glass/glass-lens.tsx"
+        },
+        {
+          "path": "src/vendor/liquid-glass/glass-sweep.ts",
+          "type": "registry:lib",
+          "target": "~/src/ds/vendor/liquid-glass/glass-sweep.ts"
+        },
+        {
+          "path": "src/vendor/liquid-glass/glass-wave-model.ts",
+          "type": "registry:lib",
+          "target": "~/src/ds/vendor/liquid-glass/glass-wave-model.ts"
+        },
+        {
+          "path": "src/vendor/liquid-glass/glass-wave-renderer.ts",
+          "type": "registry:lib",
+          "target": "~/src/ds/vendor/liquid-glass/glass-wave-renderer.ts"
+        },
+        {
+          "path": "src/vendor/liquid-glass/glass-gather.ts",
+          "type": "registry:lib",
+          "target": "~/src/ds/vendor/liquid-glass/glass-gather.ts"
         }
       ]
     },
@@ -128,7 +153,8 @@
         "@radix-ui/react-toggle-group"
       ],
       "registryDependencies": [
-        "mariane-l/portfolio-design-system/core"
+        "mariane-l/portfolio-design-system/core",
+        "mariane-l/portfolio-design-system/liquid-glass-engine"
       ],
       "files": [
         {
@@ -218,7 +244,8 @@
       "title": "Étiquette, stepper, chiffre clé",
       "description": "Étiquette ronde ; stepper avec halo qui voyage ; chiffre qui compte jusqu'à sa valeur.",
       "registryDependencies": [
-        "mariane-l/portfolio-design-system/core"
+        "mariane-l/portfolio-design-system/core",
+        "mariane-l/portfolio-design-system/liquid-glass-engine"
       ],
       "files": [
         {
@@ -232,7 +259,7 @@
       "name": "portfolio",
       "type": "registry:block",
       "title": "Blocs portfolio",
-      "description": "Objet héros (curseur en trois matières), hero, titre de section, carte et grille de projets, en-tête d'étude de cas, chiffres, avant / après, média, verbatim, encart, notification, contact.",
+      "description": "Objet héros (curseur en trois matières), hero, titre de section, carte et grille de projets, en-tête d'étude de cas, chiffres, avant / après, média, encart, notification, contact.",
       "registryDependencies": [
         "mariane-l/portfolio-design-system/button",
         "mariane-l/portfolio-design-system/segmented",
@@ -311,14 +338,15 @@
       "name": "micro",
       "type": "registry:block",
       "title": "Micro-interactions",
-      "description": "Infobulle, lien avec aperçu, bouton magnétique, curseur personnalisé, bascule de thème animée, retour en haut, transition entre pages.",
+      "description": "Infobulle, lien avec aperçu, bouton magnétique, curseur personnalisé, bascule de thème animée, retour en haut, transition entre pages (voile, vague Sweep en verre, lame de métal en chrome).",
       "dependencies": [
         "@radix-ui/react-tooltip",
         "@radix-ui/react-hover-card",
         "motion"
       ],
       "registryDependencies": [
-        "mariane-l/portfolio-design-system/button"
+        "mariane-l/portfolio-design-system/button",
+        "mariane-l/portfolio-design-system/liquid-glass-engine"
       ],
       "files": [
         {

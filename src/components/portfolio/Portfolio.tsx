@@ -240,16 +240,6 @@ export function MediaFrame({ children, caption }: { children: ReactNode; caption
   );
 }
 
-/** Verbatim de recherche : toujours sourcé. */
-export function Quote({ children, source }: { children: ReactNode; source: ReactNode }) {
-  return (
-    <figure className="quote">
-      <blockquote>« {children} »</blockquote>
-      <figcaption className="caption">{source}</figcaption>
-    </figure>
-  );
-}
-
 /** Encart teinté (« À retenir », « Ce que j'ai appris »), barre gauche 3 px. */
 export function Insight({ title, children, tone = "accent" }: { title: string; children: ReactNode; tone?: "accent" | "opp" | "risk" }) {
   const g = useGlass("card", { tint: 0.7 });

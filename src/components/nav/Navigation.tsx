@@ -39,7 +39,7 @@ export function SiteHeader({
   const [hidden, setHidden] = useState(false);
   const [scrolled, setScrolled] = useState(false);
   const [open, setOpen] = useState(false);
-  const [hover, setHover] = useState<string | null>(null);
+  const [hover, setHover] = useState<number | null>(null);
   const { scrollY } = useScroll(scrollRef ? { container: scrollRef as RefObject<HTMLElement> } : undefined);
   useMotionValueEvent(scrollY, "change", (y) => {
     const prev = scrollY.getPrevious() ?? 0;
@@ -47,8 +47,9 @@ export function SiteHeader({
     setHidden(y > 120 && y > prev + 2);
     if (y < prev - 2) setHidden(false);
   });
-  const current = links.find((l) => l.active)?.href;
-  const pill = hover ?? current;
+  // Repère par position (deux liens peuvent viser la même adresse)
+  const current = links.findIndex((l) => l.active);
+  const pill = hover ?? (current >= 0 ? current : null);
   return (
     <>
       <motion.header
@@ -59,18 +60,20 @@ export function SiteHeader({
       >
         <div className="site-pill edge" {...g.host}>
           {g.layer}
-          <a className="site-brand" href="#top">{brand}</a>
+          <div className="site-start"><a className="site-brand" href="#top">{brand}</a></div>
           <nav className="site-links" aria-label="Principale" onPointerLeave={() => setHover(null)}>
-            {links.map((l) => (
-              <a key={l.href} href={l.href} className="site-link" aria-current={l.active ? "page" : undefined}
-                onPointerEnter={() => setHover(l.href)} onFocus={() => setHover(l.href)} onBlur={() => setHover(null)}>
-                {pill === l.href && <motion.span layoutId={`${id}-pill`} className="nav-pill" transition={m.spring} />}
+            {links.map((l, i) => (
+              <a key={`${l.label}-${i}`} href={l.href} className="site-link" aria-current={l.active ? "page" : undefined}
+                onPointerEnter={() => setHover(i)} onFocus={() => setHover(i)} onBlur={() => setHover(null)}>
+                {pill === i && <motion.span layoutId={`${id}-pill`} className="nav-pill" transition={m.spring} />}
                 <span className="site-link-t">{l.label}</span>
               </a>
             ))}
           </nav>
-          <div className="site-actions">{actions}</div>
-          <IconButton className="site-burger" label="Ouvrir le menu" size="sm" aria-expanded={open} icon={<BurgerIcon />} onClick={() => setOpen(true)} />
+          <div className="site-end">
+            {actions && <div className="site-actions">{actions}</div>}
+            <IconButton className="site-burger" label="Ouvrir le menu" size="sm" aria-expanded={open} icon={<BurgerIcon />} onClick={() => setOpen(true)} />
+          </div>
         </div>
       </motion.header>
       <MobileMenu open={open} onOpenChange={setOpen} links={links} brand={brand} />
@@ -100,7 +103,7 @@ function MobileMenu({ open, onOpenChange, links, brand }: { open: boolean; onOpe
                 </div>
                 <nav aria-label="Principale" className="mmenu-links">
                   {links.map((l, i) => (
-                    <motion.a key={l.href} href={l.href} className="mmenu-link" aria-current={l.active ? "page" : undefined}
+                    <motion.a key={`${l.label}-${i}`} href={l.href} className="mmenu-link" aria-current={l.active ? "page" : undefined}
                       onClick={() => onOpenChange(false)}
                       initial={{ opacity: 0, y: m.reduce ? 0 : 18 }} animate={{ opacity: 1, y: 0 }}
                       transition={{ ...m.panel, delay: m.reduce ? 0 : 0.12 + i * 0.05 }}>
@@ -209,11 +212,13 @@ export function CommandPalette({ open, onOpenChange, commands, placeholder = "Ch
 }
 
 /** Bouton qui ouvre la palette et affiche son raccourci. */
-export function CommandTrigger({ onClick, label = "Rechercher" }: { onClick: () => void; label?: string }) {
+export function CommandTrigger({ onClick, label = "Rechercher", compact = false }: { onClick: () => void; label?: string; compact?: boolean }) {
   const mac = typeof navigator !== "undefined" && /Mac|iPhone|iPad/.test(navigator.platform);
   return (
-    <button type="button" className="cmdk-trigger" onClick={onClick}>
-      <SearchIcon /><span>{label}</span><kbd className="kbd">{mac ? "⌘" : "Ctrl"} K</kbd>
+    <button type="button" className={`cmdk-trigger ${compact ? "cmdk-trigger-c" : ""}`} onClick={onClick} aria-label={compact ? `${label} (${mac ? "⌘" : "Ctrl"} K)` : undefined}>
+      <SearchIcon />
+      {!compact && <span>{label}</span>}
+      <kbd className="kbd" aria-hidden={compact || undefined}>{mac ? "⌘K" : "Ctrl K"}</kbd>
     </button>
   );
 }
