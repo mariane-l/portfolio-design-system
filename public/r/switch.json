@@ -1,0 +1,21 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "switch",
+  "title": "Interrupteur",
+  "description": "Pouce qui s'étire comme une goutte ; lentille de verre en matière Verre.",
+  "dependencies": [
+    "@radix-ui/react-switch"
+  ],
+  "registryDependencies": [
+    "mariane-l/portfolio-design-system/core"
+  ],
+  "files": [
+    {
+      "path": "src/components/Switch.tsx",
+      "content": "import { useState, useId } from \"react\";\nimport * as RSwitch from \"@radix-ui/react-switch\";\nimport { motion } from \"motion/react\";\nimport { useMotion } from \"../system/MotionScope\";\nimport { useGlass } from \"../system/Glass\";\n\n/**\n * Interrupteur 42 × 24, pouce 18, course 18 px.\n * Le pouce s'étire quand on appuie, comme une goutte.\n */\nexport function Switch({\n  checked,\n  onChange,\n  label,\n  hint,\n}: {\n  checked: boolean;\n  onChange: (v: boolean) => void;\n  label: string;\n  hint?: string;\n}) {\n  const m = useMotion();\n  const [pressed, setPressed] = useState(false);\n  const g = useGlass(\"thumb\");\n  const id = useId();\n  const w = pressed && !m.reduce ? 25 : 18;\n  const x = checked ? 18 - (w - 18) : 0;\n  return (\n    <div className=\"sw-row\">\n      <label htmlFor={id} className=\"sw-text\">\n        <span className=\"sw-label\">{label}</span>\n        {hint && <span className=\"sw-hint\">{hint}</span>}\n      </label>\n      <RSwitch.Root\n        id={id}\n        checked={checked}\n        onCheckedChange={onChange}\n        className=\"sw\"\n        onPointerDown={() => setPressed(true)}\n        onPointerUp={() => setPressed(false)}\n        onPointerLeave={() => setPressed(false)}\n      >\n        <RSwitch.Thumb asChild>\n          <motion.span {...g.host} className=\"sw-thumb\" animate={{ x, width: w }} transition={m.spring}>{g.layer}</motion.span>\n        </RSwitch.Thumb>\n      </RSwitch.Root>\n    </div>\n  );\n}\n",
+      "type": "registry:ui",
+      "target": "~/src/ds/components/Switch.tsx"
+    }
+  ],
+  "type": "registry:ui"
+}

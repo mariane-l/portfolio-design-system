@@ -24,7 +24,17 @@ npx shadcn@latest add mariane-l/portfolio-design-system/design-system
 npx shadcn@latest add mariane-l/portfolio-design-system/segmented
 ```
 
-Les fichiers s'installent dans `src/ds/`. Avec le serveur MCP de shadcn activé
+Pour que le serveur MCP de shadcn liste et cherche les composants, déclare le
+registry dans le `components.json` du projet :
+
+```json
+"registries": {
+  "@mariane": "https://raw.githubusercontent.com/mariane-l/portfolio-design-system/main/public/r/{name}.json"
+}
+```
+
+puis `npx shadcn@latest add @mariane/segmented`, ou en langage naturel dans
+Claude Code. Les fichiers s'installent dans `src/ds/`. Avec le serveur MCP de shadcn activé
 dans Claude Code, on peut aussi demander en langage naturel
 (« ajoute la bascule segmentée de mariane-l/portfolio-design-system »). Les règles d'usage
 pour les agents sont dans `src/AGENTS.md`, installé avec le système.
@@ -44,7 +54,7 @@ pour les agents sont dans `src/AGENTS.md`, installé avec le système.
 npm install
 npm run dev               # terrain de jeu
 npm run build             # un seul dist/index.html autonome
-npx shadcn@latest build   # valide le registry
+npx shadcn@latest build   # valide le registry et régénère public/r (à commiter)
 ```
 
 ## Structure
