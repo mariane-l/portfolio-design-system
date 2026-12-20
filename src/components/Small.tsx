@@ -35,13 +35,16 @@ export function Stepper({ steps, current, onChange, label }: { steps: string[]; 
               )}
               <button
                 type="button"
-                className="step"
+                className={`step ${g.active ? "step-glass" : ""}`}
                 data-state={state}
                 aria-current={state === "current" ? "step" : undefined}
                 onClick={() => onChange(i)}
               >
+                {g.active && state === "current" && (
+                  <motion.span {...g.host} layoutId={`${id}-lens`} className="step-lens" transition={m.spring}>{g.layer}</motion.span>
+                )}
                 <span className="step-dot">
-                  {state === "current" && <motion.span {...g.host} layoutId={`${id}-halo`} className="step-halo" transition={m.spring}>{g.layer}</motion.span>}
+                  {state === "current" && !g.active && <motion.span layoutId={`${id}-halo`} className="step-halo" transition={m.spring} />}
                   <span className="step-n">{i + 1}</span>
                 </span>
                 <span className="step-label">{s}</span>

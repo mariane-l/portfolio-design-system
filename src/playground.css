@@ -144,3 +144,14 @@ h1, h2, h3, h4, p { margin: 0; }
 /* Couleurs du fond de démo en rgba (le moteur de verre ne lit pas color-mix) */
 :root { --grid-line: rgba(21, 20, 26, .09); --grid-acc: rgba(38, 52, 122, .22); --grid-stripe: rgba(21, 20, 26, .10); }
 [data-theme="dark"] { --grid-line: rgba(255, 255, 255, .08); --grid-acc: rgba(157, 176, 255, .22); --grid-stripe: rgba(255, 255, 255, .09); }
+.cmp-4 { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+@media (max-width: 1200px) { .cmp-4 { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+@media (max-width: 700px) { .cmp-4 { grid-template-columns: minmax(0, 1fr); } }
+
+/* Fond de test « Aplat » : une couleur unie partout, pour juger la lisibilité
+   du verre sans matière derrière. */
+:root { --flat: #E6B89A; --flat-page: #EFE6DA; }
+[data-theme="dark"] { --flat: #4A3428; --flat-page: #1B1714; }
+[data-backdrop="aplat"] :is(.spec-stage, .cmp-stage, .persona-demo) { background: var(--flat) !important; }
+[data-backdrop="aplat"][data-material="glass"] body { background: var(--flat-page); }
+.cmp-1 { grid-template-columns: minmax(0, 1fr); max-width: 520px; }

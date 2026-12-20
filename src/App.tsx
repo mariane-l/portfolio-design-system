@@ -1,6 +1,6 @@
 import { useEffect, useState, type ReactNode } from "react";
 import {
-  MotionScope, MOTION, MaterialProvider, useGlass, GlassLevelProvider, type GlassLevel, type ChromeFinish, type TechniqueVariant,
+  MotionScope, MOTION, MaterialProvider, useGlass, GlassLevelProvider, type GlassLevel, type TechniqueVariant,
   Button, IconButton, Segmented, Switch, FolderTabs, Card, Panel, PanelSection, Drawer, Tag, Stepper, Stat,
   HeroObject, Hero, SectionHeader, ProjectGrid, CaseHeader, FigureRow, CompareSlider, MediaFrame, Quote, Insight,
   Toast, useToast, ContactBlock,
@@ -10,10 +10,11 @@ import "./playground.css";
 
 type Theme = "light" | "dark";
 type Material = "standard" | "glass" | "chrome" | "technique";
+type Backdrop = "riche" | "aplat";
 type TabId = "composants" | "pages" | "mouvement" | "fondations";
 
-export type Settings = { tab: TabId; material: Material; theme: Theme; reduce: boolean; glass: GlassLevel; chrome: ChromeFinish; technique: TechniqueVariant };
-export const DEFAULTS: Settings = { tab: "composants", material: "standard", theme: "light", reduce: false, glass: "affirme", chrome: "satin", technique: "relief" };
+export type Settings = { tab: TabId; material: Material; theme: Theme; reduce: boolean; glass: GlassLevel; technique: TechniqueVariant; backdrop: Backdrop };
+export const DEFAULTS: Settings = { tab: "composants", material: "standard", theme: "light", reduce: false, glass: "equilibre", technique: "relief", backdrop: "riche" };
 
 const MATERIAL_ITEMS: { value: Material; label: string }[] = [
   { value: "standard", label: "Standard" },
@@ -25,15 +26,17 @@ const TECH_ITEMS: { value: TechniqueVariant; label: string }[] = [
   { value: "relief", label: "Relief" },
   { value: "trait", label: "Trait" },
 ];
+const BACKDROP_ITEMS: { value: Backdrop; label: string }[] = [
+  { value: "riche", label: "Riche" },
+  { value: "aplat", label: "Aplat" },
+];
 const LEVEL_ITEMS: { value: GlassLevel; label: string }[] = [
   { value: "subtil", label: "Subtil" },
+  { value: "equilibre", label: "Équilibré" },
   { value: "affirme", label: "Affirmé" },
   { value: "expressif", label: "Expressif" },
 ];
-const FINISH_ITEMS: { value: ChromeFinish; label: string }[] = [
-  { value: "poli", label: "Poli" },
-  { value: "satin", label: "Satiné" },
-];
+
 
 export default function App({ initial }: { initial: Settings }) {
   const [s, setS] = useState<Settings>(initial);
@@ -43,8 +46,8 @@ export default function App({ initial }: { initial: Settings }) {
     const r = document.documentElement;
     r.dataset.theme = s.theme;
     r.dataset.material = s.material;
-    r.dataset.chrome = s.chrome;
     r.dataset.technique = s.technique;
+    r.dataset.backdrop = s.backdrop;
     (window as any).claude?.hot?.snapshot?.(() => s);
   }, [s]);
 
@@ -70,18 +73,17 @@ export default function App({ initial }: { initial: Settings }) {
             <Segmented fill label="Intensité du verre" items={LEVEL_ITEMS} value={s.glass} onChange={(v) => set("glass", v)} />
           </div>
         )}
+        <div className="field">
+          <span className="label-ui">Fond de test</span>
+          <Segmented fill label="Fond de test" items={BACKDROP_ITEMS} value={s.backdrop} onChange={(v) => set("backdrop", v)} />
+        </div>
         {s.material === "technique" && (
           <div className="field">
             <span className="label-ui">Variante technique</span>
             <Segmented fill label="Variante technique" items={TECH_ITEMS} value={s.technique} onChange={(v) => set("technique", v)} />
           </div>
         )}
-        {s.material === "chrome" && (
-          <div className="field">
-            <span className="label-ui">Finition du chrome</span>
-            <Segmented fill label="Finition du chrome" items={FINISH_ITEMS} value={s.chrome} onChange={(v) => set("chrome", v)} />
-          </div>
-        )}
+
       </PanelSection>
       <PanelSection title="Mouvement">
         <Switch label="Réduire les animations" hint="Simule le réglage du système" checked={s.reduce} onChange={(v) => set("reduce", v)} />
@@ -131,9 +133,9 @@ function SheetHead({ s, set }: { s: Settings; set: <K extends keyof Settings>(k:
       {g.layer}
       <div className="head-row">
         <div>
-          <p className="label">Portfolio · base de composants v0.7</p>
+          <p className="label">Portfolio · base de composants v0.8</p>
           <h1 className="h-display">Design system</h1>
-          <p className="lead">Une géométrie, quatre matières, un mouvement liquide. Choisis une matière, puis règle son intensité, sa finition ou sa variante.</p>
+          <p className="lead">Une géométrie, quatre matières, un mouvement liquide. Choisis une matière, puis règle son intensité ou sa variante.</p>
         </div>
         <div className="toolbar">
           <div className="tool">
@@ -146,18 +148,19 @@ function SheetHead({ s, set }: { s: Settings; set: <K extends keyof Settings>(k:
               <Segmented label="Intensité du verre" items={LEVEL_ITEMS} value={s.glass} onChange={(v) => set("glass", v)} />
             </div>
           )}
+          {material === "glass" && (
+            <div className="tool">
+              <span className="label">Fond</span>
+              <Segmented label="Fond de test" items={BACKDROP_ITEMS} value={s.backdrop} onChange={(v) => set("backdrop", v)} />
+            </div>
+          )}
           {material === "technique" && (
             <div className="tool">
               <span className="label">Variante</span>
               <Segmented label="Variante technique" items={TECH_ITEMS} value={s.technique} onChange={(v) => set("technique", v)} />
             </div>
           )}
-          {material === "chrome" && (
-            <div className="tool">
-              <span className="label">Finition</span>
-              <Segmented label="Finition du chrome" items={FINISH_ITEMS} value={s.chrome} onChange={(v) => set("chrome", v)} />
-            </div>
-          )}
+
         </div>
       </div>
     </div>
@@ -377,24 +380,22 @@ function GlassCompare() {
   return (
     <section className="spec spec-full">
       <h2 className="spec-title">Verre · comparer les intensités</h2>
-      <div className="cmp">
-        <GlassLevelProvider value="subtil"><CompareColumn title="Subtil" note="Bord fin, peu de couleur. Pour les outils du quotidien."><DemoControls /></CompareColumn></GlassLevelProvider>
+      <div className="cmp cmp-4">
+        <GlassLevelProvider value="subtil"><CompareColumn title="Subtil" note="Bord fin, verre clair, peu de couleur."><DemoControls /></CompareColumn></GlassLevelProvider>
+        <GlassLevelProvider value="equilibre"><CompareColumn title="Équilibré" note="Contour et ombre de Subtil, fond givré d'Affirmé, interrupteur d'Expressif. Par défaut."><DemoControls /></CompareColumn></GlassLevelProvider>
         <GlassLevelProvider value="affirme"><CompareColumn title="Affirmé" note="Biseau épais, liseré lumineux, ombre douce."><DemoControls /></CompareColumn></GlassLevelProvider>
         <GlassLevelProvider value="expressif"><CompareColumn title="Expressif" note="Lentille épaisse, bords irisés, halo. Moments héros."><DemoControls /></CompareColumn></GlassLevelProvider>
       </div>
-      <p className="spec-note">Lisibilité tenue à tous les niveaux : voile minimal sous le texte, cartes et panneaux plafonnés à « Affirmé », retour à « Subtil » si le système demande plus de contraste, et pas de verre WebGL si le système demande moins de transparence.</p>
+      <p className="spec-note">Lisibilité tenue à tous les niveaux : voile minimal sous le texte, cartes et panneaux plafonnés à « Affirmé ». Passe le fond en « Aplat » pour tester sur une couleur unie, retour à « Subtil » si le système demande plus de contraste, et pas de verre WebGL si le système demande moins de transparence.</p>
     </section>
   );
 }
 function ChromeCompare() {
   return (
     <section className="spec spec-full">
-      <h2 className="spec-title">Chrome · comparer les finitions</h2>
-      <div className="cmp cmp-2">
-        <div data-chrome="poli"><CompareColumn title="Poli" note="Miroir, bandes nettes, reflet vif."><DemoControls icons /></CompareColumn></div>
-        <div data-chrome="satin"><CompareColumn title="Satiné" note="Métal brossé, double biseau, icônes gravées."><DemoControls icons /></CompareColumn></div>
-      </div>
-      <p className="spec-note">Survole le bouton : un reflet balaie le métal. Dans la barre d'icônes, l'icône choisie est enfoncée dans le métal. Texte et icônes gravés, contraste vérifié sur la bande la plus sombre.</p>
+      <h2 className="spec-title">Chrome satiné</h2>
+      <div className="cmp cmp-1"><CompareColumn title="Satiné" note="Métal brossé, double biseau, texte et icônes gravés. Bouton secondaire en métal clair."><DemoControls icons /></CompareColumn></div>
+      <p className="spec-note">Survole le bouton : un reflet balaie le métal. Dans la barre d'icônes, l'icône choisie est enfoncée dans le métal ; l'interrupteur est un creux où roule la bille.</p>
     </section>
   );
 }
@@ -510,7 +511,7 @@ function Foundations({ theme, material }: { theme: Theme; material: Material }) 
               <tr><td>Standard</td><td>Aplats, liseré 1 px, reflet interne</td><td>Partout, par défaut</td></tr>
               <tr><td>Verre</td><td>Réfraction WebGL en trois intensités (subtil, affirmé, expressif), givre au centre, bord net, voile minimal sous le texte, fond aurore</td><td>Contrôles, cartes, panneaux, bandeau figé. Texte long plafonné à « affirmé »</td></tr>
               <tr><td>Technique</td><td>Fond minéral, mono en capitales pour libellés et chiffres, orange de signal en aplat. Relief : surfaces en relief doux, creux pour pistes et appui. Trait : traits fins à l'encre, repères de coupe, états inversés, ombre portée dure</td><td>Toute l'interface ; même géométrie que les autres matières</td></tr>
-              <tr><td>Chrome</td><td>Deux finitions (poli, satiné) : bandes qui glissent avec le pointeur, double biseau, reflet qui balaie, texte et icônes gravés, curseur chrome</td><td>Ce qu'on touche (bouton principal, pouces, halo) et l'objet héros. Feuilles et cartes restent en Standard</td></tr>
+              <tr><td>Chrome</td><td>Finition satinée : métal brossé, bandes qui glissent avec le pointeur, double biseau, reflet qui balaie, texte et icônes gravés, curseur chrome</td><td>Ce qu'on touche (bouton principal, pouces, halo) et l'objet héros. Feuilles et cartes restent en Standard</td></tr>
             </tbody>
           </table>
         </div>
