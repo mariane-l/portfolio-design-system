@@ -48,7 +48,7 @@
       "name": "core",
       "type": "registry:lib",
       "title": "Fondations",
-      "description": "Jetons (couleurs, dimensions, trois matières), mouvement Liquide, branchement du verre, styles des composants.",
+      "description": "Jetons (couleurs, dimensions, quatre matières), mouvement Liquide, branchement du verre, styles des composants.",
       "dependencies": [
         "motion",
         "react@^19"
@@ -81,9 +81,14 @@
           "path": "src/components/components.css",
           "type": "registry:file",
           "target": "~/src/ds/components/components.css"
+        },
+        {
+          "path": "src/components/technique.css",
+          "type": "registry:file",
+          "target": "~/src/ds/components/technique.css"
         }
       ],
-      "docs": "Importe src/ds/tokens/tokens.css et src/ds/components/components.css une fois, et entoure l'app de <MaterialProvider> et <MotionScope>. Règles d'usage : src/ds/AGENTS.md."
+      "docs": "Importe src/ds/tokens/tokens.css, src/ds/components/components.css et src/ds/components/technique.css une fois, et entoure l'app de <MaterialProvider> et <MotionScope>. Règles d'usage : src/ds/AGENTS.md."
     },
     {
       "name": "agent-rules",

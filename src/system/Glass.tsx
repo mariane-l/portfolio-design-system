@@ -13,7 +13,9 @@ import { useMotion } from "./MotionScope";
      CSS de tokens.css reste visible.
    ============================================================ */
 
-export type Material = "standard" | "glass" | "chrome";
+export type Material = "standard" | "glass" | "chrome" | "technique";
+/** Variante de la matière Technique. */
+export type TechniqueVariant = "relief" | "trait";
 /** Intensité du verre : un réglage du système, pas d'un composant. */
 export type GlassLevel = "subtil" | "affirme" | "expressif";
 /** Finition du chrome. */

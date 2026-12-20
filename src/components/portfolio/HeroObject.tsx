@@ -2,7 +2,8 @@ import { useEffect, useId } from "react";
 import { motion, useMotionValue, useSpring, useTransform } from "motion/react";
 import { useMotion } from "../../system/MotionScope";
 
-export type Material = "standard" | "glass" | "chrome";
+import type { Material } from "../../system/Glass";
+export type { Material };
 
 /**
  * Objet héros : la flèche du curseur, l'outil du designer.
@@ -84,6 +85,18 @@ export function HeroObject({ material, size = 280 }: { material: Material; size?
           <g filter={`url(#${id}sh)`}>
             <path d={path} fill={`url(#${id}g)`} stroke="#FFFFFF" strokeOpacity=".9" strokeWidth="2.5" strokeLinejoin="round" />
             <path d={path} fill={`url(#${id}spec)`} opacity=".7" />
+          </g>
+        )}
+        {material === "technique" && (
+          <g fill="none" stroke="var(--ink)" strokeLinejoin="round">
+            {/* épure : contour, gabarit pointillé, repères de coupe, axe */}
+            <rect x="28" y="-2" width="206" height="296" strokeWidth="1" strokeDasharray="3 5" opacity=".45" />
+            {[[28, -2, 1, 1], [234, -2, -1, 1], [28, 294, 1, -1], [234, 294, -1, -1]].map(([x, y, sx, sy], i) => (
+              <path key={i} d={`M${x} ${y + 14 * sy} V${y} H${x + 14 * sx}`} strokeWidth="1.5" />
+            ))}
+            <path d={path} strokeWidth="2.5" />
+            <path d="M40 20 L218 163" strokeWidth="1" strokeDasharray="2 4" opacity=".5" />
+            <circle cx="40" cy="20" r="5" fill="var(--signal)" stroke="none" />
           </g>
         )}
         {material === "standard" && (

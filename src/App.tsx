@@ -1,6 +1,6 @@
 import { useEffect, useState, type ReactNode } from "react";
 import {
-  MotionScope, MOTION, MaterialProvider, useGlass, GlassLevelProvider, type GlassLevel, type ChromeFinish,
+  MotionScope, MOTION, MaterialProvider, useGlass, GlassLevelProvider, type GlassLevel, type ChromeFinish, type TechniqueVariant,
   Button, IconButton, Segmented, Switch, FolderTabs, Card, Panel, PanelSection, Drawer, Tag, Stepper, Stat,
   HeroObject, Hero, SectionHeader, ProjectGrid, CaseHeader, FigureRow, CompareSlider, MediaFrame, Quote, Insight,
   Toast, useToast, ContactBlock,
@@ -9,16 +9,21 @@ import { PROJECTS, WireBefore, WireAfter, WireFlow } from "./samples";
 import "./playground.css";
 
 type Theme = "light" | "dark";
-type Material = "standard" | "glass" | "chrome";
+type Material = "standard" | "glass" | "chrome" | "technique";
 type TabId = "composants" | "pages" | "mouvement" | "fondations";
 
-export type Settings = { tab: TabId; material: Material; theme: Theme; reduce: boolean; glass: GlassLevel; chrome: ChromeFinish };
-export const DEFAULTS: Settings = { tab: "composants", material: "standard", theme: "light", reduce: false, glass: "affirme", chrome: "satin" };
+export type Settings = { tab: TabId; material: Material; theme: Theme; reduce: boolean; glass: GlassLevel; chrome: ChromeFinish; technique: TechniqueVariant };
+export const DEFAULTS: Settings = { tab: "composants", material: "standard", theme: "light", reduce: false, glass: "affirme", chrome: "satin", technique: "relief" };
 
 const MATERIAL_ITEMS: { value: Material; label: string }[] = [
   { value: "standard", label: "Standard" },
   { value: "glass", label: "Verre" },
   { value: "chrome", label: "Chrome" },
+  { value: "technique", label: "Technique" },
+];
+const TECH_ITEMS: { value: TechniqueVariant; label: string }[] = [
+  { value: "relief", label: "Relief" },
+  { value: "trait", label: "Trait" },
 ];
 const LEVEL_ITEMS: { value: GlassLevel; label: string }[] = [
   { value: "subtil", label: "Subtil" },
@@ -39,6 +44,7 @@ export default function App({ initial }: { initial: Settings }) {
     r.dataset.theme = s.theme;
     r.dataset.material = s.material;
     r.dataset.chrome = s.chrome;
+    r.dataset.technique = s.technique;
     (window as any).claude?.hot?.snapshot?.(() => s);
   }, [s]);
 
@@ -62,6 +68,12 @@ export default function App({ initial }: { initial: Settings }) {
           <div className="field">
             <span className="label-ui">Intensité du verre</span>
             <Segmented fill label="Intensité du verre" items={LEVEL_ITEMS} value={s.glass} onChange={(v) => set("glass", v)} />
+          </div>
+        )}
+        {s.material === "technique" && (
+          <div className="field">
+            <span className="label-ui">Variante technique</span>
+            <Segmented fill label="Variante technique" items={TECH_ITEMS} value={s.technique} onChange={(v) => set("technique", v)} />
           </div>
         )}
         {s.material === "chrome" && (
@@ -119,9 +131,9 @@ function SheetHead({ s, set }: { s: Settings; set: <K extends keyof Settings>(k:
       {g.layer}
       <div className="head-row">
         <div>
-          <p className="label">Portfolio · base de composants v0.6</p>
+          <p className="label">Portfolio · base de composants v0.7</p>
           <h1 className="h-display">Design system</h1>
-          <p className="lead">Une géométrie, trois matières, un mouvement liquide. Bascule entre Standard, Verre et Chrome, puis règle l'intensité ou la finition.</p>
+          <p className="lead">Une géométrie, quatre matières, un mouvement liquide. Choisis une matière, puis règle son intensité, sa finition ou sa variante.</p>
         </div>
         <div className="toolbar">
           <div className="tool">
@@ -132,6 +144,12 @@ function SheetHead({ s, set }: { s: Settings; set: <K extends keyof Settings>(k:
             <div className="tool">
               <span className="label">Intensité</span>
               <Segmented label="Intensité du verre" items={LEVEL_ITEMS} value={s.glass} onChange={(v) => set("glass", v)} />
+            </div>
+          )}
+          {material === "technique" && (
+            <div className="tool">
+              <span className="label">Variante</span>
+              <Segmented label="Variante technique" items={TECH_ITEMS} value={s.technique} onChange={(v) => set("technique", v)} />
             </div>
           )}
           {material === "chrome" && (
@@ -491,6 +509,7 @@ function Foundations({ theme, material }: { theme: Theme; material: Material }) 
             <tbody>
               <tr><td>Standard</td><td>Aplats, liseré 1 px, reflet interne</td><td>Partout, par défaut</td></tr>
               <tr><td>Verre</td><td>Réfraction WebGL en trois intensités (subtil, affirmé, expressif), givre au centre, bord net, voile minimal sous le texte, fond aurore</td><td>Contrôles, cartes, panneaux, bandeau figé. Texte long plafonné à « affirmé »</td></tr>
+              <tr><td>Technique</td><td>Fond minéral, mono en capitales pour libellés et chiffres, orange de signal en aplat. Relief : surfaces en relief doux, creux pour pistes et appui. Trait : traits fins à l'encre, repères de coupe, états inversés, ombre portée dure</td><td>Toute l'interface ; même géométrie que les autres matières</td></tr>
               <tr><td>Chrome</td><td>Deux finitions (poli, satiné) : bandes qui glissent avec le pointeur, double biseau, reflet qui balaie, texte et icônes gravés, curseur chrome</td><td>Ce qu'on touche (bouton principal, pouces, halo) et l'objet héros. Feuilles et cartes restent en Standard</td></tr>
             </tbody>
           </table>

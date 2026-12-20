@@ -4,9 +4,10 @@ Base de composants React pour mon portfolio de product designer : calme,
 précise, beaucoup de vide, et un seul éclat par écran.
 
 - **Une géométrie** : rayons 9 / 12 / 16 / 24, hauteurs 38 / 32 / 28, partout.
-- **Trois matières** : Standard, Verre (réfraction WebGL, trois intensités),
+- **Quatre matières** : Standard, Verre (réfraction WebGL, trois intensités),
   Chrome (finitions poli et satiné, réservé à ce qu'on touche). Seuls des
-  jetons changent, jamais les formes. Contraste du texte mesuré ≥ 4,5:1.
+  jetons changent, jamais les formes. Technique (neumorphique ou brutaliste,
+  variantes relief et trait). Contraste du texte mesuré ≥ 4,5:1.
 - **Un mouvement** : « Liquide », ressorts souples, matière qui s'étire et capte la lumière.
 - **Deux thèmes** : clair et sombre.
 
