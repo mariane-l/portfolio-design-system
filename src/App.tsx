@@ -124,7 +124,7 @@ function Chapters({ s, set, head, settings, commands, cmdk, setCmdk }: {
         after={settings}
         sheetHead={head}
         tabs={[
-          { value: "composants", label: "Composants", content: <Components material={s.material} theme={s.theme} onTheme={(t) => set("theme", t)} onPalette={() => setCmdk(true)} /> },
+          { value: "composants", label: "Composants", content: <Components theme={s.theme} onTheme={(t) => set("theme", t)} onPalette={() => setCmdk(true)} /> },
           { value: "pages", label: "Pages", content: <Pages material={s.material} /> },
           { value: "fondations", label: "Fondations", content: <Foundations theme={s.theme} material={s.material} /> },
         ]}
@@ -140,7 +140,7 @@ function PlaygroundHead({ s, set }: { s: Settings; set: <K extends keyof Setting
   const material = s.material;
   return (
     <SheetHead
-      kicker="Portfolio · base de composants v0.12"
+      kicker="Portfolio · base de composants v0.13"
       title="Design system"
       lead="Une géométrie, quatre matières, un mouvement liquide. Choisis une matière ; le verre s'adapte au thème."
       actions={<>
@@ -196,7 +196,7 @@ function Section({ id, title, intro }: { id: string; title: string; intro: strin
   );
 }
 
-function Components({ material, theme, onTheme, onPalette }: { material: Material; theme: Theme; onTheme: (t: Theme) => void; onPalette: () => void }) {
+function Components({ theme, onTheme, onPalette }: { theme: Theme; onTheme: (t: Theme) => void; onPalette: () => void }) {
   const n = NOTES;
   const toast = useToast();
   const [view, setView] = useState<"liste" | "grille" | "carte">("grille");
@@ -217,8 +217,6 @@ function Components({ material, theme, onTheme, onPalette }: { material: Materia
 
   return (
     <div className="grid">
-      {material === "glass" && <GlassCompare />}
-      {material === "chrome" && <ChromeCompare />}
 
       <Section id="sec-actions" title="Actions et choix" intro="Ce qu'on touche : agir, choisir, avancer." />
       <Spec title="Boutons" note={n.btn}>
@@ -530,49 +528,6 @@ function MicroSpecs({ theme, onTheme }: { theme: Theme; onTheme: (t: Theme) => v
 }
 
 /* Comparateurs : les mêmes contrôles, côte à côte, à chaque niveau. */
-function CompareColumn({ title, note, children }: { title: string; note: string; children: ReactNode }) {
-  return (
-    <div className="cmp-col">
-      <div className="cmp-head"><span className="cmp-title">{title}</span><span className="caption">{note}</span></div>
-      <div className="cmp-stage">{children}</div>
-    </div>
-  );
-}
-function DemoControls({ icons = false }: { icons?: boolean }) {
-  const [v, setV] = useState<"a" | "b" | "c">("b");
-  const [t, setT] = useState<"back" | "add" | "home">("add");
-  const [on, setOn] = useState(true);
-  return (
-    <>
-      <div className="row"><Button icon={<PlayIcon />}>Explorer</Button><Button variant="secondary">Annuler</Button></div>
-      {icons ? (
-        <Segmented label="Barre d'outils" value={t} onChange={setT}
-          items={[{ value: "back", icon: <BackIcon />, ariaLabel: "Retour" }, { value: "add", icon: <PlusIcon />, ariaLabel: "Ajouter" }, { value: "home", icon: <RingIcon />, ariaLabel: "Accueil" }]} />
-      ) : (
-        <Segmented label="Vue" value={v} onChange={setV} items={[{ value: "a", label: "Liste" }, { value: "b", label: "Grille" }, { value: "c", label: "Carte" }]} />
-      )}
-      <div className="cmp-switch"><Switch label="Option" checked={on} onChange={setOn} /></div>
-    </>
-  );
-}
-function GlassCompare() {
-  return (
-    <section className="spec spec-full">
-      <h2 className="spec-title">Verre · un réglage par thème</h2>
-      <div className="cmp cmp-1"><CompareColumn title="Verre" note="Clair : équilibré (contour et ombre fins, fond givré), interrupteurs en expressif. Sombre : expressif partout. Change de thème dans les réglages pour comparer."><DemoControls /></CompareColumn></div>
-      <p className="spec-note">Lisibilité tenue dans les deux thèmes : voile et givre minimaux sous le texte, verre sombre plus dense, verre sobre si le système demande plus de contraste, pas de verre WebGL s'il demande moins de transparence. Passe le fond en « Aplat » pour tester sur une couleur unie.</p>
-    </section>
-  );
-}
-function ChromeCompare() {
-  return (
-    <section className="spec spec-full">
-      <h2 className="spec-title">Chrome satiné</h2>
-      <div className="cmp cmp-1"><CompareColumn title="Satiné" note="Métal brossé, double biseau, texte et icônes gravés. Bouton secondaire en métal clair."><DemoControls icons /></CompareColumn></div>
-      <p className="spec-note">Survole le bouton : un reflet balaie le métal. Dans la barre d'icônes, l'icône choisie est enfoncée dans le métal ; l'interrupteur est un creux où roule la bille.</p>
-    </section>
-  );
-}
 
 function MotionDoc() {
   const [v, setV] = useState<"a" | "b" | "c">("a");
@@ -729,8 +684,6 @@ function LinkIcon() { return I("M6.5 9.5l3-3M7 4.5l1-1a2.5 2.5 0 0 1 3.5 3.5l-1 
 function MailIcon() { return I("M2.5 4.5h11v7h-11zM2.5 4.5l5.5 4 5.5-4"); }
 function MinusIcon() { return I("M3.5 8h9"); }
 function PlusIcon() { return I("M8 3.5v9M3.5 8h9"); }
-function BackIcon() { return I("M10 3.5L5.5 8l4.5 4.5"); }
-function RingIcon() { return <svg width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" strokeWidth="1.8"><circle cx="8" cy="8" r="4.5" /></svg>; }
 function DotsIcon() {
   return <svg width="20" height="20" viewBox="0 0 20 20" fill="currentColor"><circle cx="4.5" cy="10" r="1.7" /><circle cx="10" cy="10" r="1.7" /><circle cx="15.5" cy="10" r="1.7" /></svg>;
 }

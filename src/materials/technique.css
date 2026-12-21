@@ -1,16 +1,5 @@
-/* ============================================================
-   Matière Technique : un mélange de neumorphisme et de brutalisme.
-   Deux variantes (data-technique sur <html>) :
-     relief : surfaces en relief doux, creux pour les pistes et l'appui ;
-     trait  : traits fins à l'encre, repères de coupe, états inversés.
-   Socle commun : fond minéral, mono en capitales pour libellés et
-   chiffres, un seul orange de signal (en aplat, jamais en texte fin).
-   Même géométrie que les autres matières : seuls les jetons et les
-   effets changent.
-   ============================================================ */
-
-[data-material="technique"] {
-  --bg: #E3E4E0;
+/* Matière Technique : neumorphisme + brutalisme. Variantes data-technique="relief" | "trait". */
+[data-material="technique"] { --bg: #E3E4E0;
   --sheet: #E3E4E0;
   --sheet2: #D8D9D4;
   --rim: rgba(20, 20, 20, .26);
@@ -45,10 +34,8 @@
   --surf-rim: var(--rim);
   --surf-hair: var(--edge);
   --edge-grad: none;
-  color-scheme: light;
-}
-[data-theme="dark"][data-material="technique"] {
-  --bg: #1F201E;
+  color-scheme: light; }
+[data-theme="dark"][data-material="technique"] { --bg: #1F201E;
   --sheet: #1F201E;
   --sheet2: #262725;
   --rim: rgba(236, 236, 232, .22);
@@ -66,14 +53,10 @@
   --nm-dark: rgba(0, 0, 0, .55);
   --nm-dark-strong: rgba(0, 0, 0, .7);
   --nm-convex: linear-gradient(145deg, #2A2B29, #191A18);
-  color-scheme: dark;
-}
-[data-material="technique"], [data-material="technique"] body { background: var(--bg); }
-
-/* --- Socle commun : la voix « technique » --- */
-[data-material="technique"] :is(.btn, .seg-item, .chap-label, .tag, .overline, .spec-title, .label, .step-label, .sw-label, .card-top, .pcard-meta, .case-meta dt, .compare-label, .toast) {
-  font-family: var(--font-mono); text-transform: uppercase; letter-spacing: .04em;
-}
+  color-scheme: dark; }
+[data-material="technique"],
+[data-material="technique"] body { background: var(--bg); }
+[data-material="technique"] :is(.btn, .seg-item, .chap-label, .tag, .overline, .spec-title, .label, .step-label, .sw-label, .card-top, .pcard-meta, .case-meta dt, .compare-label, .toast) { font-family: var(--font-mono); text-transform: uppercase; letter-spacing: .04em; }
 [data-material="technique"] :is(.btn, .seg-item) { font-size: 12px; }
 [data-material="technique"] :is(.label, .spec-title, .case-meta dt) { font-size: 11px; font-weight: 500; letter-spacing: .08em; }
 [data-material="technique"] :is(.stat-n, .step-n, .chap-num, .inert, .figure .stat-n) { font-family: var(--font-mono); letter-spacing: -.02em; }
@@ -81,23 +64,18 @@
 [data-material="technique"] .btn-primary .btn-icon { color: var(--signal); }
 [data-material="technique"] .sw[data-state="checked"] { background: var(--signal); }
 [data-material="technique"] .tag-accent { color: var(--ink); background: var(--acc-tint); }
-
-/* ============================================================
-   Variante Relief (dominante neumorphique)
-   ============================================================ */
-[data-technique="relief"][data-material="technique"] {
-  --card-shadow: var(--nm-up);
+[data-technique="relief"][data-material="technique"] { --card-shadow: var(--nm-up);
   --pop-shadow: var(--nm-up), 0 0 0 1px var(--edge);
   --drawer-shadow: var(--nm-up), 0 0 0 1px var(--edge);
   --thumb: var(--bg);
   --thumb-shadow: var(--nm-up-sm);
   --track: var(--bg);
-  --track-shadow: var(--nm-down-sm);
-}
+  --track-shadow: var(--nm-down-sm); }
 [data-technique="relief"][data-material="technique"] .sheet { box-shadow: 0 0 0 1px var(--edge); }
 [data-material="technique"][data-technique="relief"] .btn-primary,
 [data-material="technique"][data-technique="relief"] .btn-secondary { background: var(--bg); color: var(--ink); box-shadow: var(--nm-up-sm); font-weight: 600; }
-[data-material="technique"][data-technique="relief"] .btn-primary:hover, [data-material="technique"][data-technique="relief"] .btn-secondary:hover { box-shadow: var(--nm-up); }
+[data-material="technique"][data-technique="relief"] .btn-primary:hover,
+[data-material="technique"][data-technique="relief"] .btn-secondary:hover { box-shadow: var(--nm-up); }
 [data-material="technique"][data-technique="relief"] .btn:active:not(:disabled) { box-shadow: var(--nm-down-sm); }
 [data-material="technique"][data-technique="relief"] .btn::before { display: none; }
 [data-material="technique"][data-technique="relief"] .iconbtn:hover { background: var(--bg); box-shadow: var(--nm-up-sm); }
@@ -124,12 +102,7 @@
 [data-material="technique"][data-technique="relief"] .compare-handle { background: var(--bg); box-shadow: var(--nm-up); }
 [data-material="technique"][data-technique="relief"] .figure { box-shadow: var(--nm-down); background: var(--bg); }
 [data-material="technique"][data-technique="relief"] .pcard-cover { box-shadow: var(--nm-down-sm); }
-
-/* ============================================================
-   Variante Trait (dominante brutaliste)
-   ============================================================ */
-[data-technique="trait"][data-material="technique"] {
-  --card-shadow: 0 0 0 1px var(--ink);
+[data-technique="trait"][data-material="technique"] { --card-shadow: 0 0 0 1px var(--ink);
   --pop-shadow: 0 0 0 1px var(--ink), 5px 5px 0 var(--ink);
   --drawer-shadow: 0 0 0 1px var(--ink), 6px 6px 0 var(--ink);
   --thumb: var(--ink);
@@ -137,18 +110,14 @@
   --track: transparent;
   --track-shadow: inset 0 0 0 1px var(--ink);
   --surf-rim: var(--ink);
-  --rim: var(--ink);
-}
-/* repères de coupe aux quatre coins (cartes, figures) */
-[data-material="technique"][data-technique="trait"] :is(.card, .figure) {
-  --cm: linear-gradient(var(--ink), var(--ink));
+  --rim: var(--ink); }
+[data-material="technique"][data-technique="trait"] :is(.card, .figure) { --cm: linear-gradient(var(--ink), var(--ink));
   background:
     var(--cm) top 7px left 7px / 9px 1px no-repeat, var(--cm) top 7px left 7px / 1px 9px no-repeat,
     var(--cm) top 7px right 7px / 9px 1px no-repeat, var(--cm) top 7px right 7px / 1px 9px no-repeat,
     var(--cm) bottom 7px left 7px / 9px 1px no-repeat, var(--cm) bottom 7px left 7px / 1px 9px no-repeat,
     var(--cm) bottom 7px right 7px / 9px 1px no-repeat, var(--cm) bottom 7px right 7px / 1px 9px no-repeat,
-    var(--bg);
-}
+    var(--bg); }
 [data-material="technique"][data-technique="trait"] .card-int:hover { box-shadow: 0 0 0 1px var(--ink), 4px 4px 0 var(--ink); }
 [data-material="technique"][data-technique="trait"] .card-int:active { box-shadow: 0 0 0 1px var(--ink); }
 [data-material="technique"][data-technique="trait"] .card-accent { box-shadow: 0 0 0 1px var(--ink), inset 0 4px 0 var(--signal); }
@@ -176,10 +145,10 @@
 [data-material="technique"][data-technique="trait"] .chap-tab[data-on="true"] .chap-num { background: var(--ink); color: var(--bg); }
 [data-material="technique"][data-technique="trait"] .compare-handle { background: var(--ink); color: var(--bg); box-shadow: none; }
 [data-material="technique"][data-technique="trait"] .compare-line { background: var(--ink); }
-[data-material="technique"][data-technique="trait"] .panel-sec + .panel-sec, [data-material="technique"][data-technique="trait"] .drawer-head { border-color: var(--ink); }
+[data-material="technique"][data-technique="trait"] .panel-sec + .panel-sec,
+[data-material="technique"][data-technique="trait"] .drawer-head { border-color: var(--ink); }
 [data-material="technique"][data-technique="trait"] .pcard-cover { box-shadow: inset 0 0 0 1px var(--ink); }
 [data-material="technique"][data-technique="trait"] .insight::before { width: 4px; background: var(--signal); }
-
-/* état activé : toujours après les règles de base de l'interrupteur */
 [data-material="technique"][data-technique="relief"] .sw[data-state="checked"] { background: var(--signal); box-shadow: inset 3px 3px 6px rgba(120, 30, 10, .45), inset -2px -2px 5px rgba(255, 190, 170, .5), inset 0 0 0 1px rgba(120, 30, 10, .25); }
 [data-material="technique"][data-technique="trait"] .sw[data-state="checked"] { background: var(--signal); }
+[data-material="technique"] .ptrans-veil { background: var(--signal, var(--acc)); }

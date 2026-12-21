@@ -4,7 +4,6 @@ import * as Hover from "@radix-ui/react-hover-card";
 import { AnimatePresence, motion, useMotionValue, useSpring, useScroll, useMotionValueEvent } from "motion/react";
 import { useMotion } from "../../system/MotionScope";
 import { useGlass, useMaterial, useTheme } from "../../system/Glass";
-import { sweepFrom, sweepPage } from "../../vendor/liquid-glass/glass-sweep";
 import { Button, IconButton, type ButtonProps } from "../Button";
 
 /* ============================================================
@@ -21,6 +20,7 @@ const finePointer = () => typeof window !== "undefined" && window.matchMedia("(h
    ------------------------------------------------------------ */
 export function Tooltip({ content, children, side = "top" }: { content: ReactNode; children: ReactElement; side?: "top" | "bottom" | "left" | "right" }) {
   const m = useMotion();
+  const g = useGlass("float");
   const [open, setOpen] = useState(false);
   return (
     <Tip.Provider delayDuration={400} skipDelayDuration={200}>
@@ -30,10 +30,11 @@ export function Tooltip({ content, children, side = "top" }: { content: ReactNod
           {open && (
             <Tip.Portal forceMount>
               <Tip.Content forceMount side={side} sideOffset={8} asChild>
-                <motion.div className="tip" initial={{ opacity: 0, scale: 0.92, y: side === "top" ? 4 : -4 }}
+                <motion.div className="tip" {...g.host} initial={{ opacity: 0, scale: 0.92, y: side === "top" ? 4 : -4 }}
                   animate={{ opacity: 1, scale: 1, y: 0 }} exit={{ opacity: 0, transition: { duration: 0.1 } }} transition={m.spring}
                   style={{ transformOrigin: "var(--radix-tooltip-content-transform-origin)" }}>
-                  {content}
+                  {g.layer}
+                  <span className="tip-t">{content}</span>
                 </motion.div>
               </Tip.Content>
             </Tip.Portal>
@@ -224,10 +225,15 @@ export function usePageTurn() {
   const material = useMaterial();
   const theme = useTheme();
   const m = useMotion();
+  // Le module de la vague n'est chargé qu'en verre ; on le prépare dès que la matière l'exige.
+  const [sweep, setSweep] = useState<typeof import("../../vendor/liquid-glass/glass-sweep") | null>(null);
+  useEffect(() => {
+    if (material === "glass" && !sweep) import("../../vendor/liquid-glass/glass-sweep").then(setSweep);
+  }, [material, sweep]);
   return useCallback((change: () => void, from?: Element | null) => {
-    if (material === "glass" && !m.reduce) {
-      const ok = sweepPage({
-        ...(from ? sweepFrom(from, "center") : { at: { x: window.innerWidth / 2, y: 0 }, from: "top" as const }),
+    if (material === "glass" && !m.reduce && sweep) {
+      const ok = sweep.sweepPage({
+        ...(from ? sweep.sweepFrom(from, "center") : { at: { x: window.innerWidth / 2, y: 0 }, from: "top" as const }),
         under: null,
         colors: SWEEP_SABLE[theme],
         tune: { gather: 420 },
@@ -237,7 +243,7 @@ export function usePageTurn() {
       if (ok) return;
     }
     change();
-  }, [material, theme, m.reduce]);
+  }, [material, theme, m.reduce, sweep]);
 }
 
 export function PageTransition({ id, children, variant = "voile" }: { id: string; children: ReactNode; variant?: "voile" | "fondu" }) {

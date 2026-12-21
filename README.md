@@ -4,10 +4,12 @@ Base de composants React pour mon portfolio de product designer : calme,
 précise, beaucoup de vide, et un seul éclat par écran.
 
 - **Une géométrie** : rayons 9 / 12 / 16 / 24, hauteurs 38 / 32 / 28, partout.
-- **Quatre matières** : Standard, Verre (liquid glass complet : réfraction WebGL, lentille, vague Sweep),
-  Chrome (métal pour ce qu'on touche, film rayon X néon pour le reste). Seuls des
-  jetons changent, jamais les formes. Technique (neumorphique ou brutaliste,
-  variantes relief et trait). Contraste du texte mesuré ≥ 4,5:1.
+- **Quatre matières**, un fichier chacune dans `src/materials/` : Standard,
+  Verre (liquid glass maximaliste : tout en verre épais, réfraction WebGL,
+  lentille, vague Sweep ; moteur chargé seulement en Verre), Chrome (métal pour
+  ce qu'on touche, film rayon X néon pour tout le reste, images en
+  radiographie), Technique (neumorphique ou brutaliste, variantes relief et
+  trait). Les formes ne changent jamais. Contraste du texte mesuré ≥ 5:1.
 - **Un mouvement** : « Liquide », ressorts souples, matière qui s'étire et capte la lumière.
 - **Deux thèmes** : clair et sombre.
 
@@ -63,7 +65,8 @@ npx shadcn@latest build   # valide le registry et régénère public/r (à commi
 
 ```
 src/
-  tokens/tokens.css     couleurs, dimensions, matières, durées
+  tokens/tokens.css     couleurs, dimensions, durées (Standard)
+  materials/            glass.css, chrome.css, technique.css : tout ce qui est propre à une matière
   tokens/motion.ts      jetons du mouvement Liquide
   system/MotionScope    racine du mouvement (réduction des animations)
   system/Glass.tsx      matière courante + branchement du verre WebGL
