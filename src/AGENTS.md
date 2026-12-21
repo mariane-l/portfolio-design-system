@@ -12,10 +12,7 @@ tout au même niveau.
 ## Installer et brancher
 
 ```tsx
-import "./ds/tokens/tokens.css";
-import "./ds/components/components.css";
-import "./ds/components/technique.css";
-import { MaterialProvider, MotionScope } from "./ds/components";
+import { MaterialProvider, MotionScope } from "./ds/components"; // importe aussi tout le CSS
 
 <MaterialProvider value="standard">      {/* "standard" | "glass" | "chrome" | "technique" */}
   <MotionScope>…</MotionScope>
@@ -24,7 +21,7 @@ import { MaterialProvider, MotionScope } from "./ds/components";
 
 Pose aussi `data-theme`, `data-material` et `data-technique` sur `<html>`
 (voir « Modes » plus bas). En matière Verre, le fond aurore est posé
-automatiquement sur `<body>` par `components.css` : n'ajoute jamais de fond
+automatiquement sur `<body>` par `materials/glass.css` : n'ajoute jamais de fond
 en `position: fixed` ni en pseudo-élément, le moteur de verre ne les voit pas
 correctement (un élément fixe est peint par-dessus tout le contenu réfracté).
 Dans les fonds que le verre doit réfracter, écris les couleurs en clair
@@ -106,50 +103,41 @@ pas de capitales en dur dans le texte.
 
 ## Matières
 
-- **Standard** : par défaut.
-- **Verre** : liquid glass complet. Plus aucune surface opaque : la feuille
-  est une vitre givrée sur l'aurore, panneaux, onglets, étiquettes et pistes
-  sont du verre ; ce qui se touche ou flotte est réfracté par le moteur WebGL.
-  Deux couches de verre au maximum. Le texte long reste sur un verre dense.
-  Bascule segmentée et stepper : la sélection est la **lentille** du moteur
-  (`GlassLens`) ; en passant d'une option à l'autre elle se détache, grossit et
-  plie ce qu'elle traverse, puis se repose. Changement de page : la vague
-  **Sweep** du moteur (`usePageTurn()`), qui part du bouton pressé.
-  Un réglage par thème, rien à choisir : en **clair**, verre équilibré
-  (bord fin, fond givré, ombre légère) et interrupteurs en verre expressif ;
-  en **sombre**, verre expressif partout (lentille épaisse, bords irisés,
-  voile plus dense). Le thème est lu sur `<html>` (`useTheme()`).
-  Garde-fous automatiques : voile et givre minimaux sous le texte, verre sombre
-  plus dense, optique réduite et voile ≥ 0,8 si `prefers-contrast: more`, pas
-  de verre WebGL si `prefers-reduced-transparency`. Contraste mesuré ≥ 5:1
-  en clair et en sombre, sur fond riche et sur aplat.
-  Pour une nouvelle surface : `useGlass("control" | "lens" | "thumb" | "halo" | "card" | "band" | "float")`,
-  hôte avec `{...g.host}` et `{g.layer}` en premier enfant.
-  Le verre se pose sur ce qui a quelque chose à réfracter : jamais en cadre
-  autour d'une image, toujours en plaque posée dessus (légende de la carte
-  projet, texte de `NextProject`, étiquettes de l'avant / après, barre
-  d'adresse du navigateur). Ce qui flotte (en-tête de site, palette, menu,
-  aperçu de lien, retour en haut) est en verre WebGL ; les blocs de texte
-  (chiffres, encart, témoignage, contact) en verre dense. Pas de verre WebGL
-  sur le bandeau de page. Contraste mesuré sur les plaques : ≥ 5,7:1.
-- **Chrome** : deux matières qui se répondent. Le **métal** pour ce qu'on
-  touche (bouton principal, pouces, halo, poignée, barre d'icônes, indicateurs)
-  et l'objet héros. Le **film rayon X** pour tout le reste (feuille, cartes,
-  panneaux, pistes, étiquettes) : translucide, bleuté, plus dense au centre,
-  éclairé par ses bords (liseré néon, halo intérieur), grain fin ; film bleu
-  acier sur fond pâle en clair, film cyan lumineux sur noir en sombre. Jetons
-  `--xr-*` et `--surf-*` sous `[data-material="chrome"]`. Changement de page :
-  une lame de métal poli traverse la zone (`PageTransition`). Finition unique : **satiné**, traité comme un reflet
-  d'environnement (ciel clair, horizon sombre, sol) avec un éclat qui suit le
-  pointeur (`--gx`). La zone du texte reste claire en clair et sombre en
-  sombre : contraste mesuré ≥ 8:1 sur le métal, ≥ 5:1 sur le film. Le bouton secondaire est en métal doux.
-  Une bascule d'icônes seules devient une barre d'icônes en métal, l'icône choisie
-  enfoncée ; l'interrupteur est un creux où roule une bille. Ce qui indique
-  est aussi en métal : pastille de lien actif, repère du sommaire, barre de
-  lecture, cadre du téléphone. Les cartes gardent un liseré de métal discret.
-  En clair, le métal reste doux (reflet réaliste, pas de grain) ; en sombre,
-  il est plus contrasté.
+**Un fichier par matière, rien ailleurs.** Les composants (`components/**/*.css`)
+ne connaissent que les jetons (`--surf-*`, `--track`, `--thumb`, `--edge-grad`…).
+Tout ce qui est propre à une matière vit dans `src/materials/glass.css`,
+`chrome.css` ou `technique.css`. Pour décliner un composant nouveau dans une
+matière, écris dans ce fichier-là, et dans aucun autre.
 
+- **Standard** : par défaut.
+- **Verre · liquid glass maximaliste.** Tout est verre, rien n'est opaque, tout
+  a une épaisseur. Recette d'une surface : remplissage translucide, flou saturé,
+  biseau (lumière en haut, rebond en bas), liseré irisé (`--edge-grad`), ombre
+  teintée. Ce qui se touche ou flotte est en plus réfracté par le moteur WebGL
+  (`useGlass`) : boutons, icônes, cartes, accordéon, infobulle, en-tête, palette,
+  menus, plaques sur image. Bascule segmentée et stepper : la sélection est la
+  **lentille** du moteur (`GlassLens`), qui se détache, grossit et plie ce
+  qu'elle traverse. Changement de page : la vague **Sweep** (`usePageTurn()`).
+  Le décor compte : aurore vive et trame fine que le verre tord. Titres et
+  chiffres prennent un reflet. Sur une image, le verre est une plaque posée
+  dessus, jamais un cadre autour. Le moteur n'est chargé qu'en Verre.
+  Garde-fous : voile minimal sous le texte, `prefers-contrast` (verre dense,
+  sans reflet), `prefers-reduced-transparency` (pas de verre). Contraste
+  mesuré ≥ 5:1.
+- **Chrome · métal + film rayon X, maximaliste.** Deux matières, et rien d'autre.
+  Le **métal** pour tout ce qu'on touche ou qui indique : boutons (plein ou
+  doux), icônes, touches, pistes usinées, bille de l'interrupteur, pièces du
+  stepper, étiquettes neutres, barre de lecture, repère du sommaire, poignée,
+  téléphone ; titres et grands chiffres en métal poli. Le **film rayon X** pour
+  tout le reste : feuille, onglets, cartes, panneaux. Translucide, bleuté, plus
+  dense au centre, éclairé par ses bords (liseré néon, halo), grain fin ; les
+  étiquettes de sens sont du film qui luit de leur couleur ; au survol, un
+  balayage de scanner traverse la carte. Les images deviennent des
+  radiographies et retrouvent leur couleur au survol (avant / après :
+  l'avant reste en radiographie). Clair : film bleu acier sur table lumineuse ;
+  sombre : film cyan sur scanner noir. Changement de page : une lame de métal
+  poli traverse la zone. Contraste mesuré ≥ 5:1 sur le film, ≥ 3:1 pour les
+  titres en métal (grand texte).
 - **Technique** : mélange de neumorphisme et de brutalisme, pour toute
   l'interface. Fond minéral, mono en capitales, un seul orange de signal
   (`--signal`) en aplat, jamais en texte fin (le texte orange utilise `--acc`).

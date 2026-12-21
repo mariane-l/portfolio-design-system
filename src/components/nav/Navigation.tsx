@@ -280,6 +280,7 @@ export function Toc({ items, title = "Sommaire" }: { items: { id: string; label:
    ------------------------------------------------------------ */
 export function Accordion({ items, multiple = false }: { items: { value: string; title: ReactNode; content: ReactNode }[]; multiple?: boolean }) {
   const m = useMotion();
+  const g = useGlass("card", { tint: 0.7 });
   const [open, setOpen] = useState<string[]>([]);
   const body = (it: (typeof items)[number]) => (
     <AnimatePresence initial={false}>
@@ -307,9 +308,9 @@ export function Accordion({ items, multiple = false }: { items: { value: string;
     </Acc.Item>
   ));
   return multiple ? (
-    <Acc.Root type="multiple" value={open} onValueChange={setOpen} className="acc edge">{list}</Acc.Root>
+    <Acc.Root type="multiple" value={open} onValueChange={setOpen} className="acc edge" {...g.host}>{g.layer}{list}</Acc.Root>
   ) : (
-    <Acc.Root type="single" collapsible value={open[0] ?? ""} onValueChange={(v) => setOpen(v ? [v] : [])} className="acc edge">{list}</Acc.Root>
+    <Acc.Root type="single" collapsible value={open[0] ?? ""} onValueChange={(v) => setOpen(v ? [v] : [])} className="acc edge" {...g.host}>{g.layer}{list}</Acc.Root>
   );
 }
 

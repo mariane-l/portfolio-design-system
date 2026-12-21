@@ -1,6 +1,5 @@
 import "../tokens/tokens.css";
 import "./components.css";
-import "./technique.css";
 
 export { MotionScope, useMotion } from "../system/MotionScope";
 export { MOTION, type Motion } from "../tokens/motion";
@@ -28,3 +27,8 @@ import "./showcase/showcase.css";
 export { Gallery, Lightbox, type GalleryItem, ImpactStat, DeviceMockup, Testimonial } from "./showcase/Showcase";
 import "./micro/micro.css";
 export { Tooltip, LinkPreview, Magnetic, MagneticButton, CustomCursor, ThemeToggle, BackToTop, PageTransition, usePageTurn } from "./micro/Micro";
+
+/* Les matières viennent en dernier : chacune tient dans un seul fichier. */
+import "../materials/glass.css";
+import "../materials/chrome.css";
+import "../materials/technique.css";

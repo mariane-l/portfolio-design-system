@@ -2,8 +2,7 @@ import { useId, type ReactNode } from "react";
 import * as ToggleGroup from "@radix-ui/react-toggle-group";
 import { motion } from "motion/react";
 import { useMotion } from "../system/MotionScope";
-import { useGlass } from "../system/Glass";
-import { GlassLens } from "../vendor/liquid-glass/glass-lens";
+import { GlassLens, useGlass } from "../system/Glass";
 
 export type SegmentedItem<V extends string> = { value: V; label?: ReactNode; icon?: ReactNode; ariaLabel?: string };
 

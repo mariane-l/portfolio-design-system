@@ -1,9 +1,8 @@
 import { Fragment, useEffect, useId, useRef, useState, type ReactNode } from "react";
 import * as ToggleGroup from "@radix-ui/react-toggle-group";
-import { GlassLens } from "../vendor/liquid-glass/glass-lens";
 import { animate, motion, useInView } from "motion/react";
 import { useMotion } from "../system/MotionScope";
-import { useGlass } from "../system/Glass";
+import { GlassLens, useGlass } from "../system/Glass";
 
 /** Étiquette ronde, 12 / 600. Toujours un libellé, jamais la couleur seule. */
 export function Tag({ children, tone = "neutral", icon }: { children: ReactNode; tone?: "neutral" | "accent" | "risk" | "opp"; icon?: ReactNode }) {

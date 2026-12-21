@@ -73,7 +73,7 @@
       "name": "core",
       "type": "registry:lib",
       "title": "Fondations",
-      "description": "Jetons (couleurs, dimensions, quatre matières), mouvement Liquide, branchement du verre, styles des composants.",
+      "description": "Jetons, mouvement, branchement du verre et les trois matières (un fichier chacune : glass.css, chrome.css, technique.css).",
       "dependencies": [
         "motion",
         "react@^19"
@@ -108,9 +108,19 @@
           "target": "~/src/ds/components/components.css"
         },
         {
-          "path": "src/components/technique.css",
+          "path": "src/materials/glass.css",
           "type": "registry:file",
-          "target": "~/src/ds/components/technique.css"
+          "target": "~/src/ds/materials/glass.css"
+        },
+        {
+          "path": "src/materials/chrome.css",
+          "type": "registry:file",
+          "target": "~/src/ds/materials/chrome.css"
+        },
+        {
+          "path": "src/materials/technique.css",
+          "type": "registry:file",
+          "target": "~/src/ds/materials/technique.css"
         }
       ],
       "docs": "Importe src/ds/tokens/tokens.css, src/ds/components/components.css et src/ds/components/technique.css une fois, et entoure l'app de <MaterialProvider> et <MotionScope>. Règles d'usage : src/ds/AGENTS.md."

@@ -1,6 +1,8 @@
 # Travailler dans ce dépôt
 
 - Les règles d'usage du design system sont dans `src/AGENTS.md` : lis-les d'abord.
+- Une matière = un fichier (`src/materials/glass.css`, `chrome.css`, `technique.css`).
+  N'écris jamais de règle `[data-material=…]` ailleurs.
 - `src/vendor/liquid-glass/` est un moteur tiers (MIT) : ne pas le modifier.
   Pour le mettre à jour, recopier ses huit fichiers (liste dans son README) depuis bilalgursen/liquid-glass
   et noter le commit dans `VERSION.txt`.

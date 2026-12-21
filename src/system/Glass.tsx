@@ -1,6 +1,14 @@
-import { createContext, useContext, useEffect, useState, type ReactNode } from "react";
-import { GlassLayer, type GlassOptics, type GlassLayerProps } from "../vendor/liquid-glass/glass-layer";
+import { createContext, lazy, Suspense, useContext, useEffect, useState, type ReactNode } from "react";
+import type { GlassOptics, GlassLayerProps } from "../vendor/liquid-glass/glass-layer";
 import { useMotion } from "./MotionScope";
+
+/* Le moteur (≈ 10 000 lignes) n'est chargé qu'en matière Verre. */
+const GlassLayer = lazy(() => import("../vendor/liquid-glass/glass-layer").then((m) => ({ default: m.GlassLayer })));
+const GlassLensImpl = lazy(() => import("../vendor/liquid-glass/glass-lens").then((m) => ({ default: m.GlassLens })));
+/** La lentille qui voyage entre les options (bascule, stepper), chargée à la demande. */
+export function GlassLens({ value }: { value: string | number }) {
+  return <Suspense fallback={null}><GlassLensImpl value={value} /></Suspense>;
+}
 
 /* ============================================================
    Branchement du moteur Liquid Glass (WebGL2, MIT, bilalgursen)
@@ -12,10 +20,10 @@ import { useMotion } from "./MotionScope";
    - tant que le verre n'est pas dessiné (ou sans WebGL2), le verre
      CSS de tokens.css reste visible.
 
-   Un seul réglage du verre par thème, choisi automatiquement :
-   - clair  : « équilibré » (contour et ombre fins, fond givré),
-              interrupteurs en « expressif » ;
-   - sombre : « expressif » partout (lentille épaisse, bords irisés).
+   Réglage maximaliste : verre épais partout, bords qui plient la
+   lumière, irisation, caustiques, reflet qui suit le pointeur.
+   Le clair garde un voile un peu plus dense sous le texte ; le sombre
+   pousse l'optique au maximum.
    ============================================================ */
 
 export type Material = "standard" | "glass" | "chrome" | "technique";
@@ -52,13 +60,13 @@ export const GLASS = {
   halo: { tint: 0.5, blur: 4, swell: false, slack: { x: 560 }, except: ".step-dot, .step-label" } satisfies Partial<GlassLayerProps>,
   /** Cartes : givre net et régulier, bord fin, lumière discrète qui suit le pointeur, ombre douce. */
   card: {
-    tint: 0.72, blur: 6, swell: false,
-    optics: { refraction: 0.6, bendDepth: 0.6, dispersion: 0.04, saturation: 1.3, frostMix: 1, frostEdge: 0.6, rim: 0.8, rimWidth: 0.9, fresnel: 0.5, light: 0.4, reflection: 0.6, inner: 0.5, caustic: 0, mirror: 0.3, cursorLight: true, shadow: 0.5, shadowSoftness: 1.8, shadowFlush: true } as GlassOptics,
+    tint: 0.66, blur: 7, swell: false,
+    optics: { bendMode: "bezel", refraction: 2.2, bendDepth: 0.9, dispersion: 1.1, zoom: 1.03, saturation: 1.5, frostMix: 1, frostEdge: 0.3, rim: 1.7, rimWidth: 1.4, rimShine: 0.9, fresnel: 1.4, light: 0.9, reflection: 1.2, inner: 0.8, caustic: 0.9, mirror: 0.9, cursorLight: true, shadow: 1.3, shadowSoftness: 2, shadowFlush: true } as GlassOptics,
   } satisfies Partial<GlassLayerProps>,
   /** Bandeau figé : le contenu qui défile dessous se tord sur son bord bas. */
   band: { tint: 0.74, blur: 10, swell: false, slack: { y: 400 } } satisfies Partial<GlassLayerProps>,
   /** Panneaux qui flottent (menu, fiche, notification) : le plus dense. */
-  float: { tint: 0.88, blur: 8, swell: false } satisfies Partial<GlassLayerProps>,
+  float: { tint: 0.8, blur: 10, swell: false, optics: { bendMode: "bezel", refraction: 2.4, dispersion: 1.2, rim: 1.8, rimWidth: 1.5, fresnel: 1.5, reflection: 1.3, caustic: 0.8, shadow: 1.8, shadowSoftness: 2.2 } as GlassOptics } satisfies Partial<GlassLayerProps>,
 };
 
 export type GlassKind = keyof typeof GLASS;
@@ -73,10 +81,10 @@ const EXPRESSIVE: GlassOptics = {
 
 /** Les deux profils. `controls` s'applique aux contrôles ; `kinds` affine un type. */
 const PROFILE: Record<"light" | "dark", { controls: GlassOptics; minTint: number; blur: number; kinds: Partial<Record<GlassKind, Tune>> }> = {
-  // Clair : « équilibré » (contour et ombre fins, fond givré), interrupteurs « expressif ».
+  // Clair : optique expressive, voile un peu plus dense sous le texte des boutons.
   light: {
-    controls: { refraction: 1, dispersion: 0.12, rim: 1, fresnel: 1, shadow: 0.6, frostMix: 1, frostEdge: 0.35, clearBlur: 0.15, clearBlurEdge: 0.3 },
-    minTint: 0.34, blur: 5,
+    controls: { ...EXPRESSIVE, refraction: 2.6, dispersion: 1.4, caustic: 1.4, reflection: 1.3, shadow: 1.6, frostEdge: 0.2 },
+    minTint: 0.4, blur: 5,
     kinds: { thumb: { tint: 0.18, blur: 0, optics: { ...EXPRESSIVE, magnify: 0.12, light: 0.9 } } },
   },
   // Sombre : « expressif » partout ; l'indicateur qui porte un libellé garde moins de reflets.
@@ -147,7 +155,7 @@ export function useGlass(kind: GlassKind, extra?: Partial<GlassLayerProps>) {
   return {
     active,
     host: active ? ({ "data-glass-host": "", "data-glass-theme": theme } as Record<string, string>) : {},
-    layer: active ? <GlassLayer key={theme} material="clear" {...props} /> : null,
+    layer: active ? <Suspense key={theme} fallback={null}><GlassLayer material="clear" {...props} /></Suspense> : null,
   };
 }
 
